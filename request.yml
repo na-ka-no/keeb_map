@@ -1,0 +1,76 @@
+name: 相関図への登録申請
+description: 自分の登録や、自分に関わる関係の追加・削除を申請します
+title: "登録申請"
+labels: ["登録申請"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        相関図の「編集」→「申請・書き出し」→「GitHubの申請フォームを開く」から来ると、下の欄は入力済みになっています。
+        送信すると変更案が自動で作られ、管理者が確認したあとで相関図に反映されます。
+
+  - type: input
+    id: x
+    attributes:
+      label: あなたのXのID
+      description: "@ は付けずに書いてください（付けると、GitHubで同じ名前の別の人に通知が届いてしまいます）"
+      placeholder: "例：alice_kbd"
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: 表示名
+      description: 相関図に出す名前です。初めての登録では必須、変えないときは空のままで大丈夫です。
+      placeholder: "例：ありす"
+
+  - type: input
+    id: note
+    attributes:
+      label: ひとこと
+      description: 任意です。変えないときは空のままで大丈夫です。
+      placeholder: "例：分割キーボードを作っています"
+
+  - type: textarea
+    id: icon
+    attributes:
+      label: アイコン画像
+      description: 任意です。画像をこの欄に添付してください。96pxの正方形に縮小して登録します。
+
+  - type: textarea
+    id: relations
+    attributes:
+      label: 追加する関係
+      description: |
+        1行に1件、「自分 → 相手のXのID ： 種類」の形で書きます。メモは最後に（ ）で付けられます。
+        相手から自分への関係は「相手 → 自分 ： 種類」、向きのない関係は「自分 - 相手 ： 種類」です。
+        種類の候補：共同開発、制作協力、派生・参考、委託販売、合同出展、教わった、同じサークル、友人（ほかの言葉も使えます）
+        相手がまだ相関図に登録されていない場合、その関係は追加されません。
+      placeholder: |
+        自分 → yuzu_kbd ： 制作協力（ケースを担当）
+        mikan_zmk → 自分 ： 教わった
+        自分 - aoi_kbd ： 友人
+
+  - type: textarea
+    id: remove_relations
+    attributes:
+      label: 削除する関係
+      description: 任意です。書き方は「追加する関係」と同じです。
+
+  - type: checkboxes
+    id: delete_me
+    attributes:
+      label: 登録の削除
+      options:
+        - label: 自分の登録と、自分の関係をすべて削除してほしい
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 確認
+      options:
+        - label: 登録・変更するのは自分自身の情報です
+          required: true
+        - label: 関係を追加する相手には、了承をもらっています
+          required: true

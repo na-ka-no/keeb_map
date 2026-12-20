@@ -1,0 +1,50 @@
+# 相関図の登録申請（Issue）を、data.yaml の変更案（Pull Request）にする
+# 管理者は変更案の中身を確かめて、取り込む（Merge する）だけで相関図に反映されます。
+name: 相関図の登録申請
+
+on:
+  issues:
+    types: [opened, edited, reopened, closed]
+  push:
+    branches: [main]
+    paths: [data.yaml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+# 同時に動くと変更案が食い違うので、1つずつ順番に処理する
+concurrency:
+  group: kbmap-requests
+  cancel-in-progress: false
+
+jobs:
+  requests:
+    # 申請フォームから作られた Issue と、data.yaml の更新・手動実行のときだけ動く
+    if: >-
+      github.event_name != 'issues' ||
+      contains(github.event.issue.labels.*.name, '登録申請') ||
+      contains(github.event.issue.body, '### あなたのXのID')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: 部品を入れる
+        working-directory: scripts
+        run: npm ci --no-audit --no-fund
+
+      - name: 申請を変更案にする
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: bash scripts/kbmap-requests.sh

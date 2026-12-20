@@ -1,0 +1,13 @@
+{
+  "name": "kbmap-requests",
+  "private": true,
+  "description": "相関図の登録申請（Issue）を data.yaml の変更案にする自動処理",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "js-yaml": "4.3.3",
+    "sharp": "0.35.6"
+  }
+}

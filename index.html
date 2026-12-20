@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>自作キーボード界隈 相関図</title>
+<style>
+  :root {
+    color-scheme: light;
+    --plate: #eef0f3;
+    --plate-dot: #d3d8de;
+    --panel: #ffffff;
+    --panel-2: #f5f6f8;
+    --ink: #1f2328;
+    --ink-2: #5c6470;
+    --hair: rgba(31, 35, 40, 0.13);
+    --key-edge: rgba(31, 35, 40, 0.10);
+    --cap-face: #f9fafb;
+    --cap-face-hi: #ffffff;
+    --cap-skirt: #d6dbe1;
+    --cap-skirt-pressed: #c4cad2;
+    --cap-edge: rgba(31, 35, 40, 0.24);
+    --cap-shadow: rgba(31, 35, 40, 0.16);
+    --rel-blue: #257de0;
+    --rel-orange: #f47230;
+    --rel-aqua: #00b894;
+    --rel-gray: #7b828c;
+    --danger: #c4302b;
+    --shadow-pop: 0 8px 24px rgba(20, 24, 30, 0.14);
+    --shadow-sheet: 0 -6px 24px rgba(20, 24, 30, 0.12);
+    --font-ui: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+    --font-cap: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "Zen Maru Gothic", "M PLUS Rounded 1c", "Kosugi Maru", system-ui, -apple-system, "Noto Sans JP", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --plate: #191919;
+      --plate-dot: #2c2c2c;
+      --panel: #222325;
+      --panel-2: #2b2c2f;
+      --ink: #efefef;
+      --ink-2: #a3a3a3;
+      --hair: rgba(255, 255, 255, 0.13);
+      --key-edge: rgba(0, 0, 0, 0.35);
+      --cap-face: #33363b;
+      --cap-face-hi: #3d4046;
+      --cap-skirt: #232528;
+      --cap-skirt-pressed: #1a1b1d;
+      --cap-edge: rgba(255, 255, 255, 0.16);
+      --cap-shadow: rgba(0, 0, 0, 0.5);
+      --rel-blue: #338ced;
+      --rel-orange: #e76624;
+      --rel-aqua: #00a888;
+      --rel-gray: #8c8c8c;
+      --danger: #ff6b66;
+      --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
+      --shadow-sheet: 0 -6px 24px rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden;
+    background: var(--plate); color: var(--ink); font: 15px/1.6 var(--font-ui);
+    -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
+  }
+  button, input, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  /* 上部 */
+  .topbar {
+    position: relative; z-index: 10; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 10px;
+    padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+    background: var(--panel); border-bottom: 1px solid var(--hair);
+  }
+  .title { margin: 0; font: 700 17px/1.3 var(--font-cap); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .actions { display: flex; gap: 6px; }
+  .actions { grid-column: 2; grid-row: 1; }
+  .search { grid-column: 1 / -1; grid-row: 2; position: relative; }
+  .search input {
+    width: 100%; height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--hair);
+    background: var(--panel-2); font-size: 16px; -webkit-appearance: none; appearance: none;
+  }
+  .search-results {
+    position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 15; margin: 0; padding: 6px; list-style: none;
+    background: var(--panel); border: 1px solid var(--hair); border-radius: 12px; box-shadow: var(--shadow-pop); max-height: 50vh; overflow-y: auto;
+  }
+  .search-results button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 8px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; }
+  .search-results button:hover { background: var(--panel-2); }
+  .search-results .sr-x { color: var(--ink-2); font-size: 13px; }
+  .search-results .empty { padding: 8px 10px; color: var(--ink-2); }
+  @media (min-width: 760px) {
+    .topbar { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .actions { grid-column: 3; }
+    .search { grid-column: 2; grid-row: 1; justify-self: center; width: min(440px, 100%); }
+  }
+
+  /* 凡例（関係の種類） */
+  .legend {
+    position: relative; z-index: 9; display: flex; align-items: center; gap: 6px; padding: 8px 14px; overflow-x: auto;
+    background: var(--panel); border-bottom: 1px solid var(--hair); scrollbar-width: none;
+  }
+  .legend::-webkit-scrollbar { display: none; }
+  .legend-sep { flex: none; width: 1px; height: 18px; margin: 0 2px; background: var(--hair); }
+  .chip {
+    flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px 0 9px; border-radius: 999px;
+    border: 1px solid var(--hair); background: var(--panel); font-size: 13px; white-space: nowrap; cursor: pointer;
+  }
+  .chip-count { color: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .legend .chip[aria-pressed="false"] { background: transparent; color: var(--ink-2); }
+  .legend .chip[aria-pressed="false"] .line-sample { opacity: 0.3; }
+  .legend .chip[aria-pressed="false"] .chip-label { text-decoration: line-through; }
+  .line-sample { flex: none; display: block; }
+
+  /* 相関図 */
+  .stage {
+    position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background-color: var(--plate);
+    background-image: radial-gradient(circle, var(--plate-dot) 1.1px, transparent 1.4px); background-size: 19px 19px;
+  }
+  body.editing .stage { box-shadow: inset 0 3px 0 var(--ink); }
+  #graph { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+  #graph:active { cursor: grabbing; }
+  .node { cursor: pointer; outline: none; transition: opacity 0.15s; }
+  .cap-shadow { fill: var(--cap-shadow); }
+  .cap-skirt { fill: var(--cap-skirt); stroke: var(--cap-edge); stroke-width: 1; }
+  .cap-face { fill: url(#capGrad); stroke: var(--cap-edge); stroke-width: 0.8; }
+  .cap-top { transition: transform 0.12s ease-out; }
+  .cap-legend { font: 700 19px var(--font-cap); fill: var(--ink); }
+  .node-name { font: 700 12px var(--font-cap); fill: var(--ink); paint-order: stroke; stroke: var(--plate); stroke-width: 4px; stroke-linejoin: round; }
+  .focus-ring { fill: none; stroke: var(--ink); stroke-width: 2; opacity: 0; }
+  .node.is-focus .focus-ring, .node:focus-visible .focus-ring { opacity: 1; }
+  .node.is-selected .focus-ring { opacity: 1; stroke-dasharray: 6 5; animation: march 0.9s linear infinite; }
+  .node.is-selected .cap-top { transform: translateY(2.5px); }
+  .node.is-selected .cap-skirt { fill: var(--cap-skirt-pressed); }
+  @keyframes march { to { stroke-dashoffset: -22; } }
+  .has-focus .node:not(.is-near) { opacity: 0.22; }
+  .link { fill: none; stroke-width: 2; stroke-linecap: round; transition: opacity 0.15s; }
+  .has-focus .link:not(.is-near) { opacity: 0.08; }
+  .has-focus .link.is-near { stroke-width: 2.6; }
+  .edge-label { font: 700 11px var(--font-ui); fill: var(--ink); paint-order: stroke; stroke: var(--plate); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .node, .link, .cap-top { transition: none; }
+    .node.is-selected .focus-ring { animation: none; }
+  }
+
+  .hint {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 5; width: max-content; max-width: calc(100% - 24px);
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 10px; padding: 8px 12px;
+    background: var(--panel); border: 1px solid var(--hair); border-radius: 12px; box-shadow: var(--shadow-pop); font-size: 14px;
+  }
+  .hint-actions { display: inline-flex; gap: 6px; }
+  .stage-msg { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--ink-2); pointer-events: none; }
+  .stage-msg p { max-width: 34em; margin: 0; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--hair); background: var(--panel); }
+  .stage-msg.error { color: var(--danger); pointer-events: auto; }
+  .map-btn { position: absolute; left: 12px; bottom: 12px; z-index: 4; }
+  .fab { position: absolute; right: 12px; bottom: 12px; z-index: 4; height: 46px; padding: 0 18px; border-radius: 14px; font-size: 15px; }
+
+  /* 人の詳細 */
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; max-height: 58%; overflow-y: auto; overscroll-behavior: contain;
+    padding: 6px 16px calc(16px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--hair);
+    border-radius: 18px 18px 0 0; box-shadow: var(--shadow-sheet);
+  }
+  .sheet-grip { width: 36px; height: 4px; margin: 4px auto 10px; border-radius: 2px; background: var(--hair); }
+  .sheet-head { display: flex; align-items: center; gap: 14px; }
+  .sheet-title { flex: 1; min-width: 0; }
+  .sheet-title h2 { margin: 0; font: 700 19px/1.3 var(--font-cap); overflow-wrap: anywhere; }
+  .x-link { color: var(--ink-2); font-size: 14px; }
+  .sheet-note { margin: 12px 0 0; }
+  .sheet-sub { margin: 16px 0 2px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+  @media (min-width: 760px) {
+    .sheet { left: auto; top: 12px; right: 12px; bottom: 12px; width: 340px; max-height: none; padding-bottom: 16px; border: 1px solid var(--hair); border-radius: 16px; box-shadow: var(--shadow-pop); }
+    .sheet-grip { display: none; }
+  }
+
+  /* 小さな部品 */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 10px;
+    border: 1px solid var(--hair); background: var(--panel); color: var(--ink); font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    box-shadow: inset 0 -2px 0 var(--key-edge);
+  }
+  .btn:active { transform: translateY(1px); box-shadow: none; }
+  .btn.primary { background: var(--ink); border-color: var(--ink); color: var(--panel); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.35); }
+  .btn.small { height: 30px; padding: 0 10px; font-size: 13px; }
+  .btn.ghost { background: transparent; box-shadow: none; }
+  .btn.danger { color: var(--danger); }
+  .btn.danger-fill { background: var(--danger); border-color: var(--danger); color: #fff; box-shadow: none; }
+  .icon-btn {
+    flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px;
+    background: transparent; color: var(--ink-2); font-size: 22px; line-height: 1; cursor: pointer;
+  }
+  .icon-btn:hover { background: var(--panel-2); }
+  .icon-btn.small { width: 30px; height: 30px; font-size: 18px; }
+  .muted { color: var(--ink-2); }
+
+  .avatar {
+    --s: 36px; position: relative; flex: none; display: inline-grid; place-items: center; width: var(--s); height: var(--s);
+    margin-bottom: calc(var(--s) * 0.07); border-radius: calc(var(--s) * 0.24); overflow: hidden;
+    background: linear-gradient(var(--cap-face-hi), var(--cap-face)); color: var(--ink); font: 700 calc(var(--s) * 0.46)/1 var(--font-cap);
+    box-shadow: inset 0 0 0 1px var(--cap-edge), 0 calc(var(--s) * 0.07) 0 var(--cap-skirt), 0 calc(var(--s) * 0.07) 0 1px var(--cap-edge);
+  }
+  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .rel-list { list-style: none; margin: 0; padding: 0; }
+  .rel-item { display: grid; grid-template-columns: 7.8em minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; padding: 9px 2px; border-bottom: 1px solid var(--hair); }
+  .rel-item:last-child { border-bottom: 0; }
+  .rel-type { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: 12.5px; line-height: 1.35; color: var(--ink-2); overflow-wrap: anywhere; }
+  .rel-sentence { min-width: 0; overflow-wrap: anywhere; }
+  .rel-note { grid-column: 2 / -1; font-size: 13px; color: var(--ink-2); }
+  .person-link {
+    padding: 0; border: 0; background: none; color: var(--ink); font-weight: 700; cursor: pointer;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  }
+
+  /* ダイアログ */
+  .modal-backdrop { position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center; background: rgba(12, 14, 17, 0.45); }
+  .modal { width: 100%; max-height: 92vh; max-height: 92dvh; display: flex; flex-direction: column; background: var(--panel); color: var(--ink); border-radius: 18px 18px 0 0; box-shadow: var(--shadow-sheet); outline: none; }
+  .modal-head { display: flex; align-items: center; gap: 8px; padding: 12px 8px 6px 18px; }
+  .modal-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .modal-body { padding: 4px 18px 16px; overflow-y: auto; overscroll-behavior: contain; }
+  .modal-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 10px 18px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); }
+  .modal-foot .spacer { flex: 1; }
+  @media (min-width: 640px) {
+    .modal-backdrop { align-items: center; padding: 24px; }
+    .modal { width: min(520px, 100%); max-height: 86vh; border-radius: 16px; box-shadow: var(--shadow-pop); }
+    .modal.wide { width: min(680px, 100%); }
+    .modal-foot { padding-bottom: 14px; }
+  }
+  .confirm-text { margin: 4px 0 0; }
+
+  .form { display: grid; gap: 16px; }
+  .field { display: grid; gap: 6px; }
+  .field > label, .field > .label { font-size: 13.5px; font-weight: 700; }
+  .req { margin-left: 4px; font-size: 12px; font-weight: 400; color: var(--ink-2); }
+  .form input[type="text"], .form input[type="url"] {
+    width: 100%; height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--hair); background: var(--panel-2); font-size: 16px;
+  }
+  .help { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+  .error { margin: 0; color: var(--danger); font-size: 13.5px; font-weight: 700; }
+  .error:empty { display: none; }
+  .icon-row { display: flex; align-items: center; gap: 14px; }
+  .icon-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .type-picker { display: grid; gap: 10px; }
+  .type-group { display: grid; gap: 6px; }
+  .type-group-name { font-size: 12px; color: var(--ink-2); }
+  .type-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip.choice[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+  .custom-type { display: grid; gap: 6px; margin-top: 4px; }
+  .check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+  .check input { width: 18px; height: 18px; margin: 0; }
+  .preview-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 10px; padding: 10px 12px; border-radius: 10px; background: var(--panel-2); }
+  .rel-preview { margin: 0; }
+
+  .tabs { display: flex; gap: 4px; margin-bottom: 6px; border-bottom: 1px solid var(--hair); }
+  .tab { margin-bottom: -1px; padding: 8px 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-2); font-weight: 700; cursor: pointer; }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .people-list { list-style: none; margin: 0; padding: 0; }
+  .people-list button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 9px 4px; border: 0; border-bottom: 1px solid var(--hair); background: none; text-align: left; cursor: pointer; }
+  .pl-main { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.4; }
+  .pl-name { font-weight: 700; }
+  .pl-x, .pl-count { font-size: 13px; color: var(--ink-2); }
+
+  .export-sec { display: grid; gap: 8px; padding: 2px 0 16px; }
+  .export-sec + .export-sec { padding-top: 14px; border-top: 1px solid var(--hair); }
+  .export-sec h3 { margin: 0; font-size: 15px; }
+  .code {
+    width: 100%; resize: vertical; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--hair); background: var(--panel-2);
+    font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; overflow: auto;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .select {
+    width: 100%; height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--hair); background: var(--panel-2); color: var(--ink); font-size: 16px;
+  }
+  .req-out { display: grid; gap: 10px; }
+  .req-list { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 14px; }
+  .req-list dt { color: var(--ink-2); }
+  .req-list dd { margin: 0; overflow-wrap: anywhere; }
+  .req-lines { display: grid; gap: 4px; }
+  .req-k { font-size: 13px; color: var(--ink-2); }
+  .code.small { margin: 0; resize: none; white-space: pre-wrap; font-size: 12.5px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; transform: none; }
+
+  .draft-bar {
+    position: relative; z-index: 10; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--hair);
+  }
+  #draftSummary { min-width: 0; display: flex; flex-direction: column; font-size: 14px; line-height: 1.4; }
+  .draft-note { font-size: 12px; color: var(--ink-2); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 40; transform: translateX(-50%);
+    width: max-content; max-width: min(92vw, 440px); padding: 10px 16px; border-radius: 12px; background: var(--ink); color: var(--panel);
+    font-size: 14px; line-height: 1.5; text-align: center; white-space: pre-line; box-shadow: var(--shadow-pop);
+  }
+  body.has-draft .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1 class="title" id="siteTitle">自作キーボード界隈 相関図</h1>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="名前・XのIDで探す" aria-label="名前・XのIDで探す" autocomplete="off" enterkeyhint="search">
+    <ul class="search-results" id="searchResults" hidden></ul>
+  </div>
+  <div class="actions">
+    <button class="btn" id="listBtn" type="button">一覧</button>
+    <button class="btn" id="editBtn" type="button" aria-pressed="false">編集</button>
+  </div>
+</header>
+<nav class="legend" id="legend" aria-label="関係の種類（タップで表示・非表示を切り替え）" hidden></nav>
+<main class="stage" id="stage">
+  <svg id="graph" aria-label="相関図"></svg>
+  <div class="hint" id="hint" hidden></div>
+  <div class="stage-msg" id="stageMsg" hidden></div>
+  <button class="btn map-btn" id="fitBtn" type="button">全体を表示</button>
+  <button class="btn primary fab" id="addBtn" type="button" hidden>＋ 人を追加</button>
+  <section class="sheet" id="sheet" aria-label="人の詳細" hidden></section>
+</main>
+<div class="draft-bar" id="draftBar" hidden>
+  <span id="draftSummary"></span>
+  <button class="btn primary" id="exportBtn" type="button">申請・書き出し</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- data.yaml を読み込めないとき（ファイルを直接開いたときなど）に表示するサンプル -->
+<script type="text/yaml" id="sampleData">
+# 自作キーボード界隈 相関図のデータ
+# このファイルを書き換えて push すると、相関図に反映されます。
+# 下の人と関係はサンプルです。実際のデータに置き換えてください。
+
+site:
+  title: 自作キーボード界隈 相関図
+  # GitHubのリポジトリ名（例：yourname/kb-map）。入れると、画面から申請フォームを開けるようになります
+  repo: ""
+
+# 関係の種類の候補。relations の type には、ここにない言葉も自由に書けます（灰色の線になります）
+#   group: 色のまとまり（ものづくり／販売・イベント／つながり）
+#   color: blue / orange / aqua / gray、または "#rrggbb"
+#   line: solid（実線）／ dashed（破線）／ dotted（点線）
+#   directed: true なら矢印つき（from → to の向きがある関係）
+#   description の {from} {to} は名前に置き換わります
+relationTypes:
+  - { label: 共同開発, group: ものづくり, color: blue, line: solid, directed: false, description: 一緒にキーボードを設計・開発した }
+  - { label: 制作協力, group: ものづくり, color: blue, line: solid, directed: true, description: "{from}が{to}の制作を手伝った" }
+  - { label: 派生・参考, group: ものづくり, color: blue, line: dashed, directed: true, description: "{from}が{to}の作品をもとに作った" }
+  - { label: 委託販売, group: 販売・イベント, color: orange, line: solid, directed: true, description: "{from}が{to}の作品を販売している" }
+  - { label: 合同出展, group: 販売・イベント, color: orange, line: dashed, directed: false, description: 一緒にイベントに出展した }
+  - { label: 教わった, group: つながり, color: aqua, line: solid, directed: true, description: "{from}が{to}に教わった" }
+  - { label: 同じサークル, group: つながり, color: aqua, line: dashed, directed: false, description: 同じサークル・チームに入っている }
+  - { label: 友人, group: つながり, color: aqua, line: dotted, directed: false, description: 普段から交流がある }
+
+# 人
+#   id: 関係をつなぐための名前（英数字がおすすめ。あとから変えない）
+#   name: 表示名
+#   x: XのID（@なし。任意）
+#   icon: 画像のURL、または icons/xxx.png のようなリポジトリ内のパス（任意）
+#   note: ひとこと（任意）
+people:
+  - id: aoi
+    name: あおい
+    note: 分割キーボードを設計している
+  - id: kinako
+    name: きなこ
+    note: 3Dプリンターでケースを作っている
+  - id: shirokuma
+    name: しろくま
+    note: キットの販売ショップ
+  - id: mikan
+    name: みかん
+    note: ZMKのファームが得意
+  - id: kuroneko
+    name: くろねこ
+    note: キーボードイベントを主催
+  - id: potato
+    name: ぽてと
+    note: 最近はじめた
+  - id: wakaba
+    name: わかば
+    note: キーキャップ集めが好き
+  - id: yuzu
+    name: ゆず
+    note: トラックボール付きキーボードを設計
+  - id: hakka
+    name: はっか
+    note: 配信でキーボードを紹介している
+
+# 関係（from と to には people の id を書く。type は上の候補か、自由な言葉）
+#   directed: true を書くと、候補にない種類でも矢印つきになります
+#   note: メモ（任意）
+relations:
+  - { from: aoi, to: yuzu, type: 共同開発 }
+  - { from: aoi, to: yuzu, type: 友人 }
+  - { from: kinako, to: aoi, type: 制作協力, note: ケースを担当 }
+  - { from: mikan, to: yuzu, type: 制作協力, note: ファームを担当 }
+  - { from: yuzu, to: aoi, type: 派生・参考 }
+  - { from: shirokuma, to: aoi, type: 委託販売 }
+  - { from: shirokuma, to: yuzu, type: 委託販売 }
+  - { from: aoi, to: kinako, type: 合同出展 }
+  - { from: potato, to: mikan, type: 教わった }
+  - { from: kuroneko, to: hakka, type: 同じサークル }
+  - { from: wakaba, to: potato, type: 友人 }
+  - { from: hakka, to: wakaba, type: 友人 }
+  - { from: kuroneko, to: kinako, type: 友人 }
+  - { from: hakka, to: yuzu, type: 配信で紹介, directed: true }
+  - { from: wakaba, to: kinako, type: オフ会仲間 }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.3.3/dist/js-yaml.min.js"></script>
+<script id="kbmap-core">
+/* 相関図の共通処理。このページと、申請を data.yaml に反映する自動処理（scripts/apply-request.cjs）の両方で使います */
+(function (root, factory) {
+  root.KBMapCore = factory(root.jsyaml);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (jsyaml) {
+  'use strict';
+
+  const OTHER_GROUP = 'その他';
+  const DEFAULT_TYPES = [
+    { label: '共同開発', group: 'ものづくり', color: 'blue', line: 'solid', directed: false, description: '一緒にキーボードを設計・開発した' },
+    { label: '制作協力', group: 'ものづくり', color: 'blue', line: 'solid', directed: true, description: '{from}が{to}の制作を手伝った' },
+    { label: '派生・参考', group: 'ものづくり', color: 'blue', line: 'dashed', directed: true, description: '{from}が{to}の作品をもとに作った' },
+    { label: '委託販売', group: '販売・イベント', color: 'orange', line: 'solid', directed: true, description: '{from}が{to}の作品を販売している' },
+    { label: '合同出展', group: '販売・イベント', color: 'orange', line: 'dashed', directed: false, description: '一緒にイベントに出展した' },
+    { label: '教わった', group: 'つながり', color: 'aqua', line: 'solid', directed: true, description: '{from}が{to}に教わった' },
+    { label: '同じサークル', group: 'つながり', color: 'aqua', line: 'dashed', directed: false, description: '同じサークル・チームに入っている' },
+    { label: '友人', group: 'つながり', color: 'aqua', line: 'dotted', directed: false, description: '普段から交流がある' },
+  ];
+  const PERSON_KEYS = ['id', 'name', 'x', 'icon', 'note'];
+  const REL_KEYS = ['from', 'to', 'type', 'directed', 'note'];
+  const TYPE_KEYS = ['label', 'group', 'color', 'line', 'directed', 'description'];
+  const YAML_HEAD = [
+    '# 自作キーボード界隈 相関図のデータ',
+    '# このファイルを書き換えて push すると、相関図に反映されます。',
+  ];
+  const YAML_TYPES_NOTE = [
+    '# 関係の種類の候補。relations の type には、ここにない言葉も自由に書けます（灰色の線になります）',
+    '#   group: 色のまとまり（ものづくり／販売・イベント／つながり）',
+    '#   color: blue / orange / aqua / gray、または "#rrggbb"',
+    '#   line: solid（実線）／ dashed（破線）／ dotted（点線）',
+    '#   directed: true なら矢印つき（from → to の向きがある関係）',
+    '#   description の {from} {to} は名前に置き換わります',
+  ];
+  const YAML_PEOPLE_NOTE = [
+    '# 人',
+    '#   id: 関係をつなぐための名前（英数字がおすすめ。あとから変えない）',
+    '#   name: 表示名',
+    '#   x: XのID（@なし。任意）',
+    '#   icon: 画像のURL、または icons/xxx.png のようなリポジトリ内のパス（任意）',
+    '#   note: ひとこと（任意）',
+  ];
+  const YAML_RELS_NOTE = [
+    '# 関係（from と to には people の id を書く。type は上の候補か、自由な言葉）',
+    '#   directed: true を書くと、候補にない種類でも矢印つきになります',
+    '#   note: メモ（任意）',
+  ];
+
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  function stable(o) {
+    if (Array.isArray(o)) return '[' + o.map(stable).join(',') + ']';
+    if (o && typeof o === 'object') {
+      return '{' + Object.keys(o).filter((k) => !k.startsWith('_')).sort().map((k) => JSON.stringify(k) + ':' + stable(o[k])).join(',') + '}';
+    }
+    return JSON.stringify(o === undefined ? null : o);
+  }
+
+  // 関係の種類まわり。データごとの候補をもとに作る
+  function typeTools(relationTypes) {
+    const map = new Map((relationTypes || []).map((t) => [String(t.label), t]));
+    const typeInfo = (label) => map.get(label) || { label, group: OTHER_GROUP, color: 'gray', line: 'solid', directed: false, description: '', custom: true };
+    const isDirected = (r) => (typeof r.directed === 'boolean' ? r.directed : !!typeInfo(r.type).directed);
+    // 同じ関係かどうかを見分けるための鍵（向きのない関係は、2人の順番を問わない）
+    function relKey(r) {
+      if (isDirected(r)) return r.from + '\u0001' + r.to + '\u0001>' + r.type;
+      const [a, b] = r.from < r.to ? [r.from, r.to] : [r.to, r.from];
+      return a + '\u0001' + b + '\u0001~' + r.type;
+    }
+    return { map, typeInfo, isDirected, relKey };
+  }
+  const groupOf = (t) => (t.custom || !t.group ? OTHER_GROUP : String(t.group));
+  const hasSlots = (tpl) => /\{from\}|\{to\}/.test(tpl || '');
+  function fillTemplate(tpl, fromPart, toPart) {
+    return String(tpl).split(/(\{from\}|\{to\})/).filter(Boolean).map((part) => (part === '{from}' ? fromPart : part === '{to}' ? toPart : part));
+  }
+
+  // XのIDを取り出す（@つき・URLでもOK）。空なら ''、書式が違えば null
+  function parseX(input) {
+    let v = String(input ?? '').trim();
+    if (!v) return '';
+    const m = v.match(/(?:^|\/\/|\.)(?:x|twitter)\.com\/(?:#!\/)?@?([A-Za-z0-9_]{1,15})(?=$|[/?#])/i);
+    if (m) v = m[1];
+    v = v.replace(/^[@＠]/, '');
+    return /^[A-Za-z0-9_]{1,15}$/.test(v) ? v : null;
+  }
+  const xOf = (p) => (p && p.x ? parseX(p.x) || '' : '');
+  function safeIcon(u) {
+    if (typeof u !== 'string') return '';
+    const v = u.trim();
+    if (/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(v)) return v;
+    if (/^https?:\/\/[^\s"'<>\\]+$/i.test(v)) return v;
+    if (/^(?![a-z][a-z0-9+.-]*:)(?!\/\/)[\w\-./%~]+\.(png|jpe?g|webp|gif|svg|avif)$/i.test(v)) return v;
+    return '';
+  }
+  function makeId(data, x) {
+    const ids = new Set(data.people.map((p) => p.id));
+    const base = x ? x.toLowerCase() : 'p' + Date.now().toString(36).slice(-5);
+    let id = base, i = 2;
+    while (ids.has(id)) id = `${base}_${i++}`;
+    return id;
+  }
+  function validRels(data) {
+    const ids = new Set(data.people.map((p) => p.id));
+    return data.relations.filter((r) => ids.has(r.from) && ids.has(r.to) && r.from !== r.to);
+  }
+
+  // 読み込んだ data.yaml を、扱いやすい形にそろえる
+  function normalizeData(raw) {
+    const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    const warn = [];
+    const site = src.site && typeof src.site === 'object' && !Array.isArray(src.site) ? { ...src.site } : {};
+    site.title = site.title == null || String(site.title).trim() === '' ? '自作キーボード界隈 相関図' : String(site.title).trim();
+    site.repo = site.repo == null ? '' : String(site.repo).trim();
+    const relationTypes = Array.isArray(src.relationTypes)
+      ? src.relationTypes.filter((t) => t && typeof t === 'object' && t.label != null && String(t.label).trim() !== '').map((t) => ({ ...t, label: String(t.label).trim() }))
+      : clone(DEFAULT_TYPES);
+    const people = [], seen = new Set();
+    for (const p of Array.isArray(src.people) ? src.people : []) {
+      if (!p || typeof p !== 'object' || p.id == null || String(p.id).trim() === '') { warn.push('id のない人がいたので、表示していません'); continue; }
+      const id = String(p.id).trim();
+      if (seen.has(id)) { warn.push(`id「${id}」が重複しているので、2人目以降を表示していません`); continue; }
+      seen.add(id);
+      const q = { ...p, id, name: p.name == null || String(p.name).trim() === '' ? id : String(p.name).trim() };
+      for (const k of ['x', 'icon', 'note']) if (q[k] != null) q[k] = String(q[k]);
+      people.push(q);
+    }
+    const relations = [];
+    let broken = 0;
+    for (const r of Array.isArray(src.relations) ? src.relations : []) {
+      if (!r || typeof r !== 'object' || r.from == null || r.to == null) { broken++; continue; }
+      const q = { ...r, from: String(r.from).trim(), to: String(r.to).trim(), type: r.type == null || String(r.type).trim() === '' ? 'その他' : String(r.type).trim() };
+      if (q.note != null) q.note = String(q.note);
+      if (!seen.has(q.from) || !seen.has(q.to) || q.from === q.to) broken++;
+      relations.push(q);
+    }
+    if (broken) warn.push(`表示できない関係が${broken}件あります（存在しない id や、自分自身とのつながり）`);
+    const extra = {};
+    for (const k of Object.keys(src)) if (!['site', 'relationTypes', 'people', 'relations'].includes(k)) extra[k] = src[k];
+    return { data: { site, relationTypes, people, relations, extra }, warn: [...new Set(warn)] };
+  }
+
+  // 公開データと手元のデータの差分（下書き）
+  function computeDiff(base, cur, T) {
+    const bm = new Map(base.people.map((p) => [p.id, p]));
+    const cm = new Map(cur.people.map((p) => [p.id, p]));
+    const addPeople = cur.people.filter((p) => !bm.has(p.id));
+    const updatePeople = cur.people.filter((p) => bm.has(p.id) && stable(p) !== stable(bm.get(p.id)));
+    const removePeople = base.people.filter((p) => !cm.has(p.id)).map((p) => p.id);
+    const removed = new Set(removePeople);
+    const bk = new Set(base.relations.map(T.relKey)), ck = new Set(cur.relations.map(T.relKey));
+    const addRelations = cur.relations.filter((r) => !bk.has(T.relKey(r)));
+    const removeRelations = base.relations.filter((r) => !ck.has(T.relKey(r)) && !removed.has(r.from) && !removed.has(r.to));
+    return { addPeople, updatePeople, removePeople, addRelations, removeRelations };
+  }
+  const diffEmpty = (d) => !d || !(d.addPeople.length || d.updatePeople.length || d.removePeople.length || d.addRelations.length || d.removeRelations.length);
+  function applyDiff(base, diff, T) {
+    const d = clone(base);
+    const arr = (x) => (Array.isArray(x) ? x.filter((v) => v && typeof v === 'object') : []);
+    const okPerson = (p) => p.id != null && String(p.id).trim() !== '';
+    const fixPerson = (p) => ({ ...clone(p), id: String(p.id), name: p.name ? String(p.name) : String(p.id) });
+    const okRel = (r) => r.from != null && r.to != null && r.type != null;
+    const fixRel = (r) => ({ ...clone(r), from: String(r.from), to: String(r.to), type: String(r.type) });
+    for (const id of Array.isArray(diff.removePeople) ? diff.removePeople.map(String) : []) {
+      d.people = d.people.filter((p) => p.id !== id);
+      d.relations = d.relations.filter((r) => r.from !== id && r.to !== id);
+    }
+    for (const p of arr(diff.updatePeople).filter(okPerson).map(fixPerson)) {
+      const i = d.people.findIndex((q) => q.id === p.id);
+      if (i >= 0) d.people[i] = p;
+    }
+    const ids = new Set(d.people.map((p) => p.id));
+    for (const p of arr(diff.addPeople).filter(okPerson).map(fixPerson)) if (!ids.has(p.id)) { d.people.push(p); ids.add(p.id); }
+    for (const r of arr(diff.removeRelations).filter(okRel).map(fixRel)) { const k = T.relKey(r); d.relations = d.relations.filter((x) => T.relKey(x) !== k); }
+    const keys = new Set(d.relations.map(T.relKey));
+    for (const r of arr(diff.addRelations).filter(okRel).map(fixRel)) {
+      const k = T.relKey(r);
+      if (!keys.has(k) && ids.has(r.from) && ids.has(r.to)) { d.relations.push(r); keys.add(k); }
+    }
+    return d;
+  }
+
+  // data.yaml の書き出し（説明のコメントつき）
+  function yStr(v) {
+    if (v === null || v === undefined) return '""';
+    if (typeof v === 'boolean' || typeof v === 'number') return String(v);
+    if (typeof v === 'object') return JSON.stringify(v);
+    const s = String(v);
+    const out = jsyaml.dump(s, { lineWidth: -1 }).replace(/\n$/, '');
+    return out.includes('\n') ? JSON.stringify(s) : out;
+  }
+  // { a: b } の中で使う値。区切り文字を含むときは必ず "" で囲む
+  const yFlow = (v) => (typeof v === 'string' && /[,[\]{}#:&*!|>%@`'"]/.test(v) ? JSON.stringify(v) : yStr(v));
+  function orderedKeys(o, first) {
+    const ks = Object.keys(o).filter((k) => !k.startsWith('_') && o[k] !== undefined && o[k] !== null && o[k] !== '');
+    return [...first.filter((k) => ks.includes(k)), ...ks.filter((k) => !first.includes(k))];
+  }
+  const flowMap = (o, first) => '{ ' + orderedKeys(o, first).map((k) => `${yFlow(k)}: ${yFlow(o[k])}`).join(', ') + ' }';
+  const personBlock = (p) => orderedKeys(p, PERSON_KEYS).map((k, i) => `${i ? '    ' : '  - '}${yStr(k)}: ${yStr(p[k])}`);
+  function toYaml(data) {
+    const L = [...YAML_HEAD, '', 'site:', `  title: ${yStr(data.site.title)}`,
+      '  # GitHubのリポジトリ名（例：yourname/kb-map）。入れると、画面から申請フォームを開けるようになります',
+      `  repo: ${data.site.repo ? yStr(data.site.repo) : '""'}`];
+    for (const k of orderedKeys(data.site, []).filter((k) => k !== 'title' && k !== 'repo')) L.push(`  ${yStr(k)}: ${yStr(data.site[k])}`);
+    L.push('', ...YAML_TYPES_NOTE, data.relationTypes.length ? 'relationTypes:' : 'relationTypes: []');
+    for (const t of data.relationTypes) L.push('  - ' + flowMap(t, TYPE_KEYS));
+    L.push('', ...YAML_PEOPLE_NOTE, data.people.length ? 'people:' : 'people: []');
+    for (const p of data.people) L.push(...personBlock(p));
+    L.push('', ...YAML_RELS_NOTE, data.relations.length ? 'relations:' : 'relations: []');
+    for (const r of data.relations) L.push('  - ' + flowMap(r, REL_KEYS));
+    const extra = Object.keys(data.extra || {});
+    if (extra.length) { L.push(''); for (const k of extra) L.push(`${yStr(k)}: ${JSON.stringify(data.extra[k])}`); }
+    return L.join('\n') + '\n';
+  }
+
+  // 申請フォームの「関係」の1行：「自分 → yuzu_kbd ： 制作協力（ケースを担当）」
+  const SELF_WORDS = new Set(['自分', 'じぶん', 'わたし', '私', 'me']);
+  const isSelfWord = (t) => SELF_WORDS.has(String(t).trim().toLowerCase());
+  const personRef = (p) => xOf(p) || p.id;
+  function formatRelationLine(r, selfId, data, T) {
+    const ref = (id) => (id === selfId ? '自分' : personRef(data.people.find((p) => p.id === id) || { id }));
+    const directed = T.isDirected(r);
+    let a = ref(r.from), b = ref(r.to);
+    if (!directed && r.to === selfId) [a, b] = [b, a];   // 向きのない関係は「自分」を先に書く
+    const note = r.note ? `（${String(r.note).replace(/[（(]/g, '〔').replace(/[）)]/g, '〕')}）` : '';
+    return `${a}${directed ? ' → ' : ' - '}${b} ： ${r.type}${note}`;
+  }
+  // 1行を読む。空行は null、読めないときは { error }
+  function parseRelationLine(raw) {
+    let s = String(raw).replace(/^\s*(?:[-*・]\s+|\d+[.)．]\s*)/, '').trim();
+    if (!s || s === '_No response_') return null;
+    let note = '';
+    const nm = s.match(/[（(]([^（）()]*)[)）]\s*$/);
+    if (nm) { note = nm[1].trim(); s = s.slice(0, nm.index).trim(); }
+    const ci = s.search(/[：:]/);
+    if (ci < 0) return { error: '「：」で種類を区切ってください' };
+    const left = s.slice(0, ci).trim(), type = s.slice(ci + 1).trim();
+    if (!type) return { error: '種類が書かれていません' };
+    if (Array.from(type).length > 30) return { error: '種類は30文字以内にしてください' };
+    if (Array.from(note).length > 60) return { error: 'メモは60文字以内にしてください' };
+    let m, dir;
+    if ((m = left.match(/^(.+?)\s*(?:<->|<=>|⇔|↔)\s*(.+)$/))) dir = 'none';
+    else if ((m = left.match(/^(.+?)\s*(?:→|->|=>|⇒|＞|>)\s*(.+)$/))) dir = 'fwd';
+    else if ((m = left.match(/^(.+?)\s*(?:←|<-|<=|⇐|＜|<)\s*(.+)$/))) dir = 'rev';
+    else if ((m = left.match(/^(.+?)\s+(?:-|－|―|—|–|ー)\s+(.+)$/))) dir = 'none';
+    else return { error: '「→」か「-」で2人を区切ってください' };
+    const clean = (t) => t.trim().replace(/^[@＠]/, '');
+    const a = clean(m[1]), b = clean(m[2]);
+    if (!a || !b) return { error: '2人のどちらかが書かれていません' };
+    return { a, b, dir, type, note };
+  }
+  // XのID（なければ id）で人を探す
+  function findPersonByRef(data, ref) {
+    const r = String(ref || '').replace(/^[@＠]/, '').trim().toLowerCase();
+    if (!r) return null;
+    return data.people.find((p) => xOf(p).toLowerCase() === r) || data.people.find((p) => p.id.toLowerCase() === r) || null;
+  }
+
+  return {
+    OTHER_GROUP, DEFAULT_TYPES, clone, stable, typeTools, groupOf, hasSlots, fillTemplate,
+    parseX, xOf, safeIcon, makeId, validRels, normalizeData, computeDiff, diffEmpty, applyDiff, toYaml,
+    isSelfWord, personRef, formatRelationLine, parseRelationLine, findPersonByRef,
+  };
+});
+</script>
+<script>
+(() => {
+  'use strict';
+  const C = window.KBMapCore;
+
+  // ===== 設定 =====
+  const DRAFT_KEY = 'kbmap:draft:' + location.pathname;
+  const PALETTE = { blue: 'var(--rel-blue)', orange: 'var(--rel-orange)', aqua: 'var(--rel-aqua)', gray: 'var(--rel-gray)' };
+  const DASHES = { solid: '', dashed: '6 6', dotted: '0.5 5.5' };
+  const SAMPLE_DASHES = { solid: '', dashed: '4 4', dotted: '0.5 4' };
+  const OTHER_GROUP = C.OTHER_GROUP;
+  // 線の端を止める位置（キーキャップの中心から。下は名前の文字の下まで）
+  const CAP_HW = 28, CAP_TOP = 30, CAP_BOTTOM = 53;
+  const ICON_SIZE = 96;             // 埋め込むアイコンの大きさ（px）
+  const REQUEST_TEMPLATE = 'request.yml';   // .github/ISSUE_TEMPLATE にある申請フォームのファイル名
+
+  const state = {
+    base: null, data: null, diff: null, T: null,
+    edit: false, sel: null, focus: null, hover: null, hidden: new Set(),
+  };
+
+  // ===== 小道具 =====
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  function h(tag, props, ...kids) {
+    const el = document.createElement(tag);
+    if (props) {
+      for (const [k, v] of Object.entries(props)) {
+        if (v == null || v === false) continue;
+        if (k === 'class') el.className = v;
+        else if (k === 'text') el.textContent = v;
+        else if (k === 'value') el.value = v;
+        else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+        else el.setAttribute(k, v === true ? '' : v);
+      }
+    }
+    for (const c of kids.flat(Infinity)) {
+      if (c == null || c === false || c === '') continue;
+      el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+    return el;
+  }
+  // 中身を入れ替える（null や false は飛ばす）
+  function fill(el, ...kids) {
+    el.replaceChildren(...kids.flat(Infinity).filter((k) => k != null && k !== false && k !== ''));
+    return el;
+  }
+  function svgEl(tag, attrs) {
+    const el = document.createElementNS(SVGNS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) if (v != null) el.setAttribute(k, v);
+    return el;
+  }
+  const { clone, groupOf, hasSlots, fillTemplate, parseX, xOf, safeIcon, normalizeData, diffEmpty, toYaml } = C;
+  const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const setOpt = (o, k, v) => { if (v) o[k] = v; else delete o[k]; };
+
+  // ===== 関係の種類・色 =====
+  function setTypes(data) { state.T = C.typeTools(data.relationTypes); }
+  const typeInfo = (label) => state.T.typeInfo(label);
+  const isDirected = (r) => state.T.isDirected(r);
+  const relKey = (r) => state.T.relKey(r);
+  function colorOf(c) {
+    const k = typeof c === 'string' ? c.trim().toLowerCase() : '';
+    if (PALETTE[k]) return { key: k, css: PALETTE[k] };
+    if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/.test(k)) return { key: 'h' + k.slice(1), css: k };
+    return { key: 'gray', css: PALETTE.gray };
+  }
+  function typeOrder(label) { const i = state.data.relationTypes.findIndex((t) => t.label === label); return i < 0 ? 999 : i; }
+  const relSort = (a, b) => typeOrder(a.type) - typeOrder(b.type) || String(a.type).localeCompare(String(b.type), 'ja');
+
+  // ===== 人 =====
+  const personById = (id) => state.data.people.find((p) => p.id === id);
+  const validRels = (data = state.data) => C.validRels(data);
+  const initialOf = (name) => (Array.from(String(name || '').trim())[0] || '?').toUpperCase();
+  function shortName(name, max = 9) {
+    const a = Array.from(String(name));
+    return a.length > max ? a.slice(0, max - 1).join('') + '…' : String(name);
+  }
+  const makeId = (x) => C.makeId(state.data, x);
+
+  // ===== 下書き（公開データとの差分） =====
+  const computeDiff = (base, cur) => C.computeDiff(base, cur, state.T);
+  const applyDiff = (base, diff) => C.applyDiff(base, diff, state.T);
+  function loadDraft() {
+    try { const v = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); return v && v.diff ? v : null; } catch (e) { return null; }
+  }
+  function persist() {
+    state.diff = computeDiff(state.base, state.data);
+    try {
+      if (diffEmpty(state.diff)) localStorage.removeItem(DRAFT_KEY);
+      else localStorage.setItem(DRAFT_KEY, JSON.stringify({ v: 1, savedAt: Date.now(), diff: state.diff }));
+    } catch (e) { /* 保存できない環境では、そのページを開いている間だけ残る */ }
+    updateDraftBar();
+  }
+  function change(fn, message) { fn(state.data); persist(); rebuild(0.5); if (message) toast(message); }
+
+  // ===== 相関図の描画 =====
+  let svg, viewport, gLinks, gNodes, gLabels, defs, zoom, sim, dragBehavior;
+  let simNodes = new Map();
+  let links = [];
+  function svgSize() {
+    const r = $('#graph').getBoundingClientRect();
+    return { w: r.width || innerWidth, ht: r.height || innerHeight };
+  }
+  function setupGraph() {
+    svg = d3.select('#graph');
+    defs = svg.append('defs');
+    const grad = defs.append('linearGradient').attr('id', 'capGrad').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 1);
+    grad.append('stop').attr('offset', 0).style('stop-color', 'var(--cap-face-hi)');
+    grad.append('stop').attr('offset', 1).style('stop-color', 'var(--cap-face)');
+    defs.append('clipPath').attr('id', 'capClip').append('rect').attr('x', -18).attr('y', -22).attr('width', 36).attr('height', 36).attr('rx', 6);
+    viewport = svg.append('g').attr('class', 'viewport');
+    gLinks = viewport.append('g').attr('class', 'links');
+    gNodes = viewport.append('g').attr('class', 'nodes');
+    gLabels = viewport.append('g').attr('class', 'edge-labels');
+
+    zoom = d3.zoom().scaleExtent([0.15, 4]).on('zoom', (e) => { viewport.attr('transform', e.transform); syncGrid(e.transform); });
+    svg.call(zoom).on('dblclick.zoom', null);
+    svg.on('click', (e) => { if (e.target.closest && e.target.closest('.node')) return; onBackgroundTap(); });
+    const { w, ht } = svgSize();
+    svg.call(zoom.transform, d3.zoomIdentity.translate(w / 2, ht / 2));
+
+    dragBehavior = d3.drag()
+      .clickDistance(6)
+      .on('start', (e, d) => { d._moved = false; })
+      .on('drag', (e, d) => {
+        if (!d._moved) { d._moved = true; sim.alphaTarget(0.25).restart(); }
+        d.fx = e.x; d.fy = e.y;
+      })
+      .on('end', (e, d) => { if (d._moved) sim.alphaTarget(0); d.fx = null; d.fy = null; });
+
+    const portrait = ht > w * 1.2;   // 縦長の画面（スマホ）では、縦に広がる配置にする
+    sim = d3.forceSimulation()
+      .force('link', d3.forceLink().id((d) => d.id).distance((l) => 130 + (l.parallel - 1) * 24).strength((l) => l.strength))
+      .force('charge', d3.forceManyBody().strength(-560).distanceMax(700))
+      .force('collide', d3.forceCollide(48))
+      .force('x', d3.forceX(0).strength(portrait ? 0.11 : 0.05))
+      .force('y', d3.forceY(0).strength(portrait ? 0.025 : 0.07))
+      .alphaDecay(0.03)
+      .on('tick', ticked)
+      .stop();
+  }
+  // 背景の点（キーピッチ19mmにちなんだ間隔）を、拡大・移動に合わせて動かす
+  function syncGrid(t) {
+    let size = 19 * t.k;
+    while (size < 10) size *= 2;
+    while (size > 40) size /= 2;
+    const st = $('#stage').style;
+    st.backgroundSize = `${size}px ${size}px`;
+    st.backgroundPosition = `${t.x}px ${t.y}px`;
+  }
+  function viewCenter() {
+    if (!svg) return [0, 0];
+    const { w, ht } = svgSize();
+    return d3.zoomTransform(svg.node()).invert([w / 2, ht / 2]);
+  }
+
+  function rebuild(reheat = 0) {
+    setTypes(state.data);
+    const people = state.data.people;
+    const ids = new Set(people.map((p) => p.id));
+    if (state.focus && !ids.has(state.focus)) { state.focus = null; closeSheet(); }
+    if (state.sel && !ids.has(state.sel)) state.sel = null;
+    if (state.hover && !ids.has(state.hover)) state.hover = null;
+
+    const prev = simNodes;
+    simNodes = new Map();
+    const center = viewCenter();
+    const anchor = state.sel ? prev.get(state.sel) : null;
+    for (const p of people) {
+      let n = prev.get(p.id);
+      if (!n) {
+        n = { id: p.id };   // 最初の表示では位置を決めず、D3にらせん状に並べてもらう（毎回同じ配置になる）
+        if (prev.size) {
+          const ax = anchor ? anchor.x + 80 : center[0], ay = anchor ? anchor.y + 40 : center[1];
+          n.x = ax + (Math.random() - 0.5) * 50;
+          n.y = ay + (Math.random() - 0.5) * 50;
+        }
+      }
+      n.p = p;
+      simNodes.set(p.id, n);
+    }
+    const nodes = [...simNodes.values()];
+
+    const rels = validRels();
+    const pairs = d3.group(rels, (r) => (r.from < r.to ? r.from + '\u0001' + r.to : r.to + '\u0001' + r.from));
+    links = [];
+    for (const [pk, list] of pairs) {
+      const first = pk.split('\u0001')[0];
+      list.forEach((r, i) => {
+        const t = typeInfo(r.type), c = colorOf(t.color);
+        links.push({
+          r, key: relKey(r) + '#' + i, source: r.from, target: r.to, type: r.type, dir: isDirected(r),
+          color: c.css, colorKey: c.key, dash: DASHES[t.line] ?? '',
+          offset: (i - (list.length - 1) / 2) * 18, flip: r.from !== first,
+          labelT: list.length > 1 ? 0.32 + (0.36 * i) / (list.length - 1) : 0.5,
+          parallel: list.length,
+        });
+      });
+    }
+    // 同じ2人の線が何本あっても、引き寄せる強さは1本分にする（つながりの多い人ほど弱める）
+    const degree = d3.rollup(links.flatMap((l) => [l.source, l.target]), (v) => v.length, (id) => id);
+    for (const l of links) l.strength = 1 / Math.min(degree.get(l.source), degree.get(l.target)) / l.parallel;
+    sim.nodes(nodes);
+    sim.force('link').links(links);
+
+    renderMarkers();
+    renderLinks();
+    renderNodes(nodes);
+    renderLegend();
+    updateClasses();
+    ticked();
+    if (nodes.length) hideStageMsg();
+    else showStageMsg('まだ誰も登録されていません。「編集」から人を追加できます。');
+    if (reheat) sim.alpha(reheat).restart();
+  }
+  function renderMarkers() {
+    const need = new Map();
+    for (const l of links) if (l.dir) need.set(l.colorKey, l.color);
+    const sel = defs.selectAll('marker.arrow').data([...need], (d) => d[0]);
+    sel.exit().remove();
+    const en = sel.enter().append('marker').attr('class', 'arrow')
+      .attr('id', (d) => 'arrow-' + d[0]).attr('viewBox', '0 -5 10 10').attr('refX', 9).attr('refY', 0)
+      .attr('markerUnits', 'userSpaceOnUse').attr('markerWidth', 10).attr('markerHeight', 10).attr('orient', 'auto');
+    en.append('path').attr('d', 'M0,-4.5L10,0L0,4.5Z');
+    en.merge(sel).select('path').style('fill', (d) => d[1]);
+  }
+  function renderLinks() {
+    const sel = gLinks.selectAll('path.link').data(links, (l) => l.key);
+    sel.exit().remove();
+    sel.enter().append('path').attr('class', 'link').merge(sel)
+      .style('stroke', (l) => l.color)
+      .attr('stroke-dasharray', (l) => l.dash || null)
+      .attr('marker-end', (l) => (l.dir ? `url(#arrow-${l.colorKey})` : null));
+  }
+  function renderNodes(nodes) {
+    const sel = gNodes.selectAll('g.node').data(nodes, (d) => d.id);
+    sel.exit().remove();
+    const en = sel.enter().append('g').attr('class', 'node').attr('tabindex', 0).attr('role', 'button')
+      .on('click', (e, d) => { e.stopPropagation(); onNodeTap(d.id); })
+      .on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNodeTap(d.id); } })
+      .on('mouseenter', (e, d) => setHover(d.id))
+      .on('mouseleave', () => setHover(null))
+      .call(dragBehavior);
+    en.append('ellipse').attr('class', 'cap-shadow').attr('cx', 0).attr('cy', 31).attr('rx', 25).attr('ry', 4.5);
+    en.append('rect').attr('class', 'focus-ring').attr('x', -33).attr('y', -33).attr('width', 66).attr('height', 69).attr('rx', 15);
+    en.append('rect').attr('class', 'cap-skirt').attr('x', -27).attr('y', -27).attr('width', 54).attr('height', 57).attr('rx', 11);
+    const top = en.append('g').attr('class', 'cap-top');
+    top.append('rect').attr('class', 'cap-face').attr('x', -21).attr('y', -24).attr('width', 42).attr('height', 40).attr('rx', 8);
+    top.append('text').attr('class', 'cap-legend').attr('x', 0).attr('y', -4).attr('text-anchor', 'middle').attr('dominant-baseline', 'central');
+    top.append('image').attr('class', 'cap-icon').attr('x', -18).attr('y', -22).attr('width', 36).attr('height', 36)
+      .attr('clip-path', 'url(#capClip)').attr('preserveAspectRatio', 'xMidYMid slice');
+    en.append('text').attr('class', 'node-name').attr('x', 0).attr('y', 47).attr('text-anchor', 'middle');
+    en.append('title');
+
+    const all = en.merge(sel);
+    all.attr('aria-label', (d) => d.p.name + (xOf(d.p) ? `（@${xOf(d.p)}）` : ''));
+    all.select('title').text((d) => d.p.name);
+    all.select('.cap-legend').text((d) => initialOf(d.p.name));
+    all.select('.node-name').text((d) => shortName(d.p.name));
+    all.each(function (d) {
+      const img = this.querySelector('.cap-icon');
+      const legend = this.querySelector('.cap-legend');
+      const url = safeIcon(d.p.icon);
+      if (!url) { img.removeAttribute('href'); img.style.display = 'none'; legend.style.display = ''; img.dataset.src = ''; return; }
+      if (img.dataset.src === url) return;
+      img.dataset.src = url;
+      img.style.display = '';
+      img.onload = () => { legend.style.display = 'none'; };
+      img.onerror = () => { img.style.display = 'none'; legend.style.display = ''; };
+      img.setAttribute('href', url);
+    });
+  }
+  function ticked() {
+    gNodes.selectAll('g.node').attr('transform', (d) => `translate(${d.x.toFixed(1)},${d.y.toFixed(1)})`);
+    gLinks.selectAll('path.link').attr('d', linkPath);
+    gLabels.selectAll('text.edge-label').attr('x', (l) => l._mx).attr('y', (l) => l._my);
+  }
+  // 2人の間の線（同じ2人に複数の関係があるときは、少しずつ曲げて重ならないようにする）
+  function linkPath(l) {
+    const a = l.source, b = l.target;
+    const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || 1;
+    let nx = -dy / dist, ny = dx / dist;
+    if (l.flip) { nx = -nx; ny = -ny; }
+    const cx = (a.x + b.x) / 2 + nx * l.offset * 2, cy = (a.y + b.y) / 2 + ny * l.offset * 2;
+    const p0 = capEdge(a, cx, cy, 3), p2 = capEdge(b, cx, cy, l.dir ? 4 : 3);
+    // ラベルの位置（同じ2人の線が複数あるときは、線ごとに位置をずらして重ならないようにする）
+    const s = l.flip ? 1 - l.labelT : l.labelT, u = 1 - s;   // 向きが逆の線でも、同じ基準でずらす
+    l._mx = u * u * p0[0] + 2 * u * s * cx + s * s * p2[0];
+    l._my = u * u * p0[1] + 2 * u * s * cy + s * s * p2[1];
+    const f = (v) => v.toFixed(1);
+    return `M${f(p0[0])},${f(p0[1])}Q${f(cx)},${f(cy)} ${f(p2[0])},${f(p2[1])}`;
+  }
+  function capEdge(n, tx, ty, pad) {
+    let dx = tx - n.x, dy = ty - n.y;
+    const len = Math.hypot(dx, dy) || 1;
+    dx /= len; dy /= len;
+    const hh = dy > 0 ? CAP_BOTTOM : CAP_TOP;
+    const t = Math.min(CAP_HW / Math.max(Math.abs(dx), 1e-6), hh / Math.max(Math.abs(dy), 1e-6));
+    return [n.x + dx * (t + pad), n.y + dy * (t + pad)];
+  }
+  const endId = (v) => (v && typeof v === 'object' ? v.id : v);
+  function updateClasses() {
+    const f = state.focus || (state.edit ? null : state.hover);
+    const visible = (l) => !state.hidden.has(l.type);
+    const touches = (l) => endId(l.source) === f || endId(l.target) === f;
+    const near = new Set();
+    if (f) {
+      near.add(f);
+      for (const l of links) if (visible(l) && touches(l)) { near.add(endId(l.source)); near.add(endId(l.target)); }
+    }
+    svg.classed('has-focus', !!f);
+    gNodes.selectAll('g.node')
+      .classed('is-near', (d) => near.has(d.id))
+      .classed('is-focus', (d) => d.id === state.focus)
+      .classed('is-selected', (d) => d.id === state.sel)
+      .attr('aria-pressed', (d) => (state.edit ? String(d.id === state.sel) : null));
+    gLinks.selectAll('path.link')
+      .classed('is-near', (l) => !!f && touches(l))
+      .style('display', (l) => (visible(l) ? null : 'none'));
+    const labeled = f ? links.filter((l) => visible(l) && touches(l)) : [];
+    const ls = gLabels.selectAll('text.edge-label').data(labeled, (l) => l.key);
+    ls.exit().remove();
+    ls.enter().append('text').attr('class', 'edge-label').attr('text-anchor', 'middle').attr('dominant-baseline', 'central')
+      .merge(ls).text((l) => l.type).attr('x', (l) => l._mx).attr('y', (l) => l._my);
+  }
+  function settle() {
+    sim.alpha(1);
+    for (let i = 0; i < 300; i++) sim.tick();
+    ticked();
+    fitView(false);
+  }
+  function fitView(animate = true) {
+    const nodes = [...simNodes.values()];
+    if (!nodes.length) return;
+    const [x0, x1] = d3.extent(nodes, (d) => d.x), [y0, y1] = d3.extent(nodes, (d) => d.y);
+    const { w, ht } = svgSize();
+    const k = Math.max(0.15, Math.min(1.3, (w - 24) / (x1 - x0 + 120), (ht - 24) / (y1 - y0 + 150)));
+    const t = d3.zoomIdentity.translate(w / 2, ht / 2).scale(k).translate(-(x0 + x1) / 2, -((y0 + y1) / 2 + 12));
+    (animate && !reduceMotion() ? svg.transition().duration(450) : svg).call(zoom.transform, t);
+  }
+  function centerOn(id) {
+    const n = simNodes.get(id);
+    if (!n) return;
+    const { w, ht } = svgSize();
+    const sheetOpen = !$('#sheet').hidden, wide = innerWidth >= 760;
+    const cx = sheetOpen && wide ? (w - 360) / 2 : w / 2;
+    const cy = sheetOpen && !wide ? ht * 0.28 : ht / 2;
+    const k = Math.min(Math.max(d3.zoomTransform(svg.node()).k, 0.6), 1.6);
+    const t = d3.zoomIdentity.translate(cx, cy).scale(k).translate(-n.x, -n.y);
+    (reduceMotion() ? svg : svg.transition().duration(450)).call(zoom.transform, t);
+  }
+
+  // ===== 凡例 =====
+  function lineSample(t, directed) {
+    const c = colorOf(t.color), dir = directed ?? !!t.directed;
+    const el = svgEl('svg', { width: 28, height: 10, viewBox: '0 0 28 10', class: 'line-sample', 'aria-hidden': 'true' });
+    const line = svgEl('line', { x1: 2, y1: 5, x2: dir ? 20 : 26, y2: 5, 'stroke-width': 2, 'stroke-linecap': 'round' });
+    line.style.stroke = c.css;
+    const dash = SAMPLE_DASHES[t.line];
+    if (dash) line.setAttribute('stroke-dasharray', dash);
+    el.append(line);
+    if (dir) { const tri = svgEl('path', { d: 'M19,1.2L27,5L19,8.8Z' }); tri.style.fill = c.css; el.append(tri); }
+    return el;
+  }
+  function renderLegend() {
+    const counts = d3.rollup(validRels(), (v) => v.length, (r) => r.type);
+    const allDirected = d3.rollup(validRels(), (v) => v.every(isDirected), (r) => r.type);
+    const labels = [
+      ...state.data.relationTypes.map((t) => t.label).filter((l) => counts.has(l)),
+      ...[...counts.keys()].filter((l) => !state.T.map.has(l)).sort((a, b) => a.localeCompare(b, 'ja')),
+    ];
+    const box = $('#legend');
+    fill(box);
+    let prevGroup = null;
+    for (const label of labels) {
+      const t = typeInfo(label), g = groupOf(t), shown = !state.hidden.has(label);
+      if (prevGroup !== null && g !== prevGroup) box.append(h('span', { class: 'legend-sep', 'aria-hidden': 'true' }));
+      prevGroup = g;
+      box.append(h('button', {
+        type: 'button', class: 'chip', 'aria-pressed': String(shown), title: (shown ? '隠す：' : '表示する：') + label,
+        onclick: () => { if (state.hidden.has(label)) state.hidden.delete(label); else state.hidden.add(label); renderLegend(); updateClasses(); },
+      }, lineSample(t, t.custom ? allDirected.get(label) : undefined), h('span', { class: 'chip-label', text: label }), h('span', { class: 'chip-count', text: String(counts.get(label)) })));
+    }
+    box.hidden = labels.length === 0;
+  }
+
+  // ===== 操作 =====
+  function onNodeTap(id) {
+    if (state.edit) {
+      if (!state.sel) state.sel = id;
+      else if (state.sel === id) state.sel = null;
+      else { openRelationForm(state.sel, id); return; }
+      updateClasses(); updateHint();
+      return;
+    }
+    state.focus = id;
+    updateClasses();
+    openSheet(id);
+    revealNode(id);
+  }
+  // 詳細を開いたとき、選んだ人が詳細の下に隠れていたら、見える位置まで図をずらす
+  function revealNode(id) {
+    const n = simNodes.get(id);
+    if (!n) return;
+    const t = d3.zoomTransform(svg.node());
+    const [sx, sy] = t.apply([n.x, n.y]);
+    const { w, ht } = svgSize();
+    let dx = 0, dy = 0;
+    if (innerWidth >= 760) {
+      if (sx > w - 360 - 50) dx = (w - 360) / 2 - sx;
+    } else {
+      const top = ht - $('#sheet').getBoundingClientRect().height;
+      if (sy > top - 70) dy = top * 0.45 - sy;
+    }
+    if (!dx && !dy) return;
+    (reduceMotion() ? svg : svg.transition().duration(350)).call(zoom.translateBy, dx / t.k, dy / t.k);
+  }
+  function onBackgroundTap() {
+    if (state.edit) { if (state.sel) { state.sel = null; updateClasses(); updateHint(); } return; }
+    if (state.focus) { state.focus = null; updateClasses(); closeSheet(); }
+  }
+  function setHover(id) {
+    if (!canHover() || state.hover === id) return;
+    state.hover = id;
+    if (!state.focus && !state.edit) updateClasses();
+  }
+  function focusPerson(id, center) {
+    if (!personById(id)) return;
+    if (state.edit) {
+      if (center) centerOn(id);
+      if (state.sel && state.sel !== id) { openRelationForm(state.sel, id); return; }   // 1人目を選んでいれば、検索で選んだ人とつなぐ
+      state.sel = id;
+      updateHint();
+      updateClasses();
+      return;
+    }
+    state.focus = id;
+    openSheet(id);
+    updateClasses();
+    if (center) centerOn(id);
+  }
+  function setEdit(on) {
+    state.edit = on; state.sel = null; state.hover = null;
+    if (on) { state.focus = null; closeSheet(); }
+    document.body.classList.toggle('editing', on);
+    const b = $('#editBtn');
+    b.textContent = on ? '編集を終える' : '編集';
+    b.setAttribute('aria-pressed', String(on));
+    b.classList.toggle('primary', on);
+    $('#addBtn').hidden = !on;
+    updateHint();
+    updateClasses();
+  }
+  function updateHint() {
+    const el = $('#hint');
+    if (!state.edit) { el.hidden = true; return; }
+    const p = state.sel && personById(state.sel);
+    if (!p) fill(el, h('span', { text: '2人を順にタップすると、関係をつなげます' }));
+    else {
+      fill(el, 
+        h('span', null, '「', h('b', { text: shortName(p.name, 12) }), '」とつなぐ相手をタップ'),
+        h('span', { class: 'hint-actions' },
+          h('button', { type: 'button', class: 'btn small', onclick: () => openPersonForm(p.id) }, 'この人を編集'),
+          h('button', { type: 'button', class: 'btn small ghost', onclick: () => { state.sel = null; updateClasses(); updateHint(); } }, '解除')));
+    }
+    el.hidden = false;
+  }
+
+  // ===== 人の詳細 =====
+  function avatarEl(p, size = 36) {
+    const el = h('span', { class: 'avatar', style: `--s:${size}px`, 'aria-hidden': 'true' }, initialOf(p.name));
+    const url = safeIcon(p.icon);
+    if (url) {
+      const img = h('img', { src: url, alt: '', decoding: 'async' });
+      img.addEventListener('error', () => img.remove());
+      el.append(img);
+    }
+    return el;
+  }
+  function personChip(id, selfId, plain) {
+    const p = personById(id), name = p ? p.name : id;
+    if (plain || id === selfId) return h('b', { text: name });
+    return h('button', { type: 'button', class: 'person-link', onclick: () => focusPerson(id, true) }, name);
+  }
+  function relSentence(r, selfId, plain) {
+    const t = typeInfo(r.type);
+    const A = personChip(r.from, selfId, plain), B = personChip(r.to, selfId, plain);
+    if (isDirected(r)) return hasSlots(t.description) ? fillTemplate(t.description, A, B) : [A, ' → ', B];
+    if (selfId) return [r.from === selfId ? B : A];
+    return [A, ' と ', B];
+  }
+  function relItem(r, selfId, extra, plain) {
+    const t = typeInfo(r.type);
+    return h('li', { class: 'rel-item' },
+      h('span', { class: 'rel-type' }, lineSample(t, isDirected(r)), h('span', { text: r.type })),
+      h('span', { class: 'rel-sentence' }, relSentence(r, selfId, plain)),
+      extra || h('span'),
+      r.note ? h('span', { class: 'rel-note', text: r.note }) : null);
+  }
+  function openSheet(id) {
+    const p = personById(id);
+    if (!p) return;
+    const x = xOf(p);
+    const rels = validRels().filter((r) => r.from === id || r.to === id).sort(relSort);
+    const sheet = $('#sheet');
+    fill(sheet, 
+      h('div', { class: 'sheet-grip', 'aria-hidden': 'true' }),
+      h('div', { class: 'sheet-head' },
+        avatarEl(p, 56),
+        h('div', { class: 'sheet-title' },
+          h('h2', { text: p.name }),
+          x ? h('a', { class: 'x-link', href: 'https://x.com/' + x, target: '_blank', rel: 'noopener noreferrer' }, `@${x} をXで見る`) : null),
+        h('button', { type: 'button', class: 'icon-btn', 'aria-label': '閉じる', onclick: () => { state.focus = null; updateClasses(); closeSheet(); } }, '×')),
+      p.note ? h('p', { class: 'sheet-note', text: p.note }) : null,
+      h('h3', { class: 'sheet-sub', text: `関係（${rels.length}）` }),
+      rels.length ? h('ul', { class: 'rel-list' }, rels.map((r) => relItem(r, id))) : h('p', { class: 'muted', text: 'まだ関係が登録されていません。' }));
+    sheet.hidden = false;
+    sheet.scrollTop = 0;
+  }
+  function closeSheet() { $('#sheet').hidden = true; }
+
+  // ===== 検索 =====
+  function setupSearch() {
+    const input = $('#search'), list = $('#searchResults');
+    const pick = (id) => { input.value = ''; list.hidden = true; input.blur(); focusPerson(id, true); };
+    const show = () => {
+      const q = input.value.trim().toLowerCase();
+      if (!q) { list.hidden = true; return; }
+      const hits = state.data.people.filter((p) => p.name.toLowerCase().includes(q) || xOf(p).toLowerCase().includes(q) || p.id.toLowerCase().includes(q)).slice(0, 8);
+      fill(list, ...(hits.length
+        ? hits.map((p) => h('li', null, h('button', { type: 'button', onclick: () => pick(p.id) }, avatarEl(p, 28), h('span', { text: p.name }), xOf(p) ? h('span', { class: 'sr-x', text: '@' + xOf(p) }) : null)))
+        : [h('li', { class: 'empty', text: '見つかりません' })]));
+      list.hidden = false;
+    };
+    input.addEventListener('input', show);
+    input.addEventListener('focus', show);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !imeActive(e)) { const b = list.querySelector('button'); if (b) b.click(); }
+      if (e.key === 'Escape') { input.value = ''; list.hidden = true; }
+    });
+    document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.search')) list.hidden = true; });
+  }
+
+  // ===== ダイアログ =====
+  const modals = [];
+  // 日本語入力の変換中に押した Enter は、送信に使わない
+  const imeActive = (e) => e.isComposing || e.keyCode === 229;
+  // ダイアログ内の入力欄で Enter を押したら submit() する
+  function enterSubmits(root, submit) {
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || imeActive(e) || !e.target.matches('input[type="text"], input[type="url"]')) return;
+      e.preventDefault();
+      submit();
+    });
+  }
+  function openModal({ title, body, actions, wide, autofocus = true }) {
+    const prevFocus = document.activeElement;
+    clearTimeout(toastTimer);
+    $('#toast').hidden = true;   // 前の操作のお知らせがボタンに重ならないように消す
+    const api = {
+      onClose: null,
+      close() {
+        if (!backdrop.isConnected) return;
+        backdrop.remove();
+        const i = modals.indexOf(api);
+        if (i >= 0) modals.splice(i, 1);
+        if (api.onClose) api.onClose();
+        if (prevFocus && prevFocus.isConnected && prevFocus.focus) prevFocus.focus({ preventScroll: true });
+      },
+    };
+    const box = h('div', { class: 'modal' + (wide ? ' wide' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': title, tabindex: '-1' },
+      h('div', { class: 'modal-head' }, h('h2', { text: title }), h('button', { type: 'button', class: 'icon-btn', 'aria-label': '閉じる', onclick: () => api.close() }, '×')),
+      h('div', { class: 'modal-body' }, body),
+      actions && actions.length ? h('div', { class: 'modal-foot' }, actions) : null);
+    const backdrop = h('div', { class: 'modal-backdrop' }, box);
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) api.close(); });
+    modals.push(api);
+    document.body.append(backdrop);
+    requestAnimationFrame(() => {
+      const first = autofocus && !matchMedia('(pointer: coarse)').matches && box.querySelector('input[type="text"]');
+      (first || box).focus({ preventScroll: true });
+    });
+    return api;
+  }
+  function askConfirm(message, okLabel, danger) {
+    return new Promise((resolve) => {
+      let answered = false;
+      const done = (v) => { answered = true; m.close(); resolve(v); };
+      const m = openModal({
+        title: '確認', body: h('p', { class: 'confirm-text', text: message }),
+        actions: [
+          h('button', { type: 'button', class: 'btn', onclick: () => done(false) }, 'キャンセル'),
+          h('button', { type: 'button', class: 'btn ' + (danger ? 'danger-fill' : 'primary'), onclick: () => done(true) }, okLabel || 'OK'),
+        ],
+      });
+      m.onClose = () => { if (!answered) resolve(false); };
+    });
+  }
+  function field(label, input, help, required) {
+    return h('div', { class: 'field' },
+      h('label', { for: input.id }, label, required ? h('span', { class: 'req', text: '必須' }) : null),
+      input,
+      help ? h('p', { class: 'help', text: help }) : null);
+  }
+
+  // ===== 人の追加・編集 =====
+  function loadImage(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('画像を読み込めませんでした。別の画像を選んでください'));
+      img.src = src;
+    });
+  }
+  // 画像を中央で正方形に切り抜いて、ICON_SIZE px の JPEG にする
+  async function fileToIcon(file) {
+    if (file.type && !file.type.startsWith('image/')) throw new Error('画像ファイルを選んでください');
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await loadImage(url);
+      const w = img.naturalWidth, ht = img.naturalHeight, side = Math.min(w, ht);
+      if (!side) throw new Error('画像を読み込めませんでした');
+      let size = Math.min(side, 1024);
+      let cv = document.createElement('canvas');
+      cv.width = cv.height = size;
+      let ctx = cv.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, (w - side) / 2, (ht - side) / 2, side, side, 0, 0, size, size);
+      while (size / 2 >= ICON_SIZE) {   // 少しずつ縮めると、きれいに小さくなる
+        const ns = Math.round(size / 2), next = document.createElement('canvas');
+        next.width = next.height = ns;
+        ctx = next.getContext('2d');
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(cv, 0, 0, ns, ns);
+        cv = next; size = ns;
+      }
+      const out = document.createElement('canvas');
+      out.width = out.height = ICON_SIZE;
+      ctx = out.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, ICON_SIZE, ICON_SIZE);
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(cv, 0, 0, ICON_SIZE, ICON_SIZE);
+      return out.toDataURL('image/jpeg', 0.85);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+  function relationsEditor(id) {
+    const ul = h('ul', { class: 'rel-list' });
+    const paint = () => {
+      const rels = validRels().filter((r) => r.from === id || r.to === id).sort(relSort);
+      if (!rels.length) { fill(ul, h('li', { class: 'help', text: 'まだ関係がありません。相関図で2人を順にタップすると、つなげます。' })); return; }
+      fill(ul, ...rels.map((r) => relItem(r, id, h('button', {
+        type: 'button', class: 'icon-btn small', 'aria-label': 'この関係を削除', title: 'この関係を削除',
+        onclick: () => { const k = relKey(r); change((d) => { d.relations = d.relations.filter((x) => relKey(x) !== k); }, '関係を削除しました'); paint(); },
+      }, '×'), true)));
+    };
+    paint();
+    return h('div', { class: 'field' }, h('span', { class: 'label', text: '関係' }), ul);
+  }
+  function openPersonForm(id) {
+    const editing = id ? personById(id) : null;
+    let iconValue = editing && safeIcon(editing.icon) ? editing.icon : '';
+    const nameIn = h('input', { type: 'text', id: 'pf-name', value: editing ? editing.name : '', maxlength: 40, autocomplete: 'off' });
+    const xIn = h('input', { type: 'text', id: 'pf-x', value: editing ? editing.x || '' : '', placeholder: '例：alice_kbd', autocomplete: 'off', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false' });
+    const urlIn = h('input', { type: 'url', id: 'pf-icon', value: iconValue.startsWith('data:') ? '' : iconValue, placeholder: 'または画像のURL（https://…）', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false' });
+    const noteIn = h('input', { type: 'text', id: 'pf-note', value: editing ? editing.note || '' : '', maxlength: 80, placeholder: '例：分割キーボードを作っています', autocomplete: 'off' });
+    const file = h('input', { type: 'file', accept: 'image/*', hidden: true, class: 'icon-file' });
+    const preview = h('span', { class: 'icon-preview' });
+    const iconHelp = h('p', { class: 'help' });
+    const err = h('p', { class: 'error', role: 'alert' });
+    const removeBtn = h('button', { type: 'button', class: 'btn small ghost', onclick: () => { iconValue = ''; urlIn.value = ''; paint(); } }, 'アイコンを外す');
+    function paint() {
+      fill(preview, avatarEl({ name: nameIn.value || '?', icon: iconValue }, 64));
+      removeBtn.hidden = !iconValue;
+      iconHelp.textContent = iconValue.startsWith('data:')
+        ? '選んだ画像を96pxに縮小して、データに埋め込みます。'
+        : iconValue
+          ? 'URLの画像を表示します。元の画像が変わると、表示されなくなることがあります。'
+          : 'Xのアイコンを使うなら、Xでアイコン画像を保存して「画像を選ぶ」から選ぶのが確実です。';
+    }
+    file.addEventListener('change', async () => {
+      const f = file.files && file.files[0];
+      file.value = '';
+      if (!f) return;
+      try { iconValue = await fileToIcon(f); urlIn.value = ''; err.textContent = ''; paint(); }
+      catch (e) { err.textContent = e.message || '画像を読み込めませんでした'; }
+    });
+    urlIn.addEventListener('input', () => {
+      const v = urlIn.value.trim();
+      if (!v) { if (!iconValue.startsWith('data:')) iconValue = ''; }
+      else if (safeIcon(v)) iconValue = v;
+      paint();
+    });
+    nameIn.addEventListener('input', paint);
+    paint();
+
+    function save() {
+      const name = nameIn.value.trim();
+      if (!name) { err.textContent = '名前を入力してください'; nameIn.focus(); return; }
+      const x = parseX(xIn.value);
+      if (x === null) { err.textContent = 'XのIDは、英数字と _ の15文字以内で入力してください'; xIn.focus(); return; }
+      if (x) {
+        const dup = state.data.people.find((p) => p !== editing && xOf(p).toLowerCase() === x.toLowerCase());
+        if (dup) { err.textContent = `同じXのIDの人がすでにいます（${dup.name}）`; return; }
+      }
+      const urlText = urlIn.value.trim();
+      if (urlText && !safeIcon(urlText)) { err.textContent = '画像のURLは https:// で始まるものを入れてください'; urlIn.focus(); return; }
+      const icon = urlText || (iconValue.startsWith('data:') ? iconValue : '');
+      const note = noteIn.value.trim();
+      m.close();
+      if (editing) {
+        const pid = editing.id;
+        change((d) => {
+          const p = d.people.find((q) => q.id === pid);
+          if (!p) return;
+          p.name = name; setOpt(p, 'x', x); setOpt(p, 'icon', icon); setOpt(p, 'note', note);
+        }, '保存しました');
+        if (!$('#sheet').hidden && state.focus === pid) openSheet(pid);
+        updateHint();
+      } else {
+        const pid = makeId(x);
+        change((d) => { const p = { id: pid, name }; setOpt(p, 'x', x); setOpt(p, 'icon', icon); setOpt(p, 'note', note); d.people.push(p); }, '追加しました');
+        state.sel = pid;   // 追加した人をそのまま選んでおき、すぐにつなげるようにする
+        updateClasses(); updateHint(); centerOn(pid);
+      }
+    }
+
+    const actions = [];
+    if (editing) {
+      actions.push(h('button', {
+        type: 'button', class: 'btn danger',
+        onclick: async () => {
+          const ok = await askConfirm(`「${editing.name}」と、その人の関係をすべて削除します。`, '削除する', true);
+          if (!ok) return;
+          const pid = editing.id;
+          m.close();
+          change((d) => { d.people = d.people.filter((p) => p.id !== pid); d.relations = d.relations.filter((r) => r.from !== pid && r.to !== pid); }, '削除しました');
+          updateHint();
+        },
+      }, 'この人を削除'), h('span', { class: 'spacer' }));
+    }
+    actions.push(h('button', { type: 'button', class: 'btn', onclick: () => m.close() }, 'キャンセル'));
+    actions.push(h('button', { type: 'button', class: 'btn primary', onclick: save }, editing ? '保存' : '追加'));
+
+    const body = h('div', { class: 'form' },
+      field('名前', nameIn, null, true),
+      field('XのID', xIn, '@はなくても大丈夫です。プロフィールのURLを貼っても読み取ります。'),
+      h('div', { class: 'field' },
+        h('label', { for: 'pf-icon', text: 'アイコン' }),
+        h('div', { class: 'icon-row' }, preview,
+          h('div', { class: 'icon-actions' }, h('button', { type: 'button', class: 'btn small', onclick: () => file.click() }, '画像を選ぶ'), removeBtn)),
+        urlIn, iconHelp, file),
+      field('ひとこと', noteIn),
+      editing ? relationsEditor(editing.id) : null,
+      err,
+      h('p', { class: 'help', text: '登録は本人が行うか、本人の了承を得てから行ってください。' }),
+      editing ? h('p', { class: 'help', text: `ID：${editing.id}（関係をつなぐための名前なので、ここでは変えられません）` }) : null);
+    enterSubmits(body, save);
+    const m = openModal({ title: editing ? '人を編集' : '人を追加', body, actions });
+  }
+
+  // ===== 関係をつなぐ =====
+  function openRelationForm(aId, bId) {
+    const A = personById(aId), B = personById(bId);
+    if (!A || !B) return;
+    let chosen = null, from = aId, to = bId;
+    const err = h('p', { class: 'error', role: 'alert' });
+    const preview = h('p', { class: 'rel-preview' });
+    const customIn = h('input', { type: 'text', id: 'rf-custom', maxlength: 30, placeholder: '自由に入力（例：オフ会仲間）', autocomplete: 'off' });
+    const dirChk = h('input', { type: 'checkbox', id: 'rf-dir' });
+    const dirRow = h('label', { class: 'check', for: 'rf-dir' }, dirChk, '矢印をつける（向きのある関係）');
+    const swapBtn = h('button', { type: 'button', class: 'btn small', onclick: () => { [from, to] = [to, from]; refresh(); } }, '向きを入れ替える');
+    const noteIn = h('input', { type: 'text', id: 'rf-note', maxlength: 60, placeholder: '例：ケースの設計を担当', autocomplete: 'off' });
+    const chips = [];
+    const groups = new Map();
+    for (const t of state.data.relationTypes) {
+      const g = groupOf(t);
+      if (!groups.has(g)) groups.set(g, []);
+      groups.get(g).push(t);
+    }
+    const picker = h('div', { class: 'type-picker' });
+    for (const [g, list] of groups) {
+      picker.append(h('div', { class: 'type-group' },
+        h('span', { class: 'type-group-name', text: g }),
+        h('div', { class: 'type-chips' }, list.map((t) => {
+          const b = h('button', {
+            type: 'button', class: 'chip choice', 'aria-pressed': 'false', 'data-label': t.label,
+            onclick: () => { chosen = chosen === t.label ? null : t.label; if (chosen) customIn.value = ''; refresh(); },
+          }, lineSample(t), h('span', { text: t.label }));
+          chips.push(b);
+          return b;
+        }))));
+    }
+    customIn.addEventListener('input', () => {
+      const v = customIn.value.trim();
+      chosen = state.T.map.has(v) ? v : null;   // 候補と同じ言葉を入れたら、その候補を選んだことにする
+      refresh();
+    });
+    dirChk.addEventListener('change', refresh);
+    const customText = () => customIn.value.trim();
+    const currentType = () => chosen || customText();
+    const currentDir = () => (chosen ? !!typeInfo(chosen).directed : !!customText() && dirChk.checked);
+    const nameOf = (id) => h('b', { text: personById(id).name });
+    function refresh() {
+      for (const b of chips) b.setAttribute('aria-pressed', String(b.dataset.label === chosen));
+      const t = currentType(), dir = currentDir();
+      dirRow.hidden = !!chosen;
+      swapBtn.hidden = !t || !dir;
+      err.textContent = '';
+      if (!t) { preview.className = 'rel-preview muted'; fill(preview, '関係の種類を選ぶか、自由に入力してください'); return; }
+      preview.className = 'rel-preview';
+      const ti = typeInfo(t);
+      if (dir) fill(preview, ...(hasSlots(ti.description) ? fillTemplate(ti.description, nameOf(from), nameOf(to)) : [nameOf(from), ' → ', nameOf(to), `（${t}）`]));
+      else fill(preview, nameOf(aId), ' と ', nameOf(bId), `：${ti.description && !hasSlots(ti.description) ? ti.description : t}`);
+    }
+    function save() {
+      const t = currentType();
+      if (!t) { err.textContent = '関係の種類を選ぶか、入力してください'; return; }
+      const r = { from, to, type: t };
+      if (!chosen && currentDir()) r.directed = true;
+      const note = noteIn.value.trim();
+      if (note) r.note = note;
+      const k = relKey(r);
+      if (state.data.relations.some((x) => relKey(x) === k)) { err.textContent = 'この2人には、同じ関係がすでにあります'; return; }
+      m.close();
+      change((d) => { d.relations.push(r); }, 'つなぎました');
+      updateHint();
+    }
+    const body = h('div', { class: 'form' },
+      h('div', { class: 'field' },
+        h('span', { class: 'label', text: '関係の種類' }),
+        picker,
+        h('div', { class: 'custom-type' }, h('span', { class: 'type-group-name', text: OTHER_GROUP }), customIn, dirRow)),
+      h('div', { class: 'preview-row' }, preview, swapBtn),
+      field('メモ（任意）', noteIn),
+      err);
+    enterSubmits(body, save);
+    const m = openModal({
+      title: `${A.name} と ${B.name} をつなぐ`, body, autofocus: false,
+      actions: [
+        h('button', { type: 'button', class: 'btn', onclick: () => m.close() }, 'キャンセル'),
+        h('button', { type: 'button', class: 'btn primary', onclick: save }, 'つなぐ'),
+      ],
+    });
+    refresh();
+  }
+
+  // ===== 一覧 =====
+  function openList() {
+    const rels = validRels();
+    const counts = new Map();
+    for (const r of rels) { counts.set(r.from, (counts.get(r.from) || 0) + 1); counts.set(r.to, (counts.get(r.to) || 0) + 1); }
+    const people = [...state.data.people].sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+    let m;
+    const peopleList = people.length
+      ? h('ul', { class: 'people-list' }, people.map((p) => h('li', null, h('button', { type: 'button', onclick: () => { m.close(); focusPerson(p.id, true); } },
+        avatarEl(p, 36),
+        h('span', { class: 'pl-main' }, h('span', { class: 'pl-name', text: p.name }), xOf(p) ? h('span', { class: 'pl-x', text: '@' + xOf(p) }) : null),
+        h('span', { class: 'pl-count', text: `${counts.get(p.id) || 0}件` })))))
+      : h('p', { class: 'muted', text: 'まだ誰も登録されていません。' });
+    const relList = rels.length
+      ? h('ul', { class: 'rel-list' }, [...rels].sort(relSort).map((r) => relItem(r, null)))
+      : h('p', { class: 'muted', text: 'まだ関係が登録されていません。' });
+    relList.addEventListener('click', (e) => { if (e.target.closest('.person-link')) m.close(); }, true);
+    relList.hidden = true;
+    const tabPeople = h('button', { type: 'button', class: 'tab', role: 'tab', 'aria-selected': 'true', onclick: () => setTab(0) }, `人（${people.length}）`);
+    const tabRels = h('button', { type: 'button', class: 'tab', role: 'tab', 'aria-selected': 'false', onclick: () => setTab(1) }, `関係（${rels.length}）`);
+    function setTab(i) {
+      tabPeople.setAttribute('aria-selected', String(i === 0));
+      tabRels.setAttribute('aria-selected', String(i === 1));
+      peopleList.hidden = i !== 0;
+      relList.hidden = i !== 1;
+    }
+    m = openModal({ title: '一覧', body: [h('div', { class: 'tabs', role: 'tablist' }, tabPeople, tabRels), peopleList, relList], wide: true });
+  }
+
+  // ===== 申請・書き出し =====
+  async function copyText(text, area) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) { /* 下のやり方を試す */ }
+    try {
+      const ta = area || h('textarea', { style: 'position:fixed;top:0;left:0;opacity:0', value: text });
+      if (!area) document.body.append(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      if (!area) ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+  function downloadBlob(name, blob) {
+    const url = URL.createObjectURL(blob);
+    const a = h('a', { href: url, download: name });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+  const download = (name, text) => downloadBlob(name, new Blob([text], { type: 'text/yaml;charset=utf-8' }));
+  function dataUrlToBlob(dataUrl) {
+    const [head, b64] = dataUrl.split(',');
+    const type = (head.match(/^data:([^;]+)/) || [])[1] || 'application/octet-stream';
+    const bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type });
+  }
+  const repoOf = () => (/^[\w.-]+\/[\w.-]+$/.test(state.data.site.repo || '') ? state.data.site.repo : '');
+
+  // GitHubの申請フォームに入れる内容。選んだ「自分」に関わる変更だけを入れる
+  function buildRequest(selfId) {
+    const T = state.T, d = state.diff;
+    const self = personById(selfId);
+    const baseSelf = state.base.people.find((p) => p.id === selfId) || null;
+    const problems = [], skipped = new Set();
+    const x = xOf(self);
+    if (!x) problems.push('XのIDが登録されていません。相関図でこの人を選び、「この人を編集」からXのIDを入れてください。');
+    else if (baseSelf && xOf(baseSelf) && xOf(baseSelf).toLowerCase() !== x.toLowerCase()) problems.push('XのIDの変更は申請ではできません。管理者に相談してください。');
+    const baseIds = new Set(state.base.people.map((p) => p.id));
+    const touches = (r) => r.from === selfId || r.to === selfId;
+    const add = [], remove = [];
+    for (const r of d.addRelations.filter(touches)) {
+      const other = r.from === selfId ? r.to : r.from;
+      if (!baseIds.has(other)) { skipped.add(personById(other)?.name || other); continue; }
+      add.push(C.formatRelationLine(r, selfId, state.data, T));
+    }
+    for (const r of d.removeRelations.filter(touches)) remove.push(C.formatRelationLine(r, selfId, state.base, T));
+    const isNew = !baseSelf;
+    const nameChanged = isNew || self.name !== baseSelf.name;
+    const noteChanged = (self.note || '') !== ((baseSelf && baseSelf.note) || '');
+    const iconChanged = (self.icon || '') !== ((baseSelf && baseSelf.icon) || '') && !!safeIcon(self.icon || '');
+    const iconFile = iconChanged && self.icon.startsWith('data:') ? self.icon : '';
+    const iconUrl = iconChanged && !iconFile ? self.icon : '';
+    const others = d.addPeople.filter((p) => p.id !== selfId).length + d.updatePeople.filter((p) => p.id !== selfId).length
+      + d.removePeople.length + d.addRelations.filter((r) => !touches(r)).length + d.removeRelations.filter((r) => !touches(r)).length;
+    const fields = {
+      x, name: nameChanged ? self.name : '', note: noteChanged ? self.note || '' : '', icon: iconUrl,
+      relations: add.join('\n'), remove_relations: remove.join('\n'),
+    };
+    const hasChange = isNew || nameChanged || noteChanged || iconChanged || add.length > 0 || remove.length > 0;
+    return { fields, add, remove, iconFile, iconChanged, skipped: [...skipped], others, problems, hasChange };
+  }
+  function requestUrl(repo, fields, withRelations = true) {
+    const q = new URLSearchParams();
+    q.set('template', REQUEST_TEMPLATE);
+    q.set('title', `登録申請：${fields.name || fields.x}`);
+    for (const k of ['x', 'name', 'note', 'icon', 'relations', 'remove_relations']) {
+      if (!withRelations && (k === 'relations' || k === 'remove_relations')) continue;
+      if (fields[k]) q.set(k, fields[k]);
+    }
+    return `https://github.com/${repo}/issues/new?${q.toString()}`;
+  }
+  function openRequestForm(repo, req) {
+    let url = requestUrl(repo, req.fields);
+    if (url.length > 7000) {   // URLが長すぎると開けないので、関係の欄はコピーして貼ってもらう
+      copyText(['追加する関係：', req.fields.relations, '', '削除する関係：', req.fields.remove_relations].join('\n'));
+      url = requestUrl(repo, req.fields, false);
+      toast('関係が多いので、関係の欄はコピーしました。フォームの欄に貼り付けてください', 6000);
+    }
+    window.open(url, '_blank', 'noopener');
+  }
+  function requestSection(d) {
+    const sec = h('section', { class: 'export-sec' }, h('h3', { text: 'GitHubで申請する' }));
+    const repo = repoOf();
+    if (diffEmpty(d)) { sec.append(h('p', { class: 'muted', text: '未反映の変更はありません。' })); return sec; }
+    if (!repo) { sec.append(h('p', { class: 'help', text: '申請を受け付けるには、管理者が data.yaml の site.repo にリポジトリ名を書く必要があります。' })); return sec; }
+    const newIds = new Set(d.addPeople.map((p) => p.id));
+    const touched = new Set([...newIds, ...d.updatePeople.map((p) => p.id), ...d.addRelations.flatMap((r) => [r.from, r.to]), ...d.removeRelations.flatMap((r) => [r.from, r.to])]);
+    const cands = state.data.people.filter((p) => touched.has(p.id))
+      .sort((a, b) => Number(newIds.has(b.id)) - Number(newIds.has(a.id)) || a.name.localeCompare(b.name, 'ja'));
+    if (!cands.length) { sec.append(h('p', { class: 'help', text: '申請できる変更がありません（人を削除する変更などは、申請ではできません）。' })); return sec; }
+    const select = h('select', { id: 'reqSelf', class: 'select' }, cands.map((p) => h('option', { value: p.id }, p.name + (xOf(p) ? `（${xOf(p)}）` : ''))));
+    const out = h('div', { class: 'req-out' });
+    const lines = (title, arr) => (arr.length ? h('div', { class: 'req-lines' }, h('span', { class: 'req-k', text: title }), h('pre', { class: 'code small', text: arr.join('\n') })) : null);
+    function paint() {
+      const req = buildRequest(select.value);
+      const rows = [['XのID', req.fields.x || '（未登録）']];
+      if (req.fields.name) rows.push(['表示名', req.fields.name]);
+      if (req.fields.note) rows.push(['ひとこと', req.fields.note]);
+      if (req.iconChanged) rows.push(['アイコン', req.iconFile ? '画像を添付する（下のボタンで保存して、フォームの「アイコン画像」の欄に添付）' : req.fields.icon]);
+      fill(out, 
+        ...req.problems.map((t) => h('p', { class: 'error', text: t })),
+        h('dl', { class: 'req-list' }, rows.map(([k, v]) => [h('dt', { text: k }), h('dd', { text: v })])),
+        lines('追加する関係', req.add),
+        lines('削除する関係', req.remove),
+        req.skipped.length ? h('p', { class: 'help', text: `まだ相関図にいない人（${req.skipped.join('、')}）との関係は、申請に入れていません。先にその人自身に登録してもらってください。` }) : null,
+        req.others ? h('p', { class: 'help', text: `この人に関係しない変更（${req.others}件）は、申請に入りません。` }) : null,
+        !req.hasChange && !req.problems.length ? h('p', { class: 'help', text: 'この人については、申請する変更がありません。' }) : null,
+        h('div', { class: 'row' },
+          h('button', { type: 'button', class: 'btn primary', id: 'openRequest', disabled: req.problems.length > 0 || !req.hasChange, onclick: () => openRequestForm(repo, req) }, 'GitHubの申請フォームを開く'),
+          req.iconFile ? h('button', { type: 'button', class: 'btn', id: 'saveIcon', onclick: () => downloadBlob(`${req.fields.x || 'icon'}.jpg`, dataUrlToBlob(req.iconFile)) }, 'アイコン画像を保存') : null),
+        h('p', { class: 'help', text: '開いた画面で内容を確かめ、いちばん下の「確認」の2つにチェックを入れて送信してください。管理者が確認すると、相関図に反映されます。' }));
+    }
+    select.addEventListener('change', paint);
+    sec.append(
+      h('p', { class: 'help', text: 'GitHubのアカウントが必要です。申請できるのは、自分の登録と、自分に関わる関係だけです。' }),
+      h('div', { class: 'field' }, h('label', { for: 'reqSelf', text: 'あなたはどの人ですか？' }), select),
+      out);
+    paint();
+    return sec;
+  }
+  function openExport() {
+    const d = state.diff || computeDiff(state.base, state.data);
+    const has = !diffEmpty(d);
+    const full = toYaml(state.data);
+    const fullArea = h('textarea', { class: 'code', id: 'fullText', readonly: true, rows: 6, spellcheck: 'false', 'aria-label': 'data.yaml の全体', value: full });
+    const kb = Math.max(1, Math.round(new Blob([full]).size / 1024));
+    const sec2 = h('section', { class: 'export-sec' },
+      h('h3', { text: 'data.yaml を更新する（管理者向け）' }),
+      h('p', { class: 'help', text: `全データを書き出します（約${kb}KB）。リポジトリの data.yaml をこのファイルに置き換えて push すると公開されます。` }),
+      fullArea,
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'btn', onclick: () => download('data.yaml', full) }, 'data.yaml をダウンロード'),
+        h('button', { type: 'button', class: 'btn', onclick: async () => toast((await copyText(full, fullArea)) ? 'コピーしました' : 'コピーできませんでした') }, 'コピー')));
+    const sec3 = has
+      ? h('section', { class: 'export-sec' }, h('button', {
+        type: 'button', class: 'btn danger',
+        onclick: async () => {
+          if (!(await askConfirm('未反映の変更をすべて捨てて、公開中のデータに戻します。', '捨てる', true))) return;
+          m.close();
+          state.data = clone(state.base); state.sel = null;
+          persist(); rebuild(0.3); updateHint();
+          toast('下書きを捨てました');
+        },
+      }, '下書きを捨てて、公開中のデータに戻す'))
+      : null;
+    const m = openModal({ title: '申請・書き出し', body: [requestSection(d), sec2, sec3], wide: true });
+  }
+  function updateDraftBar() {
+    const d = state.diff, bar = $('#draftBar');
+    const empty = diffEmpty(d);
+    bar.hidden = empty;
+    document.body.classList.toggle('has-draft', !empty);
+    if (empty) return;
+    const parts = [];
+    if (d.addPeople.length) parts.push(`人 +${d.addPeople.length}`);
+    if (d.updatePeople.length) parts.push(`人の変更 ${d.updatePeople.length}`);
+    if (d.removePeople.length) parts.push(`人 −${d.removePeople.length}`);
+    if (d.addRelations.length) parts.push(`関係 +${d.addRelations.length}`);
+    if (d.removeRelations.length) parts.push(`関係 −${d.removeRelations.length}`);
+    fill($('#draftSummary'), 
+      h('span', null, h('b', { text: '未反映の変更　' }), parts.join('　')),
+      h('span', { class: 'draft-note', text: 'このブラウザに下書きとして保存中' }));
+  }
+
+  // ===== メッセージ =====
+  let toastTimer = 0;
+  function toast(msg, ms = 2600) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, ms);
+  }
+  function showStageMsg(text, isError) {
+    const el = $('#stageMsg');
+    fill(el, h('p', { text }));
+    el.classList.toggle('error', !!isError);
+    el.hidden = false;
+    if (isError) {   // 表示できないときは、押しても意味のないボタンを止めておく
+      $('#fitBtn').hidden = true;
+      for (const sel of ['#listBtn', '#editBtn', '#search']) $(sel).disabled = true;
+    }
+  }
+  function hideStageMsg() { $('#stageMsg').hidden = true; }
+
+  // ===== はじめに =====
+  function setupUI() {
+    $('#editBtn').addEventListener('click', () => setEdit(!state.edit));
+    $('#listBtn').addEventListener('click', openList);
+    $('#fitBtn').addEventListener('click', () => fitView(true));
+    $('#addBtn').addEventListener('click', () => openPersonForm(null));
+    $('#exportBtn').addEventListener('click', openExport);
+    setupSearch();
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || e.target.id === 'search') return;
+      if (modals.length) { modals[modals.length - 1].close(); return; }
+      if (state.edit && state.sel) { state.sel = null; updateClasses(); updateHint(); return; }
+      if (!$('#sheet').hidden) { state.focus = null; updateClasses(); closeSheet(); }
+    });
+  }
+  async function init() {
+    if (!window.d3 || !window.jsyaml || !window.KBMapCore) {
+      showStageMsg('表示に必要な部品を読み込めませんでした。ネット接続を確認して、再読み込みしてください。', true);
+      return;
+    }
+    let text, fromSample = false;
+    try {
+      const res = await fetch('data.yaml', { cache: 'no-cache' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      text = await res.text();
+    } catch (e) {
+      text = $('#sampleData').textContent;
+      fromSample = true;
+    }
+    let raw;
+    try { raw = jsyaml.load(text); } catch (e) {
+      showStageMsg('data.yaml の書き方に誤りがあります（' + (e.mark ? `${e.mark.line + 1}行目付近：` : '') + (e.reason || e.message) + '）', true);
+      return;
+    }
+    const { data, warn } = normalizeData(raw);
+    state.base = data;
+    setTypes(data);
+    const draft = loadDraft();
+    state.data = draft ? applyDiff(state.base, draft.diff) : clone(state.base);
+    document.title = data.site.title;
+    $('#siteTitle').textContent = data.site.title;
+    persist();   // 下の帯（未反映の変更）を先に出してから、図の大きさを測る
+    setupGraph();
+    setupUI();
+    rebuild(0);
+    settle();
+    const notes = [];
+    if (fromSample) notes.push('data.yaml を読み込めなかったので、サンプルを表示しています');
+    notes.push(...warn);
+    if (!diffEmpty(state.diff)) notes.push('前回の下書き（未反映の変更）を表示しています');
+    if (notes.length) toast(notes.join('\n'), 5000);
+  }
+  init();
+})();
+</script>
+</body>
+</html>

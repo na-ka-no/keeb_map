@@ -1,0 +1,79 @@
+# 自作キーボード界隈 相関図のデータ
+# このファイルを書き換えて push すると、相関図に反映されます。
+# 下の人と関係はサンプルです。実際のデータに置き換えてください。
+
+site:
+  title: 自作キーボード界隈 相関図
+  # GitHubのリポジトリ名（例：yourname/kb-map）。入れると、画面から申請フォームを開けるようになります
+  repo: ""
+
+# 関係の種類の候補。relations の type には、ここにない言葉も自由に書けます（灰色の線になります）
+#   group: 色のまとまり（ものづくり／販売・イベント／つながり）
+#   color: blue / orange / aqua / gray、または "#rrggbb"
+#   line: solid（実線）／ dashed（破線）／ dotted（点線）
+#   directed: true なら矢印つき（from → to の向きがある関係）
+#   description の {from} {to} は名前に置き換わります
+relationTypes:
+  - { label: 共同開発, group: ものづくり, color: blue, line: solid, directed: false, description: 一緒にキーボードを設計・開発した }
+  - { label: 制作協力, group: ものづくり, color: blue, line: solid, directed: true, description: "{from}が{to}の制作を手伝った" }
+  - { label: 派生・参考, group: ものづくり, color: blue, line: dashed, directed: true, description: "{from}が{to}の作品をもとに作った" }
+  - { label: 委託販売, group: 販売・イベント, color: orange, line: solid, directed: true, description: "{from}が{to}の作品を販売している" }
+  - { label: 合同出展, group: 販売・イベント, color: orange, line: dashed, directed: false, description: 一緒にイベントに出展した }
+  - { label: 教わった, group: つながり, color: aqua, line: solid, directed: true, description: "{from}が{to}に教わった" }
+  - { label: 同じサークル, group: つながり, color: aqua, line: dashed, directed: false, description: 同じサークル・チームに入っている }
+  - { label: 友人, group: つながり, color: aqua, line: dotted, directed: false, description: 普段から交流がある }
+
+# 人
+#   id: 関係をつなぐための名前（英数字がおすすめ。あとから変えない）
+#   name: 表示名
+#   x: XのID（@なし。任意）
+#   icon: 画像のURL、または icons/xxx.png のようなリポジトリ内のパス（任意）
+#   note: ひとこと（任意）
+people:
+  - id: aoi
+    name: あおい
+    note: 分割キーボードを設計している
+  - id: kinako
+    name: きなこ
+    note: 3Dプリンターでケースを作っている
+  - id: shirokuma
+    name: しろくま
+    note: キットの販売ショップ
+  - id: mikan
+    name: みかん
+    note: ZMKのファームが得意
+  - id: kuroneko
+    name: くろねこ
+    note: キーボードイベントを主催
+  - id: potato
+    name: ぽてと
+    note: 最近はじめた
+  - id: wakaba
+    name: わかば
+    note: キーキャップ集めが好き
+  - id: yuzu
+    name: ゆず
+    note: トラックボール付きキーボードを設計
+  - id: hakka
+    name: はっか
+    note: 配信でキーボードを紹介している
+
+# 関係（from と to には people の id を書く。type は上の候補か、自由な言葉）
+#   directed: true を書くと、候補にない種類でも矢印つきになります
+#   note: メモ（任意）
+relations:
+  - { from: aoi, to: yuzu, type: 共同開発 }
+  - { from: aoi, to: yuzu, type: 友人 }
+  - { from: kinako, to: aoi, type: 制作協力, note: ケースを担当 }
+  - { from: mikan, to: yuzu, type: 制作協力, note: ファームを担当 }
+  - { from: yuzu, to: aoi, type: 派生・参考 }
+  - { from: shirokuma, to: aoi, type: 委託販売 }
+  - { from: shirokuma, to: yuzu, type: 委託販売 }
+  - { from: aoi, to: kinako, type: 合同出展 }
+  - { from: potato, to: mikan, type: 教わった }
+  - { from: kuroneko, to: hakka, type: 同じサークル }
+  - { from: wakaba, to: potato, type: 友人 }
+  - { from: hakka, to: wakaba, type: 友人 }
+  - { from: kuroneko, to: kinako, type: 友人 }
+  - { from: hakka, to: yuzu, type: 配信で紹介, directed: true }
+  - { from: wakaba, to: kinako, type: オフ会仲間 }

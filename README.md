@@ -11,12 +11,15 @@ GitHub Pages で公開する相関図です。データは `data.yaml` で管理
 | `data.yaml` | 人と関係のデータ（サンプル入り。実際のデータに置き換えてください） |
 | `.github/ISSUE_TEMPLATE/request.yml` | 申請フォーム |
 | `.github/workflows/kbmap-requests.yml` | 申請を変更案にする自動処理（GitHub Actions） |
-| `scripts/` | 自動処理のプログラムと、使う部品の一覧（`package.json`・`package-lock.json`） |
+| `scripts/apply-request.cjs` | 申請を読み取って `data.yaml` に反映するプログラム |
+| `scripts/kbmap-requests.sh` | 変更案を作る・作り直す・閉じる手順 |
+| `scripts/package.json`・`scripts/package-lock.json` | 自動処理が使う部品の一覧 |
 | `.gitignore` | Git に入れないもの（自動処理の部品の置き場所） |
 
 ## はじめの設定（1回だけ）
 
-1. GitHubで公開（Public）のリポジトリを作り、このフォルダの中身を全部置きます。`.github` フォルダも忘れずに入れてください（Macでは「.」で始まるフォルダは隠れていて、Finderで Command＋Shift＋. を押すと見えます）
+1. GitHubで公開（Public）のリポジトリを作り、このフォルダの中身を、上の表のフォルダ分けのまま置きます。`.github` フォルダも忘れずに入れてください（Macでは「.」で始まるフォルダは隠れていて、Finderで Command＋Shift＋. を押すと見えます）
+   - GitHubの画面（Add file → Upload files）でファイルを選んでアップロードすると、フォルダ分けが外れて、全部いちばん上に置かれることがあります。そのときは、ファイルを開いて鉛筆のボタン（Edit）を押し、上のファイル名の欄で名前の前にフォルダ名と `/` を書き足して（例：`.github/workflows/kbmap-requests.yml`）Commit すると、そのフォルダへ移せます
 2. Settings → Pages で、Source を「Deploy from a branch」、Branch を `main` と `/ (root)` にして Save
 3. Settings → Actions → General の「Workflow permissions」で、「Read and write permissions」を選び、「Allow GitHub Actions to create and approve pull requests」にチェックして Save
 4. `data.yaml` の `site.repo` にリポジトリ名（例：`yourname/kb-map`）を書いて push
@@ -34,7 +37,15 @@ GitHub Pages で公開する相関図です。データは `data.yaml` で管理
 
 - 断るときは、申請（Issue）を閉じてください。変更案も自動で閉じます
 - 申請が編集されると、変更案も作り直されます
+- 申請が続けて届いても、1件ずつ順番に処理します（最大100件まで待たせておけます）
 - 変更案を1つ取り込むと、残りの変更案は最新の `data.yaml` をもとに作り直されます。順番に取り込んでも食い違いません
+
+## うまくいかないとき
+
+- **申請フォームが表示されない**：`request.yml` が `.github/ISSUE_TEMPLATE/` にあるか確かめてください
+- **申請しても変更案ができない**：リポジトリの「Actions」タブに「相関図の登録申請」の記録があるか見てください。記録がなければ、`kbmap-requests.yml` が `.github/workflows/` にありません。記録が赤（失敗）なら、開くと理由が表示されます
+- **変更案ができなかった申請を、もう一度処理したい**：申請を編集するか、一度閉じて開き直して（Reopen）ください
+- **開いている変更案を、最新の `data.yaml` でまとめて作り直したい**：「Actions」→「相関図の登録申請」→「Run workflow」
 
 ## 申請でできること・できないこと
 

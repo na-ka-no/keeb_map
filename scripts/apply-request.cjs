@@ -20,6 +20,7 @@ const DATA_PATH = path.join(ROOT, 'data.yaml');
 const INDEX_PATH = path.join(ROOT, 'index.html');
 const FORM_PATH = path.join(ROOT, '.github', 'ISSUE_TEMPLATE', 'request.yml');
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+const MAX_LINES = 100;   // 「追加する関係」「削除する関係」の、1回の申請で書ける行数
 
 // ---------- 読み込み ----------
 
@@ -72,8 +73,13 @@ const escapeRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const isChecked = (text, label) => new RegExp('^\\s*[-*]\\s*\\[[xX]\\]\\s*' + escapeRe(label) + '\\s*$', 'm').test(text || '');
 const splitLines = (v) => String(v || '').split('\n').map((s) => s.trim()).filter((s) => s && !/^```/.test(s));
 
-// GitHubで表示したときに、メンション（@名前）や書式にならないように、ユーザーが書いた文字はコード表記にする
-const md = (s) => '`' + String(s ?? '').replace(/`/g, "'").replace(/[\r\n]+/g, ' ') + '`';
+// GitHubで表示したときに、メンション（@名前）や書式にならないように、ユーザーが書いた文字はコード表記にする。
+// 長すぎる文字はコメントに収まらなくなるので、途中で切る
+const MD_MAX = 100;
+const md = (s) => {
+  const chars = Array.from(String(s ?? '').replace(/`/g, "'").replace(/[\r\n]+/g, ' '));
+  return '`' + (chars.length > MD_MAX ? chars.slice(0, MD_MAX).join('') + '…' : chars.join('')) + '`';
+};
 
 function oneLine(v, max, label, errors) {
   const s = String(v || '').replace(/\s*\n\s*/g, ' ').trim();
@@ -218,13 +224,18 @@ async function processIssue({ issue, data: original, core, form, fetchIcon, look
     res.name = self.name;
   } else {
     if (!self && x && !name) res.errors.push('初めての登録では「表示名」が必要です');
-    const read = (text, label) => splitLines(text).map((line, i) => {
+    const read = (text, label) => {
+      const lines = splitLines(text);
+      if (lines.length > MAX_LINES) { res.errors.push(`「${label}」は、一度に${MAX_LINES}行までにしてください（今は${lines.length}行）`); return []; }
+      return lines;
+    };
+    const parse = (text, label) => read(text, label).map((line, i) => {
       const p = core.parseRelationLine(line);
       if (p && p.error) res.errors.push(`「${label}」の${i + 1}行目 ${md(line)}：${p.error}`);
       return p && !p.error ? { line, p } : null;
     }).filter(Boolean);
-    const adds = read(f.relations, '追加する関係');
-    const removes = read(f.remove_relations, '削除する関係');
+    const adds = parse(f.relations, '追加する関係');
+    const removes = parse(f.remove_relations, '削除する関係');
     if (res.errors.length) return fail();
 
     if (!self) {

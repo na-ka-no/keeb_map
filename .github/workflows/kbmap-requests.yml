@@ -15,10 +15,12 @@ permissions:
   pull-requests: write
   issues: write
 
-# 同時に動くと変更案が食い違うので、1つずつ順番に処理する
+# 同時に動くと変更案が食い違うので、1つずつ順番に処理する。
+# queue: max がないと、待ちが2件以上たまったときに古い待ちが取り消され、申請を取りこぼす
 concurrency:
   group: kbmap-requests
   cancel-in-progress: false
+  queue: max
 
 jobs:
   requests:

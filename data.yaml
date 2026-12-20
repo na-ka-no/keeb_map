@@ -1,11 +1,10 @@
 # 自作キーボード界隈 相関図のデータ
 # このファイルを書き換えて push すると、相関図に反映されます。
-# 下の人と関係はサンプルです。実際のデータに置き換えてください。
 
 site:
   title: 自作キーボード界隈 相関図
   # GitHubのリポジトリ名（例：yourname/kb-map）。入れると、画面から申請フォームを開けるようになります
-  repo: "na-ka-no/keeb_map"
+  repo: na-ka-no/keeb_map
 
 # 関係の種類の候補。relations の type には、ここにない言葉も自由に書けます（灰色の線になります）
 #   group: 色のまとまり（ものづくり／販売・イベント／つながり）
@@ -57,6 +56,10 @@ people:
   - id: hakka
     name: はっか
     note: 配信でキーボードを紹介している
+  - id: test
+    name: test_nakano
+    x: test
+    note: test
 
 # 関係（from と to には people の id を書く。type は上の候補か、自由な言葉）
 #   directed: true を書くと、候補にない種類でも矢印つきになります
@@ -77,3 +80,4 @@ relations:
   - { from: kuroneko, to: kinako, type: 友人 }
   - { from: hakka, to: yuzu, type: 配信で紹介, directed: true }
   - { from: wakaba, to: kinako, type: オフ会仲間 }
+  - { from: test, to: shirokuma, type: 教わった }

@@ -1,5 +1,5 @@
 name: 相関図への登録申請
-description: 自分の登録や、自分に関わる関係の追加・削除を申請します
+description: 自分の登録や、自分に関わる関係、自分のイベントへの参加を申請します
 title: "登録申請"
 labels: ["登録申請"]
 body:
@@ -58,12 +58,28 @@ body:
       label: 削除する関係
       description: 任意です。書き方は「追加する関係」と同じです。
 
+  - type: textarea
+    id: events
+    attributes:
+      label: 参加するイベント
+      description: |
+        任意です。1行に1つ、「イベントのID ： 参加のしかた」の形で書きます。参加のしかたは「出展」「参加」「スタッフ」のどれかです（省略すると「参加」）。
+        イベントのIDは、相関図でイベントを選んで「共有」を押すと出るリンクの、最後の部分です。相関図の画面から申請すると、自動で入ります。
+      placeholder: |
+        sample-meetup-2027 ： 出展
+
+  - type: textarea
+    id: leave_events
+    attributes:
+      label: 参加をやめるイベント
+      description: 任意です。1行に1つ、イベントのIDを書きます。
+
   - type: checkboxes
     id: delete_me
     attributes:
       label: 登録の削除
       options:
-        - label: 自分の登録と、自分の関係をすべて削除してほしい
+        - label: 自分の登録と、自分の関係・イベントへの参加をすべて削除してほしい
 
   - type: checkboxes
     id: consent

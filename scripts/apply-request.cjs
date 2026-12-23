@@ -71,6 +71,8 @@ function parseIssueBody(body, labelToId) {
 
 const escapeRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const isChecked = (text, label) => new RegExp('^\\s*[-*]\\s*\\[[xX]\\]\\s*' + escapeRe(label) + '\\s*$', 'm').test(text || '');
+// 選択肢が1つだけの欄（登録の削除）は、文言が変わっても読めるように、どれかにチェックがあれば選んだことにする
+const anyChecked = (text) => /^\s*[-*]\s*\[[xX]\]/m.test(text || '');
 const splitLines = (v) => String(v || '').split('\n').map((s) => s.trim()).filter((s) => s && !/^```/.test(s));
 
 // GitHubで表示したときに、メンション（@名前）や書式にならないように、ユーザーが書いた文字はコード表記にする。
@@ -214,13 +216,14 @@ async function processIssue({ issue, data: original, core, form, fetchIcon, look
   let self = x ? data.people.find((p) => core.xOf(p).toLowerCase() === x.toLowerCase()) || null : null;
 
   // 登録の削除
-  if (form.deleteLabel && isChecked(f.delete_me, form.deleteLabel)) {
+  if (form.deleteLabel && anyChecked(f.delete_me)) {
     if (x && !self) res.errors.push('このXのIDの人はまだ登録されていないので、削除できません');
     if (res.errors.length) return fail();
     const count = data.relations.filter((r) => r.from === self.id || r.to === self.id).length;
+    const evCount = Object.keys(core.eventsOf(self)).length;
     data.people = data.people.filter((p) => p.id !== self.id);
     data.relations = data.relations.filter((r) => r.from !== self.id && r.to !== self.id);
-    res.changes.push(`登録を削除：${md(self.name)}（この人の関係${count}件もあわせて削除）`);
+    res.changes.push(`登録を削除：${md(self.name)}（この人の関係${count}件${evCount ? `と、イベントへの参加${evCount}件` : ''}もあわせて削除）`);
     res.name = self.name;
   } else {
     if (!self && x && !name) res.errors.push('初めての登録では「表示名」が必要です');
@@ -236,6 +239,15 @@ async function processIssue({ issue, data: original, core, form, fetchIcon, look
     }).filter(Boolean);
     const adds = parse(f.relations, '追加する関係');
     const removes = parse(f.remove_relations, '削除する関係');
+    const joinsReq = read(f.events, '参加するイベント').map((line, i) => {
+      const p = core.parseEventLine(line);
+      if (p && p.error) res.errors.push(`「参加するイベント」の${i + 1}行目 ${md(line)}：${p.error}`);
+      return p && !p.error ? { line, p } : null;
+    }).filter(Boolean);
+    // やめるイベントは id だけ見る（「id ： 出展」のように書かれていても読む）
+    const leavesReq = read(f.leave_events, '参加をやめるイベント')
+      .map((line) => ({ line, ref: line.replace(/^\s*(?:[-*・]\s+|\d+[.)．]\s*)/, '').split(/[：:（(]/)[0].trim() }))
+      .filter((v) => v.ref && v.ref !== '_No response_');
     if (res.errors.length) return fail();
 
     if (!self) {
@@ -281,6 +293,24 @@ async function processIssue({ issue, data: original, core, form, fetchIcon, look
       if (!found.length) { res.notes.push(`「削除する関係」${md(line)} は見つかりませんでした`); continue; }
       data.relations = data.relations.filter((q) => T.relKey(q) !== k);
       res.changes.push(`関係を削除：${relationSentence(found[0], data, T, core)}`);
+    }
+    for (const { line, p } of joinsReq) {
+      const e = core.findEvent(data, p.ref);
+      if (!e) { res.notes.push(`「参加するイベント」${md(line)}：このイベントは相関図にありません。イベントのIDを確かめてください`); continue; }
+      const cur = core.eventsOf(self)[e.id];
+      if (cur === p.role) { res.notes.push(`${md(e.name)} には、すでに「${p.role}」で参加しています`); continue; }
+      self.events = { ...core.eventsOf(self), [e.id]: p.role };
+      res.changes.push(cur ? `参加のしかたを変更：${md(e.name)}（${md(cur)} → ${md(p.role)}）` : `イベントに参加：${md(e.name)}（${md(p.role)}）`);
+    }
+    for (const { line, ref } of leavesReq) {
+      const e = core.findEvent(data, ref);
+      const id = e ? e.id : ref;   // なくなったイベントへの参加も取り消せるように、id そのものでも探す
+      const ev = core.eventsOf(self);
+      if (!Object.prototype.hasOwnProperty.call(ev, id)) { res.notes.push(`「参加をやめるイベント」${md(line)}：参加の登録が見つかりませんでした`); continue; }
+      const rest = { ...ev };
+      delete rest[id];
+      if (Object.keys(rest).length) self.events = rest; else delete self.events;
+      res.changes.push(`イベントの参加を取り消し：${md(e ? e.name : id)}`);
     }
     if (res.errors.length) return fail();
   }

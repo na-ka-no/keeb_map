@@ -290,6 +290,86 @@
   #draftSummary { min-width: 0; display: flex; flex-direction: column; font-size: 14px; line-height: 1.4; }
   .draft-note { font-size: 12px; color: var(--ink-2); }
 
+  /* イベント */
+  .chip.event-chip { font-weight: 700; }
+  .chip.event-chip.active { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+  .chip .caret { font-size: 10px; opacity: 0.7; }
+  .event-bar {
+    position: relative; z-index: 9; flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px;
+    background: var(--panel-2); border-bottom: 1px solid var(--hair);
+  }
+  .eb-main { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+  .eb-name { font: 700 15px/1.35 var(--font-cap); overflow-wrap: anywhere; }
+  .eb-meta { font-size: 12.5px; color: var(--ink-2); }
+  .eb-meta a { color: inherit; }
+  .part-name { display: flex; flex-direction: column; line-height: 1.4; }
+  .part-name .ev-meta { font-weight: 400; }
+  .share-name { margin: 0; font: 700 16px/1.4 var(--font-cap); overflow-wrap: anywhere; }
+  .eb-actions { flex: none; display: flex; align-items: center; gap: 4px; }
+  .role-pill { flex: none; display: inline-block; padding: 0 7px; border-radius: 999px; border: 1px solid var(--hair); font-size: 12px; line-height: 20px; color: var(--ink-2); white-space: nowrap; }
+  .role-pill.r-出展 { border-color: var(--ink); color: var(--ink); font-weight: 700; }
+  .node-role { font: 700 10px var(--font-ui); fill: var(--ink-2); paint-order: stroke; stroke: var(--plate); stroke-width: 3px; stroke-linejoin: round; }
+  .ev-list { list-style: none; margin: 0; padding: 0; }
+  .ev-list li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--hair); }
+  .ev-list li:last-child { border-bottom: 0; }
+  .ev-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 4px; border: 0; background: none; text-align: left; cursor: pointer; }
+  .ev-pick[aria-current="true"] .ev-name::after { content: "（表示中）"; font-weight: 400; color: var(--ink-2); }
+  .ev-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.4; }
+  .ev-name { font-weight: 700; overflow-wrap: anywhere; }
+  .ev-meta { font-size: 12.5px; color: var(--ink-2); }
+  .ev-count { flex: none; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .ev-past .ev-name { color: var(--ink-2); }
+  .ev-group { margin: 12px 0 2px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .ev-group:first-child { margin-top: 0; }
+  .part-list { display: grid; gap: 8px; }
+  .part-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; padding: 8px 10px; border-radius: 10px; background: var(--panel-2); }
+  .part-row .check { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+  .seg { display: inline-flex; gap: 4px; }
+  .seg .chip { height: 28px; padding: 0 10px; }
+  .seg .chip:disabled { opacity: 0.35; cursor: default; }
+  .sheet-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .sheet-chips .chip { height: 30px; font-size: 12.5px; }
+  .sheet-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .form input[type="date"] {
+    width: 100%; height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--hair); background: var(--panel-2); font-size: 16px; color: var(--ink);
+  }
+  .form textarea.code { white-space: pre-wrap; font-size: 14px; }
+
+  /* 共有（リンクとQRコード） */
+  .share-url { width: 100%; height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--hair); background: var(--panel-2); font-size: 14px; color: var(--ink); }
+  .qr-box { justify-self: center; display: grid; place-items: center; width: 232px; min-height: 232px; padding: 12px; border-radius: 14px; background: #ffffff; border: 1px solid var(--hair); color: #5c6470; font-size: 13px; text-align: center; }
+  .qr-box svg { display: block; width: 208px; height: 208px; }
+
+  /* つながりをたどる */
+  .path-chain { list-style: none; margin: 8px 0 0; padding: 0; }
+  .path-chain li { position: relative; padding: 0 0 0 18px; }
+  .path-chain li::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: var(--hair); }
+  .path-chain li:first-child::before { top: 14px; }
+  .path-chain li:last-child::before { bottom: calc(100% - 14px); }
+  .path-person { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+  .path-person::before { content: ""; position: absolute; left: 1px; width: 10px; height: 10px; border-radius: 50%; background: var(--panel); border: 2px solid var(--ink); }
+  .path-rel { padding: 2px 0 6px 44px; font-size: 13px; color: var(--ink-2); }
+  .path-summary { margin: 10px 0 0; font-weight: 700; }
+
+  /* 編集の道具・まとめて追加・重複の確認 */
+  .hint-tools { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .imp-summary { margin: 0; font-weight: 700; }
+  .imp-list { list-style: none; margin: 0; padding: 0; max-height: 46vh; overflow-y: auto; border-top: 1px solid var(--hair); }
+  .imp-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; padding: 8px 2px; border-bottom: 1px solid var(--hair); }
+  .imp-who { min-width: 0; display: flex; flex-direction: column; line-height: 1.4; }
+  .imp-who b { overflow-wrap: anywhere; }
+  .imp-status { grid-column: 1 / -1; font-size: 12.5px; color: var(--ink-2); }
+  .imp-status.bad { color: var(--danger); }
+  .imp-list .select { width: auto; max-width: 12em; height: 34px; font-size: 14px; }
+  .pair-list { display: grid; gap: 10px; }
+  .pair-card { display: grid; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--hair); }
+  .pair-reason { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+  .pair-people { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pair-person { min-width: 0; display: flex; align-items: center; gap: 8px; }
+  .pair-person span { min-width: 0; display: flex; flex-direction: column; line-height: 1.35; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+  .pair-person b { color: var(--ink); font-size: 14px; }
+  .pair-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
   .toast {
     position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 40; transform: translateX(-50%);
     width: max-content; max-width: min(92vw, 440px); padding: 10px 16px; border-radius: 12px; background: var(--ink); color: var(--panel);
@@ -310,7 +390,8 @@
     <button class="btn" id="editBtn" type="button" aria-pressed="false">編集</button>
   </div>
 </header>
-<nav class="legend" id="legend" aria-label="関係の種類（タップで表示・非表示を切り替え）" hidden></nav>
+<nav class="legend" id="legend" aria-label="イベントと関係の種類（関係の種類はタップで表示・非表示を切り替え）" hidden></nav>
+<div class="event-bar" id="eventBar" hidden></div>
 <main class="stage" id="stage">
   <svg id="graph" aria-label="相関図"></svg>
   <div class="hint" id="hint" hidden></div>
@@ -329,7 +410,6 @@
 <script type="text/yaml" id="sampleData">
 # 自作キーボード界隈 相関図のデータ
 # このファイルを書き換えて push すると、相関図に反映されます。
-# 下の人と関係はサンプルです。実際のデータに置き換えてください。
 
 site:
   title: 自作キーボード界隈 相関図
@@ -352,40 +432,68 @@ relationTypes:
   - { label: 同じサークル, group: つながり, color: aqua, line: dashed, directed: false, description: 同じサークル・チームに入っている }
   - { label: 友人, group: つながり, color: aqua, line: dotted, directed: false, description: 普段から交流がある }
 
+# イベント（人の events で、だれが参加するかを表します）
+#   id: リンクに使う名前（英数字と - _。あとから変えない）
+#   name: 表示名
+#   date: 日付（例："2027-04-29"。任意）
+#   place: 場所（任意）
+#   url: 告知ページのURL（任意）
+#   note: ひとこと（任意）
+events:
+  - id: sample-meetup-2027
+    name: キーボード交流会 2027春（サンプル）
+    date: '2027-04-29'
+    place: 東京
+    note: サンプルのイベントです。実際のイベントに置き換えてください
+  - id: sample-expo-2026
+    name: 自作キーボード展示会 2026秋（サンプル）
+    date: '2026-11-15'
+    place: 大阪
+
 # 人
 #   id: 関係をつなぐための名前（英数字がおすすめ。あとから変えない）
 #   name: 表示名
 #   x: XのID（@なし。任意）
 #   icon: 画像のURL、または icons/xxx.png のようなリポジトリ内のパス（任意）
 #   note: ひとこと（任意）
+#   events: 参加するイベント（例：{ sample-meetup-2027: 出展 }。出展／参加／スタッフ。任意）
 people:
   - id: aoi
     name: あおい
     note: 分割キーボードを設計している
+    events: { sample-meetup-2027: 出展, sample-expo-2026: 出展 }
   - id: kinako
     name: きなこ
     note: 3Dプリンターでケースを作っている
+    events: { sample-meetup-2027: 出展, sample-expo-2026: 参加 }
   - id: shirokuma
     name: しろくま
     note: キットの販売ショップ
+    events: { sample-meetup-2027: 参加 }
   - id: mikan
     name: みかん
     note: ZMKのファームが得意
+    events: { sample-meetup-2027: スタッフ }
   - id: kuroneko
     name: くろねこ
     note: キーボードイベントを主催
+    events: { sample-expo-2026: 参加 }
   - id: potato
     name: ぽてと
     note: 最近はじめた
+    events: { sample-expo-2026: 出展 }
   - id: wakaba
     name: わかば
     note: キーキャップ集めが好き
+    events: { sample-meetup-2027: 参加 }
   - id: yuzu
     name: ゆず
     note: トラックボール付きキーボードを設計
+    events: { sample-meetup-2027: 出展, sample-expo-2026: 参加 }
   - id: hakka
     name: はっか
     note: 配信でキーボードを紹介している
+    events: { sample-meetup-2027: 参加 }
 
 # 関係（from と to には people の id を書く。type は上の候補か、自由な言葉）
 #   directed: true を書くと、候補にない種類でも矢印つきになります
@@ -427,9 +535,15 @@ relations:
     { label: '同じサークル', group: 'つながり', color: 'aqua', line: 'dashed', directed: false, description: '同じサークル・チームに入っている' },
     { label: '友人', group: 'つながり', color: 'aqua', line: 'dotted', directed: false, description: '普段から交流がある' },
   ];
-  const PERSON_KEYS = ['id', 'name', 'x', 'icon', 'note'];
+  const PERSON_KEYS = ['id', 'name', 'x', 'icon', 'note', 'events'];
   const REL_KEYS = ['from', 'to', 'type', 'directed', 'note'];
   const TYPE_KEYS = ['label', 'group', 'color', 'line', 'directed', 'description'];
+  const EVENT_KEYS = ['id', 'name', 'date', 'place', 'url', 'note'];
+  // イベントへの参加のしかた
+  const ROLES = ['出展', '参加', 'スタッフ'];
+  const DEFAULT_ROLE = '参加';
+  const ROLE_ALIASES = { '出展者': '出展', 'サークル': '出展', '一般': '参加', '一般参加': '参加', '来場': '参加', '参加者': '参加', '運営': 'スタッフ' };
+  const EVENT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/;
   const YAML_HEAD = [
     '# 自作キーボード界隈 相関図のデータ',
     '# このファイルを書き換えて push すると、相関図に反映されます。',
@@ -448,6 +562,16 @@ relations:
     '#   name: 表示名',
     '#   x: XのID（@なし。任意）',
     '#   icon: 画像のURL、または icons/xxx.png のようなリポジトリ内のパス（任意）',
+    '#   note: ひとこと（任意）',
+    '#   events: 参加するイベント（例：{ sample-meetup-2027: 出展 }。出展／参加／スタッフ。任意）',
+  ];
+  const YAML_EVENTS_NOTE = [
+    '# イベント（人の events で、だれが参加するかを表します）',
+    '#   id: リンクに使う名前（英数字と - _。あとから変えない）',
+    '#   name: 表示名',
+    '#   date: 日付（例："2027-04-29"。任意）',
+    '#   place: 場所（任意）',
+    '#   url: 告知ページのURL（任意）',
     '#   note: ひとこと（任意）',
   ];
   const YAML_RELS_NOTE = [
@@ -514,6 +638,25 @@ relations:
     return data.relations.filter((r) => ids.has(r.from) && ids.has(r.to) && r.from !== r.to);
   }
 
+  // 日付を「2027-04-29」の形の文字にする（YAML で "" なしに書くと日付として読まれるため）
+  function dateText(v) {
+    if (Object.prototype.toString.call(v) === '[object Date]') return isNaN(v.getTime()) ? '' : v.toISOString().slice(0, 10);
+    return v == null ? '' : String(v).trim();
+  }
+  const normRole = (r) => {
+    const v = r == null || r === true ? '' : String(r).trim();
+    return v ? ROLE_ALIASES[v] || v : DEFAULT_ROLE;
+  };
+  // 人の events を { イベントのid: 参加のしかた } の形にそろえる（id の並びや、参加のしかたの省略も受け付ける）
+  function normEvents(v) {
+    const out = {};
+    const put = (id, role) => { const k = id == null ? '' : String(id).trim(); if (k) out[k] = normRole(role); };
+    if (Array.isArray(v)) for (const id of v) put(id, '');
+    else if (v && typeof v === 'object') for (const [k, r] of Object.entries(v)) put(k, r);
+    else if (typeof v === 'string') put(v, '');
+    return out;
+  }
+
   // 読み込んだ data.yaml を、扱いやすい形にそろえる
   function normalizeData(raw) {
     const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
@@ -524,7 +667,19 @@ relations:
     const relationTypes = Array.isArray(src.relationTypes)
       ? src.relationTypes.filter((t) => t && typeof t === 'object' && t.label != null && String(t.label).trim() !== '').map((t) => ({ ...t, label: String(t.label).trim() }))
       : clone(DEFAULT_TYPES);
+    const events = [], evSeen = new Set();
+    for (const e of Array.isArray(src.events) ? src.events : []) {
+      if (!e || typeof e !== 'object' || e.id == null || String(e.id).trim() === '') { warn.push('id のないイベントがあったので、表示していません'); continue; }
+      const id = String(e.id).trim();
+      if (evSeen.has(id)) { warn.push(`イベントの id「${id}」が重複しているので、2つ目以降を表示していません`); continue; }
+      evSeen.add(id);
+      const q = { ...e, id, name: e.name == null || String(e.name).trim() === '' ? id : String(e.name).trim() };
+      if (e.date != null) { const d = dateText(e.date); if (d) q.date = d; else delete q.date; }
+      for (const k of ['place', 'url', 'note']) if (q[k] != null) q[k] = String(q[k]);
+      events.push(q);
+    }
     const people = [], seen = new Set();
+    let strayEvents = 0;
     for (const p of Array.isArray(src.people) ? src.people : []) {
       if (!p || typeof p !== 'object' || p.id == null || String(p.id).trim() === '') { warn.push('id のない人がいたので、表示していません'); continue; }
       const id = String(p.id).trim();
@@ -532,8 +687,14 @@ relations:
       seen.add(id);
       const q = { ...p, id, name: p.name == null || String(p.name).trim() === '' ? id : String(p.name).trim() };
       for (const k of ['x', 'icon', 'note']) if (q[k] != null) q[k] = String(q[k]);
+      if (q.events != null) {
+        const ev = normEvents(q.events);
+        if (Object.keys(ev).length) q.events = ev; else delete q.events;
+        for (const k of Object.keys(ev)) if (!evSeen.has(k)) strayEvents++;
+      }
       people.push(q);
     }
+    if (strayEvents) warn.push(`存在しないイベントへの参加が${strayEvents}件あります（events の id を確かめてください）`);
     const relations = [];
     let broken = 0;
     for (const r of Array.isArray(src.relations) ? src.relations : []) {
@@ -545,8 +706,8 @@ relations:
     }
     if (broken) warn.push(`表示できない関係が${broken}件あります（存在しない id や、自分自身とのつながり）`);
     const extra = {};
-    for (const k of Object.keys(src)) if (!['site', 'relationTypes', 'people', 'relations'].includes(k)) extra[k] = src[k];
-    return { data: { site, relationTypes, people, relations, extra }, warn: [...new Set(warn)] };
+    for (const k of Object.keys(src)) if (!['site', 'relationTypes', 'events', 'people', 'relations'].includes(k)) extra[k] = src[k];
+    return { data: { site, relationTypes, events, people, relations, extra }, warn: [...new Set(warn)] };
   }
 
   // 公開データと手元のデータの差分（下書き）
@@ -560,16 +721,31 @@ relations:
     const bk = new Set(base.relations.map(T.relKey)), ck = new Set(cur.relations.map(T.relKey));
     const addRelations = cur.relations.filter((r) => !bk.has(T.relKey(r)));
     const removeRelations = base.relations.filter((r) => !ck.has(T.relKey(r)) && !removed.has(r.from) && !removed.has(r.to));
-    return { addPeople, updatePeople, removePeople, addRelations, removeRelations };
+    const bEv = base.events || [], cEv = cur.events || [];
+    const be = new Map(bEv.map((e) => [e.id, e])), ce = new Map(cEv.map((e) => [e.id, e]));
+    const addEvents = cEv.filter((e) => !be.has(e.id));
+    const updateEvents = cEv.filter((e) => be.has(e.id) && stable(e) !== stable(be.get(e.id)));
+    const removeEvents = bEv.filter((e) => !ce.has(e.id)).map((e) => e.id);
+    return { addPeople, updatePeople, removePeople, addRelations, removeRelations, addEvents, updateEvents, removeEvents };
   }
-  const diffEmpty = (d) => !d || !(d.addPeople.length || d.updatePeople.length || d.removePeople.length || d.addRelations.length || d.removeRelations.length);
+  const DIFF_PARTS = ['addPeople', 'updatePeople', 'removePeople', 'addRelations', 'removeRelations', 'addEvents', 'updateEvents', 'removeEvents'];
+  const diffEmpty = (d) => !d || !DIFF_PARTS.some((k) => Array.isArray(d[k]) && d[k].length);
   function applyDiff(base, diff, T) {
     const d = clone(base);
+    d.events = Array.isArray(d.events) ? d.events : [];
     const arr = (x) => (Array.isArray(x) ? x.filter((v) => v && typeof v === 'object') : []);
     const okPerson = (p) => p.id != null && String(p.id).trim() !== '';
     const fixPerson = (p) => ({ ...clone(p), id: String(p.id), name: p.name ? String(p.name) : String(p.id) });
     const okRel = (r) => r.from != null && r.to != null && r.type != null;
     const fixRel = (r) => ({ ...clone(r), from: String(r.from), to: String(r.to), type: String(r.type) });
+    const fixEvent = (e) => ({ ...clone(e), id: String(e.id), name: e.name ? String(e.name) : String(e.id) });
+    for (const id of Array.isArray(diff.removeEvents) ? diff.removeEvents.map(String) : []) d.events = d.events.filter((e) => e.id !== id);
+    for (const e of arr(diff.updateEvents).filter(okPerson).map(fixEvent)) {
+      const i = d.events.findIndex((q) => q.id === e.id);
+      if (i >= 0) d.events[i] = e;
+    }
+    const eids = new Set(d.events.map((e) => e.id));
+    for (const e of arr(diff.addEvents).filter(okPerson).map(fixEvent)) if (!eids.has(e.id)) { d.events.push(e); eids.add(e.id); }
     for (const id of Array.isArray(diff.removePeople) ? diff.removePeople.map(String) : []) {
       d.people = d.people.filter((p) => p.id !== id);
       d.relations = d.relations.filter((r) => r.from !== id && r.to !== id);
@@ -605,7 +781,10 @@ relations:
     return [...first.filter((k) => ks.includes(k)), ...ks.filter((k) => !first.includes(k))];
   }
   const flowMap = (o, first) => '{ ' + orderedKeys(o, first).map((k) => `${yFlow(k)}: ${yFlow(o[k])}`).join(', ') + ' }';
-  const personBlock = (p) => orderedKeys(p, PERSON_KEYS).map((k, i) => `${i ? '    ' : '  - '}${yStr(k)}: ${yStr(p[k])}`);
+  const isPlainObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  // 人やイベントの1件分。events のような { } の値は1行で書く
+  const blockVal = (v) => (isPlainObj(v) ? (Object.keys(v).length ? '{ ' + Object.keys(v).map((k) => `${yFlow(k)}: ${yFlow(v[k])}`).join(', ') + ' }' : '{}') : yStr(v));
+  const blockOf = (o, first) => orderedKeys(o, first).map((k, i) => `${i ? '    ' : '  - '}${yStr(k)}: ${blockVal(o[k])}`);
   function toYaml(data) {
     const L = [...YAML_HEAD, '', 'site:', `  title: ${yStr(data.site.title)}`,
       '  # GitHubのリポジトリ名（例：yourname/kb-map）。入れると、画面から申請フォームを開けるようになります',
@@ -613,8 +792,11 @@ relations:
     for (const k of orderedKeys(data.site, []).filter((k) => k !== 'title' && k !== 'repo')) L.push(`  ${yStr(k)}: ${yStr(data.site[k])}`);
     L.push('', ...YAML_TYPES_NOTE, data.relationTypes.length ? 'relationTypes:' : 'relationTypes: []');
     for (const t of data.relationTypes) L.push('  - ' + flowMap(t, TYPE_KEYS));
+    const events = data.events || [];
+    L.push('', ...YAML_EVENTS_NOTE, events.length ? 'events:' : 'events: []');
+    for (const e of events) L.push(...blockOf(e, EVENT_KEYS));
     L.push('', ...YAML_PEOPLE_NOTE, data.people.length ? 'people:' : 'people: []');
-    for (const p of data.people) L.push(...personBlock(p));
+    for (const p of data.people) L.push(...blockOf(p, PERSON_KEYS));
     L.push('', ...YAML_RELS_NOTE, data.relations.length ? 'relations:' : 'relations: []');
     for (const r of data.relations) L.push('  - ' + flowMap(r, REL_KEYS));
     const extra = Object.keys(data.extra || {});
@@ -665,10 +847,285 @@ relations:
     return data.people.find((p) => xOf(p).toLowerCase() === r) || data.people.find((p) => p.id.toLowerCase() === r) || null;
   }
 
+  // ---------- イベント ----------
+  // 人が参加するイベント { イベントのid: 参加のしかた }
+  const eventsOf = (p) => (p && isPlainObj(p.events) ? p.events : {});
+  const joins = (p, eventId) => Object.prototype.hasOwnProperty.call(eventsOf(p), eventId);
+  // 申請フォームの「参加するイベント」の1行：「sample-meetup-2027 ： 出展」
+  const formatEventLine = (eventId, role) => `${eventId} ： ${role || DEFAULT_ROLE}`;
+  // 1行を読む。空行は null、読めないときは { error }
+  function parseEventLine(raw) {
+    let s = String(raw).replace(/^\s*(?:[-*・]\s+|\d+[.)．]\s*)/, '').trim();
+    if (!s || s === '_No response_') return null;
+    let ref = s, role = '';
+    const ci = s.search(/[：:]/);
+    if (ci >= 0) { ref = s.slice(0, ci).trim(); role = s.slice(ci + 1).trim(); }
+    if (!role) {   // 「sample-meetup-2027（出展）」のような書き方も読む（括弧の中が参加のしかたでなければ、イベントの名前の一部とみなす）
+      const m = ref.match(/^(.+?)\s*[（(]\s*([^（）()]+?)\s*[)）]$/);
+      if (m && ROLES.includes(normRole(m[2]))) { ref = m[1].trim(); role = m[2].trim(); }
+    }
+    if (!ref) return { error: 'イベントが書かれていません' };
+    role = normRole(role);
+    if (!ROLES.includes(role)) return { error: `参加のしかたは「${ROLES.join('」「')}」のどれかにしてください` };
+    return { ref, role };
+  }
+  // イベントを id（大文字小文字は問わない）か、表示名で探す
+  function findEvent(data, ref) {
+    const r = String(ref || '').trim();
+    if (!r) return null;
+    const list = data.events || [];
+    return list.find((e) => e.id.toLowerCase() === r.toLowerCase()) || list.find((e) => e.name === r) || null;
+  }
+  // 新しいイベントの id の候補（英数字の名前ならそこから、なければ日付から作る）
+  function suggestEventId(data, name, date) {
+    let base = String(name || '').normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32).replace(/-+$/, '');
+    if (base.replace(/[^a-z]/g, '').length < 2) base = 'event-' + (/^\d{4}-\d{2}-\d{2}$/.test(date || '') ? date.replace(/-/g, '') : Date.now().toString(36).slice(-5));
+    const ids = new Set((data.events || []).map((e) => e.id.toLowerCase()));
+    let id = base, i = 2;
+    while (ids.has(id)) id = `${base}-${i++}`;
+    return id;
+  }
+
+  // ---------- 重複の確認 ----------
+  // 名前を見比べるための形（全角半角・大文字小文字・カタカナひらがな・空白や記号の違いをならす）
+  function normName(s) {
+    return String(s || '').normalize('NFKC').toLowerCase()
+      .replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+      .replace(/[\s・·.,、。!?'"`’‘“”()[\]{}<>@#_\-–—~〜♪☆★/\\|:;「」『』【】]/g, '');
+  }
+  const pairKey = (a, b) => (a < b ? a + '\u0001' + b : b + '\u0001' + a);
+  // 同じ人かもしれない組。level が大きいほど確からしい
+  function findDuplicatePeople(data) {
+    const out = [], seen = new Set(), ps = data.people;
+    const add = (a, b, reason, level) => {
+      const k = pairKey(a.id, b.id);
+      if (a.id === b.id || seen.has(k)) return;
+      seen.add(k);
+      out.push({ a: a.id, b: b.id, reason, level });
+    };
+    const differentX = (a, b) => !!xOf(a) && !!xOf(b) && xOf(a).toLowerCase() !== xOf(b).toLowerCase();
+    const byX = new Map();
+    for (const p of ps) {
+      const x = xOf(p).toLowerCase();
+      if (!x) continue;
+      if (byX.has(x)) add(byX.get(x), p, '同じXのID', 3); else byX.set(x, p);
+    }
+    const names = ps.map((p) => [p, normName(p.name)]);
+    for (let i = 0; i < names.length; i++) {
+      const [a, na] = names[i];
+      for (let j = i + 1; j < names.length; j++) {
+        const [b, nb] = names[j];
+        if (!na || !nb || differentX(a, b)) continue;
+        if (na === nb) add(a, b, '同じ名前', 2);
+        else if (Math.min(Array.from(na).length, Array.from(nb).length) >= 3 && (na.includes(nb) || nb.includes(na))) add(a, b, '名前が似ている', 1);
+      }
+      const xa = xOf(a).toLowerCase();
+      if (xa) for (const [b, nb] of names) if (b !== a && !xOf(b) && (nb === xa || b.id.toLowerCase() === xa)) add(a, b, 'XのIDと名前が同じ', 1);
+    }
+    return out.sort((u, v) => v.level - u.level);
+  }
+  // 同じ2人の同じ関係が、2本以上あるもの
+  function findDuplicateRelations(data, T) {
+    const groups = new Map();
+    for (const r of data.relations) {
+      const k = T.relKey(r);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(r);
+    }
+    return [...groups.values()].filter((g) => g.length > 1);
+  }
+  // 重なっている関係を1本にする（メモは最初に書かれたものを残す）。only を渡すと、その人の関係だけ
+  function dedupeRelations(data, T, only) {
+    const d = clone(data), seen = new Map();
+    let removed = 0;
+    d.relations = d.relations.filter((r) => {
+      if (only && r.from !== only && r.to !== only) return true;
+      const k = T.relKey(r), first = seen.get(k);
+      if (!first) { seen.set(k, r); return true; }
+      if (!first.note && r.note) first.note = r.note;
+      removed++;
+      return false;
+    });
+    return { data: d, removed };
+  }
+  // dropId の人を keepId の人にまとめる。関係とイベントの参加は keepId に移す
+  function mergePeople(data, keepId, dropId, T) {
+    let d = clone(data);
+    const keep = d.people.find((p) => p.id === keepId), drop = d.people.find((p) => p.id === dropId);
+    if (!keep || !drop || keepId === dropId) return d;
+    for (const k of ['x', 'icon', 'note']) if (!keep[k] && drop[k]) keep[k] = drop[k];
+    const ev = { ...eventsOf(drop), ...eventsOf(keep) };
+    if (Object.keys(ev).length) keep.events = ev;
+    for (const r of d.relations) { if (r.from === dropId) r.from = keepId; if (r.to === dropId) r.to = keepId; }
+    d.relations = d.relations.filter((r) => r.from !== r.to);
+    d.people = d.people.filter((p) => p.id !== dropId);
+    d = dedupeRelations(d, T, keepId).data;
+    return d;
+  }
+
+  // ---------- つながりをたどる ----------
+  // 2人のあいだの、いちばん短いつながり（関係の向きは問わない）。見つからなければ null
+  function shortestPath(people, relations, fromId, toId) {
+    const ids = new Set(people.map((p) => p.id));
+    if (!ids.has(fromId) || !ids.has(toId)) return null;
+    if (fromId === toId) return [fromId];
+    const adj = new Map();
+    const link = (a, b) => { if (!adj.has(a)) adj.set(a, []); adj.get(a).push(b); };
+    for (const r of relations) {
+      if (!ids.has(r.from) || !ids.has(r.to) || r.from === r.to) continue;
+      link(r.from, r.to); link(r.to, r.from);
+    }
+    const prev = new Map([[fromId, null]]), queue = [fromId];
+    for (let i = 0; i < queue.length && !prev.has(toId); i++) {
+      for (const nb of adj.get(queue[i]) || []) if (!prev.has(nb)) { prev.set(nb, queue[i]); queue.push(nb); }
+    }
+    if (!prev.has(toId)) return null;
+    const path = [toId];
+    while (prev.get(path[0]) != null) path.unshift(prev.get(path[0]));
+    return path;
+  }
+
+  // ---------- まとめて追加（インポート） ----------
+  // CSV を読む（"" で囲んだ欄、欄の中の改行や , も読む）。区切りは1行目にタブがあればタブ、なければ ,
+  function parseCsv(text) {
+    const s = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    const delim = s.includes('\t') ? '\t' : ',';   // 表計算ソフトからコピーしたものはタブ区切り
+    const rows = [];
+    let row = [], cell = '', quoted = false, inQuotes = false;
+    const endCell = () => { row.push(quoted ? cell : cell.trim()); cell = ''; quoted = false; };
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (inQuotes) {
+        if (c === '"') { if (s[i + 1] === '"') { cell += '"'; i++; } else inQuotes = false; }
+        else cell += c;
+      } else if (c === '"' && cell.trim() === '') { cell = ''; inQuotes = true; quoted = true; }
+      else if (c === delim) endCell();
+      else if (c === '\n') { endCell(); rows.push(row); row = []; }
+      else cell += c;
+    }
+    if (cell !== '' || row.length) { endCell(); rows.push(row); }
+    return rows.map((r) => r.map((c) => c.trim())).filter((r) => r.some((c) => c !== ''));
+  }
+  // 見出しから、どの欄に何が入っているかを決める（Googleフォームの長い質問文でも読めるように、含まれる言葉で見る）
+  function importColumn(header) {
+    const h = String(header || '').normalize('NFKC').toLowerCase().trim();
+    if (!h) return '';
+    if (/twitter|ツイッター|ユーザー名|username|user name|handle|(^|[^a-z])x([^a-z]|$)/.test(h)) return 'x';
+    if (/参加のしかた|参加の仕方|参加区分|区分|役割|role|参加形態|参加方法/.test(h)) return 'role';
+    if (/ひとこと|一言|コメント|comment|メモ|備考|note|自己紹介/.test(h)) return 'note';
+    if (/名前|表示名|ニックネーム|nickname|ハンドル|サークル名|name/.test(h)) return 'name';
+    return '';
+  }
+  const marked = (v) => /^[@＠]|^https?:\/\//i.test(String(v || '').trim());   // @ や URL で書いてあれば、XのIDだとわかる
+  const nonAscii = (v) => /[^\x00-\x7f]/.test(String(v || ''));
+  // 貼り付けた一覧を、1人ずつの行にする。{ line, x, name, note, role, error }
+  function parseImportText(text) {
+    const rows = parseCsv(text);
+    if (!rows.length) return [];
+    const cols = rows[0].map(importColumn);
+    const hasHeader = cols.includes('x') || cols.includes('name');
+    const out = [];
+    rows.slice(hasHeader ? 1 : 0).forEach((cells, i) => {
+      const line = i + (hasHeader ? 2 : 1);
+      let x = '', name = '', note = '', role = '', badX = false;
+      const takeX = (v) => { const p = parseX(v); if (p === null) badX = true; else x = p; };
+      if (hasHeader) {
+        cells.forEach((v, j) => {
+          if (!v) return;
+          if (cols[j] === 'x' && !x) takeX(v);
+          else if (cols[j] === 'name' && !name) name = v;
+          else if (cols[j] === 'note' && !note) note = v;
+          else if (cols[j] === 'role' && !role) role = v;
+        });
+      } else if (cells.length === 1) {
+        // 「aoi_kbd」「@aoi_kbd あおい」「aoi_kbd あおい」「あおい」のどれでも読む。
+        // 「Keyboard Lover」のような英語の名前を、XのIDと名前に分けてしまわないようにする
+        const [first, ...restParts] = cells[0].split(/\s+/);
+        const rest = restParts.join(' ');
+        const px = parseX(first);
+        if (px && (marked(first) || !rest || nonAscii(rest)) && !nonAscii(first)) { x = px; name = rest; }
+        else name = cells[0];
+      } else {
+        // 書く順番は「XのID・名前・ひとこと」。ただし名前を先に書いたとわかるときは入れ替える
+        const nameFirst = !marked(cells[0]) && (marked(cells[1]) || (nonAscii(cells[0]) && parseX(cells[1])) || !parseX(cells[0]));
+        if (nameFirst) { name = cells[0]; if (cells[1]) takeX(cells[1]); }
+        else { takeX(cells[0]); name = cells[1] || ''; }
+        note = cells[2] || '';
+      }
+      const row = { line, x, name: Array.from(name).slice(0, 40).join(''), note: Array.from(note).slice(0, 80).join('') };
+      if (role) row.role = normRole(role);
+      if (row.role && !ROLES.includes(row.role)) { row.roleNote = `参加のしかた「${role}」は読めないので、まとめて選んだものにします`; delete row.role; }
+      if (badX && !x) row.error = 'XのIDの書き方が違います';
+      else if (!x && !name) row.error = 'XのIDも名前もありません';
+      out.push(row);
+    });
+    return out;
+  }
+  // 1行ずつ、登録済みの人かどうかを見分ける。action は new（新しく追加）／existing（登録済み）／dup（一覧の中で重複）／error
+  function planImport(data, rows) {
+    const out = [], seenX = new Map(), seenName = new Map();
+    // 登録済みの人の XのID と名前は、先に1回だけ見比べ用の形にしておく（行が多くても重くならないように）
+    const known = data.people.map((p) => ({ p, x: xOf(p).toLowerCase(), n: normName(p.name) }));
+    const byX = new Map(known.filter((k) => k.x).map((k) => [k.x, k.p]));
+    for (const row of rows) {
+      if (row.error) { out.push({ ...row, action: 'error' }); continue; }
+      const x = (row.x || '').toLowerCase(), nn = normName(row.name);
+      const dupOf = (x && seenX.get(x)) || (!x && nn && seenName.get(nn));
+      if (dupOf) { out.push({ ...row, action: 'dup', dupOf }); continue; }
+      let match = x ? byX.get(x) || null : null;
+      let reason = match ? '同じXのID' : '';
+      if (!match && nn) {
+        const k = known.find((q) => q.n === nn && (!x || !q.x || q.x === x));
+        match = k ? k.p : null;
+        if (match) reason = '同じ名前';
+      }
+      const similar = !match && nn && Array.from(nn).length >= 3
+        ? known.filter((q) => Array.from(q.n).length >= 3 && q.n !== nn && (q.n.includes(nn) || nn.includes(q.n))).map((q) => q.p.id).slice(0, 3)
+        : [];
+      if (x) seenX.set(x, row.line);
+      if (nn) seenName.set(nn, row.line);
+      out.push({ ...row, action: match ? 'existing' : 'new', match: match ? match.id : null, reason, similar });
+    }
+    return out;
+  }
+  // 見分けた結果を反映する。opts.eventId があれば、その参加も登録する
+  function applyImport(data, plan, opts) {
+    const d = clone(data), o = opts || {};
+    d.events = d.events || [];
+    let added = 0, updated = 0, joined = 0;
+    for (const it of plan) {
+      let p;
+      if (it.action === 'existing') {
+        p = d.people.find((q) => q.id === it.match);
+        if (!p) continue;
+        let touched = false;
+        if (it.x && !xOf(p) && !d.people.some((q) => q !== p && xOf(q).toLowerCase() === it.x.toLowerCase())) { p.x = it.x; touched = true; }
+        if (it.note && !p.note) { p.note = it.note; touched = true; }
+        if (touched) updated++;
+      } else if (it.action === 'new') {
+        if (it.x && d.people.some((q) => xOf(q).toLowerCase() === it.x.toLowerCase())) continue;
+        p = { id: makeId(d, it.x || ''), name: it.name || it.x };
+        if (it.x) p.x = it.x;
+        if (it.note) p.note = it.note;
+        d.people.push(p);
+        added++;
+      } else continue;
+      if (o.eventId && d.events.some((e) => e.id === o.eventId)) {
+        const ev = { ...eventsOf(p) }, cur = ev[o.eventId];
+        const role = it.role || o.role || DEFAULT_ROLE;
+        if (!cur || (it.role && cur !== it.role)) { ev[o.eventId] = cur && !it.role ? cur : role; p.events = ev; joined++; }
+      }
+    }
+    return { data: d, added, updated, joined };
+  }
+
   return {
-    OTHER_GROUP, DEFAULT_TYPES, clone, stable, typeTools, groupOf, hasSlots, fillTemplate,
+    OTHER_GROUP, DEFAULT_TYPES, ROLES, DEFAULT_ROLE, EVENT_ID_RE, clone, stable, typeTools, groupOf, hasSlots, fillTemplate,
     parseX, xOf, safeIcon, makeId, validRels, normalizeData, computeDiff, diffEmpty, applyDiff, toYaml,
     isSelfWord, personRef, formatRelationLine, parseRelationLine, findPersonByRef,
+    eventsOf, joins, formatEventLine, parseEventLine, findEvent, suggestEventId, dateText,
+    normName, findDuplicatePeople, findDuplicateRelations, dedupeRelations, mergePeople, shortestPath,
+    parseCsv, parseImportText, planImport, applyImport,
   };
 });
 </script>
@@ -687,10 +1144,16 @@ relations:
   const CAP_HW = 28, CAP_TOP = 30, CAP_BOTTOM = 53;
   const ICON_SIZE = 96;             // 埋め込むアイコンの大きさ（px）
   const REQUEST_TEMPLATE = 'request.yml';   // .github/ISSUE_TEMPLATE にある申請フォームのファイル名
+  const QR_LIB = 'https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js';   // QRコードを作る部品（共有を開いたときだけ読み込む）
+  const ROLE_LABEL_ON_MAP = new Set(['出展', 'スタッフ']);   // イベント表示中、名前の下に出す参加のしかた
+  const IMPORT_MAX = 1000;          // まとめて追加できる行数
 
   const state = {
     base: null, data: null, diff: null, T: null,
     edit: false, sel: null, focus: null, hover: null, hidden: new Set(),
+    event: null,                    // 絞り込んでいるイベントの id
+    path: null,                     // つながりをたどった結果 { from, to, ids }
+    notDup: new Set(),              // 「別の人」と答えた組（このページを開いている間だけ）
   };
 
   // ===== 小道具 =====
@@ -728,6 +1191,7 @@ relations:
   const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canHover = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
   const setOpt = (o, k, v) => { if (v) o[k] = v; else delete o[k]; };
+  const safeLink = (u) => typeof u === 'string' && /^https?:\/\/[^\s"'<>\\]+$/i.test(u.trim());
 
   // ===== 関係の種類・色 =====
   function setTypes(data) { state.T = C.typeTools(data.relationTypes); }
@@ -746,6 +1210,45 @@ relations:
   // ===== 人 =====
   const personById = (id) => state.data.people.find((p) => p.id === id);
   const validRels = (data = state.data) => C.validRels(data);
+  // イベントで絞り込んでいるときは、その参加者と、参加者どうしの関係だけを表示する
+  const visiblePeople = () => (state.event ? state.data.people.filter((p) => C.joins(p, state.event)) : state.data.people);
+  function visibleRels() {
+    if (!state.event) return validRels();
+    const ids = new Set(visiblePeople().map((p) => p.id));
+    return validRels().filter((r) => ids.has(r.from) && ids.has(r.to));
+  }
+  const isVisible = (id) => { const p = personById(id); return !!p && (!state.event || C.joins(p, state.event)); };
+
+  // ===== イベント =====
+  const eventById = (id) => (state.data.events || []).find((e) => e.id === id);
+  const roleIn = (p, eventId) => C.eventsOf(p)[eventId] || '';
+  const ROLE_ORDER = { 出展: 0, スタッフ: 1, 参加: 2 };
+  const roleSort = (eventId) => (a, b) => (ROLE_ORDER[roleIn(a, eventId)] ?? 3) - (ROLE_ORDER[roleIn(b, eventId)] ?? 3) || a.name.localeCompare(b.name, 'ja');
+  const todayText = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  // 「2027年4月29日（木）」。日付の形でなければそのまま
+  function dateLabel(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return s || '';
+    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return `${Number(m[1])}年${Number(m[2])}月${Number(m[3])}日（${'日月火水木金土'[d.getDay()]}）`;
+  }
+  const eventMeta = (e) => [dateLabel(e.date), e.place].filter(Boolean).join('・');
+  // これからのイベント（日付の近い順）、日付のないイベント、終わったイベント（新しい順）
+  function sortedEvents() {
+    const today = todayText();
+    const list = [...(state.data.events || [])];
+    const upcoming = list.filter((e) => e.date && e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+    const undated = list.filter((e) => !e.date);
+    const past = list.filter((e) => e.date && e.date < today).sort((a, b) => b.date.localeCompare(a.date));
+    return { upcoming, undated, past, all: [...upcoming, ...undated, ...past] };
+  }
+  const participantsOf = (eventId) => state.data.people.filter((p) => C.joins(p, eventId));
+  function countsText(eventId) {
+    const ps = participantsOf(eventId);
+    const by = d3.rollup(ps, (v) => v.length, (p) => roleIn(p, eventId));
+    const parts = ['出展', 'スタッフ'].filter((r) => by.get(r)).map((r) => `${r} ${by.get(r)}`);
+    return `参加者 ${ps.length}人` + (parts.length ? `（${parts.join('・')}）` : '');
+  }
   const initialOf = (name) => (Array.from(String(name || '').trim())[0] || '?').toUpperCase();
   function shortName(name, max = 9) {
     const a = Array.from(String(name));
@@ -832,11 +1335,13 @@ relations:
 
   function rebuild(reheat = 0) {
     setTypes(state.data);
-    const people = state.data.people;
+    if (state.event && !eventById(state.event)) { state.event = null; writeHash(); }
+    const people = visiblePeople();
     const ids = new Set(people.map((p) => p.id));
     if (state.focus && !ids.has(state.focus)) { state.focus = null; closeSheet(); }
     if (state.sel && !ids.has(state.sel)) state.sel = null;
     if (state.hover && !ids.has(state.hover)) state.hover = null;
+    if (state.path && !state.path.ids.every((id) => ids.has(id))) state.path = null;
 
     const prev = simNodes;
     simNodes = new Map();
@@ -853,11 +1358,13 @@ relations:
         }
       }
       n.p = p;
+      n.role = state.event && ROLE_LABEL_ON_MAP.has(roleIn(p, state.event)) ? roleIn(p, state.event) : '';
+      n.bottom = n.role ? CAP_BOTTOM + 13 : CAP_BOTTOM;   // 参加のしかたを名前の下に出す人は、線をその下で止める
       simNodes.set(p.id, n);
     }
     const nodes = [...simNodes.values()];
 
-    const rels = validRels();
+    const rels = visibleRels();
     const pairs = d3.group(rels, (r) => (r.from < r.to ? r.from + '\u0001' + r.to : r.to + '\u0001' + r.from));
     links = [];
     for (const [pk, list] of pairs) {
@@ -883,9 +1390,11 @@ relations:
     renderLinks();
     renderNodes(nodes);
     renderLegend();
+    renderEventBar();
     updateClasses();
     ticked();
     if (nodes.length) hideStageMsg();
+    else if (state.event) showStageMsg(state.edit ? 'このイベントの参加者はまだいません。「＋ 人を追加」で追加した人や、人の編集で参加を選んだ人が、ここに表示されます。' : 'このイベントの参加者はまだいません。');
     else showStageMsg('まだ誰も登録されていません。「編集」から人を追加できます。');
     if (reheat) sim.alpha(reheat).restart();
   }
@@ -926,13 +1435,15 @@ relations:
     top.append('image').attr('class', 'cap-icon').attr('x', -18).attr('y', -22).attr('width', 36).attr('height', 36)
       .attr('clip-path', 'url(#capClip)').attr('preserveAspectRatio', 'xMidYMid slice');
     en.append('text').attr('class', 'node-name').attr('x', 0).attr('y', 47).attr('text-anchor', 'middle');
+    en.append('text').attr('class', 'node-role').attr('x', 0).attr('y', 61).attr('text-anchor', 'middle');
     en.append('title');
 
     const all = en.merge(sel);
-    all.attr('aria-label', (d) => d.p.name + (xOf(d.p) ? `（@${xOf(d.p)}）` : ''));
+    all.attr('aria-label', (d) => d.p.name + (xOf(d.p) ? `（@${xOf(d.p)}）` : '') + (d.role ? `、${d.role}` : ''));
     all.select('title').text((d) => d.p.name);
     all.select('.cap-legend').text((d) => initialOf(d.p.name));
     all.select('.node-name').text((d) => shortName(d.p.name));
+    all.select('.node-role').text((d) => d.role);
     all.each(function (d) {
       const img = this.querySelector('.cap-icon');
       const legend = this.querySelector('.cap-legend');
@@ -970,48 +1481,61 @@ relations:
     let dx = tx - n.x, dy = ty - n.y;
     const len = Math.hypot(dx, dy) || 1;
     dx /= len; dy /= len;
-    const hh = dy > 0 ? CAP_BOTTOM : CAP_TOP;
+    const hh = dy > 0 ? n.bottom || CAP_BOTTOM : CAP_TOP;
     const t = Math.min(CAP_HW / Math.max(Math.abs(dx), 1e-6), hh / Math.max(Math.abs(dy), 1e-6));
     return [n.x + dx * (t + pad), n.y + dy * (t + pad)];
   }
   const endId = (v) => (v && typeof v === 'object' ? v.id : v);
+  const pairOf = (a, b) => (a < b ? a + '\u0001' + b : b + '\u0001' + a);
   function updateClasses() {
-    const f = state.focus || (state.edit ? null : state.hover);
+    const path = !state.edit && state.path ? state.path : null;
+    const f = path ? null : state.focus || (state.edit ? null : state.hover);
     const visible = (l) => !state.hidden.has(l.type);
-    const touches = (l) => endId(l.source) === f || endId(l.target) === f;
-    const near = new Set();
+    const pathPairs = new Set();
+    if (path) for (let i = 1; i < path.ids.length; i++) pathPairs.add(pairOf(path.ids[i - 1], path.ids[i]));
+    // つながりをたどっているときは、その道すじの線だけ、ほかは選んだ人の線を目立たせる
+    const touches = path ? (l) => pathPairs.has(pairOf(endId(l.source), endId(l.target))) : (l) => endId(l.source) === f || endId(l.target) === f;
+    const near = new Set(path ? path.ids : []);
     if (f) {
       near.add(f);
       for (const l of links) if (visible(l) && touches(l)) { near.add(endId(l.source)); near.add(endId(l.target)); }
     }
-    svg.classed('has-focus', !!f);
+    const lit = !!f || !!path;
+    svg.classed('has-focus', lit);
     gNodes.selectAll('g.node')
       .classed('is-near', (d) => near.has(d.id))
-      .classed('is-focus', (d) => d.id === state.focus)
+      .classed('is-focus', (d) => (path ? d.id === path.from || d.id === path.to : d.id === state.focus))
       .classed('is-selected', (d) => d.id === state.sel)
       .attr('aria-pressed', (d) => (state.edit ? String(d.id === state.sel) : null));
     gLinks.selectAll('path.link')
-      .classed('is-near', (l) => !!f && touches(l))
+      .classed('is-near', (l) => lit && touches(l))
       .style('display', (l) => (visible(l) ? null : 'none'));
-    const labeled = f ? links.filter((l) => visible(l) && touches(l)) : [];
+    const labeled = lit ? links.filter((l) => visible(l) && touches(l)) : [];
     const ls = gLabels.selectAll('text.edge-label').data(labeled, (l) => l.key);
     ls.exit().remove();
     ls.enter().append('text').attr('class', 'edge-label').attr('text-anchor', 'middle').attr('dominant-baseline', 'central')
       .merge(ls).text((l) => l.type).attr('x', (l) => l._mx).attr('y', (l) => l._my);
   }
-  function settle() {
+  function settle(animate = false) {
     sim.alpha(1);
     for (let i = 0; i < 300; i++) sim.tick();
+    sim.alpha(0);
     ticked();
-    fitView(false);
+    fitView(animate);
   }
-  function fitView(animate = true) {
-    const nodes = [...simNodes.values()];
+  // 全員（onlyIds を渡すとその人たち）が見えるように拡大・移動する。詳細が開いていれば、その外側に収める
+  function fitView(animate = true, onlyIds) {
+    const nodes = onlyIds ? onlyIds.map((id) => simNodes.get(id)).filter(Boolean) : [...simNodes.values()];
     if (!nodes.length) return;
     const [x0, x1] = d3.extent(nodes, (d) => d.x), [y0, y1] = d3.extent(nodes, (d) => d.y);
     const { w, ht } = svgSize();
-    const k = Math.max(0.15, Math.min(1.3, (w - 24) / (x1 - x0 + 120), (ht - 24) / (y1 - y0 + 150)));
-    const t = d3.zoomIdentity.translate(w / 2, ht / 2).scale(k).translate(-(x0 + x1) / 2, -((y0 + y1) / 2 + 12));
+    let aw = w, ah = ht;
+    if (!$('#sheet').hidden) {
+      if (innerWidth >= 760) aw = Math.max(200, w - 372);
+      else ah = Math.max(160, ht - $('#sheet').getBoundingClientRect().height);
+    }
+    const k = Math.max(0.15, Math.min(1.3, (aw - 24) / (x1 - x0 + 120), (ah - 24) / (y1 - y0 + 150)));
+    const t = d3.zoomIdentity.translate(aw / 2, ah / 2).scale(k).translate(-(x0 + x1) / 2, -((y0 + y1) / 2 + 12));
     (animate && !reduceMotion() ? svg.transition().duration(450) : svg).call(zoom.transform, t);
   }
   function centerOn(id) {
@@ -1039,14 +1563,25 @@ relations:
     return el;
   }
   function renderLegend() {
-    const counts = d3.rollup(validRels(), (v) => v.length, (r) => r.type);
-    const allDirected = d3.rollup(validRels(), (v) => v.every(isDirected), (r) => r.type);
+    const rels = visibleRels();
+    const counts = d3.rollup(rels, (v) => v.length, (r) => r.type);
+    const allDirected = d3.rollup(rels, (v) => v.every(isDirected), (r) => r.type);
     const labels = [
       ...state.data.relationTypes.map((t) => t.label).filter((l) => counts.has(l)),
       ...[...counts.keys()].filter((l) => !state.T.map.has(l)).sort((a, b) => a.localeCompare(b, 'ja')),
     ];
     const box = $('#legend');
     fill(box);
+    // イベントの切り替え（イベントがあるとき、または編集中）
+    const hasEvents = (state.data.events || []).length > 0;
+    const ev = state.event && eventById(state.event);
+    if (hasEvents || state.edit) {
+      box.append(h('button', {
+        type: 'button', class: 'chip event-chip' + (ev ? ' active' : ''), id: 'eventChip', 'aria-haspopup': 'dialog',
+        onclick: openEventPicker,
+      }, h('span', { text: ev ? shortName(ev.name, 14) : hasEvents ? 'イベントで絞り込む' : 'イベント' }), h('span', { class: 'caret', 'aria-hidden': 'true', text: '▼' })));
+      if (labels.length) box.append(h('span', { class: 'legend-sep', 'aria-hidden': 'true' }));
+    }
     let prevGroup = null;
     for (const label of labels) {
       const t = typeInfo(label), g = groupOf(t), shown = !state.hidden.has(label);
@@ -1057,7 +1592,166 @@ relations:
         onclick: () => { if (state.hidden.has(label)) state.hidden.delete(label); else state.hidden.add(label); renderLegend(); updateClasses(); },
       }, lineSample(t, t.custom ? allDirected.get(label) : undefined), h('span', { class: 'chip-label', text: label }), h('span', { class: 'chip-count', text: String(counts.get(label)) })));
     }
-    box.hidden = labels.length === 0;
+    box.hidden = !box.childElementCount;
+  }
+
+  // ===== イベントで絞り込む =====
+  function renderEventBar() {
+    const bar = $('#eventBar');
+    const ev = state.event && eventById(state.event);
+    if (!ev) { bar.hidden = true; fill(bar); return; }
+    const meta = eventMeta(ev);
+    fill(bar,
+      h('div', { class: 'eb-main' },
+        h('span', { class: 'eb-name', text: ev.name }),
+        meta || safeLink(ev.url) ? h('span', { class: 'eb-meta' }, meta, safeLink(ev.url) ? [meta ? '　' : '', h('a', { href: ev.url, target: '_blank', rel: 'noopener noreferrer' }, '告知ページ')] : null) : null,
+        h('span', { class: 'eb-meta', text: countsText(ev.id) })),
+      h('div', { class: 'eb-actions' },
+        h('button', { type: 'button', class: 'btn small', id: 'shareEventBtn', onclick: () => openShare({ event: ev.id }) }, '共有'),
+        h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'イベントの絞り込みを解除', title: '絞り込みを解除', onclick: () => setEvent(null) }, '×')));
+    bar.hidden = false;
+  }
+  // 表示を、イベントの参加者だけに切り替える（null で全員）
+  function setEvent(id, opts = {}) {
+    const next = id && eventById(id) ? id : null;
+    if (next === state.event && !opts.force) return;
+    state.event = next;
+    state.path = null;
+    if (state.focus && !isVisible(state.focus)) { state.focus = null; closeSheet(); }
+    if (state.sel && !isVisible(state.sel)) state.sel = null;
+    writeHash();
+    rebuild(0);
+    settle(opts.animate !== false);
+    updateHint();
+    if (state.focus && !$('#sheet').hidden) openSheet(state.focus);
+  }
+  // URL の # に、表示中のイベントを書いておく（そのURLを送れば、同じ表示で開く）
+  function readHash() {
+    const q = new URLSearchParams(location.hash.replace(/^#/, ''));
+    return { event: q.get('event') || '', person: q.get('person') || '' };
+  }
+  function writeHash() {
+    const q = new URLSearchParams();
+    if (state.event) q.set('event', state.event);
+    const s = q.toString();
+    try { history.replaceState(null, '', location.pathname + location.search + (s ? '#' + s : '')); } catch (e) { /* 書き換えられない環境では何もしない */ }
+  }
+  function applyHash(animate) {
+    const { event, person } = readHash();
+    const p = person && personById(person);
+    // 人のリンクで、その人がイベントに参加していなければ、絞り込まずに表示する
+    const ev = event && eventById(event) && (!p || C.joins(p, event)) ? event : null;
+    if (ev !== state.event) setEvent(ev, { animate });
+    if (p) focusPerson(p.id, true);
+  }
+  function eventRow(e, onPick, extra) {
+    const n = participantsOf(e.id).length;
+    const today = todayText();
+    return h('li', { class: e.date && e.date < today ? 'ev-past' : null },
+      h('button', { type: 'button', class: 'ev-pick', 'aria-current': String(state.event === e.id), onclick: () => onPick(e.id) },
+        h('span', { class: 'ev-text' }, h('span', { class: 'ev-name', text: e.name }), eventMeta(e) ? h('span', { class: 'ev-meta', text: eventMeta(e) }) : null),
+        h('span', { class: 'ev-count', text: `${n}人` })),
+      extra || null);
+  }
+  // イベントの追加・編集（管理者向け。データに反映するには data.yaml を書き出す）
+  function openEventForm(id) {
+    const editing = id ? eventById(id) : null;
+    const nameIn = h('input', { type: 'text', id: 'ef-name', value: editing ? editing.name : '', maxlength: 50, placeholder: '例：キーボード交流会 2027春', autocomplete: 'off' });
+    const dateIn = h('input', { type: 'date', id: 'ef-date', value: editing && /^\d{4}-\d{2}-\d{2}$/.test(editing.date || '') ? editing.date : '' });
+    const placeIn = h('input', { type: 'text', id: 'ef-place', value: editing ? editing.place || '' : '', maxlength: 40, placeholder: '例：東京・秋葉原', autocomplete: 'off' });
+    const urlIn = h('input', { type: 'url', id: 'ef-url', value: editing ? editing.url || '' : '', placeholder: 'https://…', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false' });
+    const noteIn = h('input', { type: 'text', id: 'ef-note', value: editing ? editing.note || '' : '', maxlength: 80, autocomplete: 'off' });
+    const idIn = h('input', { type: 'text', id: 'ef-id', value: editing ? editing.id : '', maxlength: 40, autocomplete: 'off', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false' });
+    const err = h('p', { class: 'error', role: 'alert' });
+    let idTouched = false;
+    const suggest = () => { if (!editing && !idTouched) idIn.value = C.suggestEventId(state.data, nameIn.value, dateIn.value); };
+    nameIn.addEventListener('input', suggest);
+    dateIn.addEventListener('change', suggest);
+    idIn.addEventListener('input', () => { idTouched = true; });
+    suggest();
+
+    function save() {
+      const name = nameIn.value.trim();
+      if (!name) { err.textContent = 'イベントの名前を入力してください'; nameIn.focus(); return; }
+      const url = urlIn.value.trim();
+      if (url && !safeLink(url)) { err.textContent = '告知ページのURLは https:// で始まるものを入れてください'; urlIn.focus(); return; }
+      let eid = editing ? editing.id : idIn.value.trim();
+      if (!editing) {
+        if (!C.EVENT_ID_RE.test(eid)) { err.textContent = 'リンク用のIDは、英数字と - _ の40文字以内で入力してください（最初は英数字）'; idIn.focus(); return; }
+        if ((state.data.events || []).some((e) => e.id.toLowerCase() === eid.toLowerCase())) { err.textContent = '同じIDのイベントがすでにあります'; idIn.focus(); return; }
+      }
+      const fields = { name };
+      setOpt(fields, 'date', dateIn.value);
+      setOpt(fields, 'place', placeIn.value.trim());
+      setOpt(fields, 'url', url);
+      setOpt(fields, 'note', noteIn.value.trim());
+      m.close();
+      if (editing) {
+        change((d) => {
+          const e = d.events.find((q) => q.id === eid);
+          if (!e) return;
+          for (const k of ['date', 'place', 'url', 'note']) delete e[k];
+          Object.assign(e, fields);
+        }, 'イベントを保存しました');
+      } else {
+        change((d) => { d.events = d.events || []; d.events.push({ id: eid, ...fields }); }, 'イベントを追加しました');
+        setEvent(eid);   // 追加したイベントを表示して、そのまま参加者を登録できるようにする
+      }
+    }
+    const actions = [];
+    if (editing) {
+      actions.push(h('button', {
+        type: 'button', class: 'btn danger',
+        onclick: async () => {
+          const n = participantsOf(editing.id).length;
+          const ok = await askConfirm(`イベント「${editing.name}」を削除します。${n ? `参加の登録（${n}人）も消えます。` : ''}`, '削除する', true);
+          if (!ok) return;
+          const eid = editing.id;
+          m.close();
+          if (state.event === eid) { state.event = null; writeHash(); }
+          change((d) => {
+            d.events = (d.events || []).filter((e) => e.id !== eid);
+            for (const p of d.people) if (p.events && eid in p.events) { delete p.events[eid]; if (!Object.keys(p.events).length) delete p.events; }
+          }, 'イベントを削除しました');
+        },
+      }, 'このイベントを削除'), h('span', { class: 'spacer' }));
+    }
+    actions.push(h('button', { type: 'button', class: 'btn', onclick: () => m.close() }, 'キャンセル'));
+    actions.push(h('button', { type: 'button', class: 'btn primary', onclick: save }, editing ? '保存' : '追加'));
+    const body = h('div', { class: 'form' },
+      field('名前', nameIn, null, true),
+      field('日付', dateIn),
+      field('場所', placeIn),
+      field('告知ページのURL', urlIn),
+      field('ひとこと', noteIn),
+      editing
+        ? h('p', { class: 'help', text: `リンク用のID：${editing.id}（参加の登録やリンクに使っているので、ここでは変えられません）` })
+        : field('リンク用のID', idIn, 'イベントのリンクや、参加の申請に使います。英数字と - _ で、あとからは変えられません。', true),
+      err,
+      h('p', { class: 'help', text: 'イベントの追加・変更は、管理者が data.yaml に反映すると公開されます（申請ではできません）。' }));
+    enterSubmits(body, save);
+    const m = openModal({ title: editing ? 'イベントを編集' : 'イベントを追加', body, actions });
+  }
+  function openEventPicker() {
+    const events = state.data.events || [];
+    const pick = (id) => { m.close(); setEvent(id); };
+    const body = [];
+    if (state.event) body.push(h('button', { type: 'button', class: 'btn', style: 'margin-bottom:10px', onclick: () => pick(null) }, 'すべての人を表示する'));
+    if (events.length) {
+      const { upcoming, undated, past } = sortedEvents();
+      const groups = [['これから', upcoming], ['日付なし', undated], ['終わったイベント', past]].filter(([, list]) => list.length);
+      for (const [title, list] of groups) {
+        if (groups.length > 1) body.push(h('h3', { class: 'ev-group', text: title }));
+        body.push(h('ul', { class: 'ev-list' }, list.map((e) => eventRow(e, pick, state.edit
+          ? h('button', { type: 'button', class: 'btn small ghost', 'aria-label': `${e.name}を編集`, onclick: () => { m.close(); openEventForm(e.id); } }, '編集')
+          : null))));
+      }
+    } else {
+      body.push(h('p', { class: 'muted', text: state.edit ? 'まだイベントがありません。下のボタンから追加できます。' : 'まだイベントがありません。管理者がイベントを追加すると、ここから選べます。' }));
+    }
+    body.push(h('p', { class: 'help', style: 'margin-top:10px', text: 'イベントを選ぶと、その参加者と、参加者どうしの関係だけを表示します。' }));
+    const actions = state.edit ? [h('button', { type: 'button', class: 'btn primary', id: 'addEventBtn', onclick: () => { m.close(); openEventForm(null); } }, '＋ イベントを追加')] : null;
+    const m = openModal({ title: 'イベント', body, actions, autofocus: false });
   }
 
   // ===== 操作 =====
@@ -1069,6 +1763,7 @@ relations:
       updateClasses(); updateHint();
       return;
     }
+    state.path = null;
     state.focus = id;
     updateClasses();
     openSheet(id);
@@ -1093,6 +1788,7 @@ relations:
   }
   function onBackgroundTap() {
     if (state.edit) { if (state.sel) { state.sel = null; updateClasses(); updateHint(); } return; }
+    if (state.path) { clearPath(); closeSheet(); return; }
     if (state.focus) { state.focus = null; updateClasses(); closeSheet(); }
   }
   function setHover(id) {
@@ -1102,6 +1798,8 @@ relations:
   }
   function focusPerson(id, center) {
     if (!personById(id)) return;
+    if (state.event && !isVisible(id)) setEvent(null);   // 表示中のイベントに参加していない人は、絞り込みを解除してから表示する
+    state.path = null;
     if (state.edit) {
       if (center) centerOn(id);
       if (state.sel && state.sel !== id) { openRelationForm(state.sel, id); return; }   // 1人目を選んでいれば、検索で選んだ人とつなぐ
@@ -1116,7 +1814,7 @@ relations:
     if (center) centerOn(id);
   }
   function setEdit(on) {
-    state.edit = on; state.sel = null; state.hover = null;
+    state.edit = on; state.sel = null; state.hover = null; state.path = null;
     if (on) { state.focus = null; closeSheet(); }
     document.body.classList.toggle('editing', on);
     const b = $('#editBtn');
@@ -1124,6 +1822,7 @@ relations:
     b.setAttribute('aria-pressed', String(on));
     b.classList.toggle('primary', on);
     $('#addBtn').hidden = !on;
+    renderLegend();
     updateHint();
     updateClasses();
   }
@@ -1131,8 +1830,12 @@ relations:
     const el = $('#hint');
     if (!state.edit) { el.hidden = true; return; }
     const p = state.sel && personById(state.sel);
-    if (!p) fill(el, h('span', { text: '2人を順にタップすると、関係をつなげます' }));
-    else {
+    if (!p) {
+      fill(el, h('span', { text: '2人を順にタップすると、関係をつなげます' }),
+        h('span', { class: 'hint-tools' },
+          h('button', { type: 'button', class: 'btn small', id: 'importBtn', onclick: openImport }, 'まとめて追加'),
+          h('button', { type: 'button', class: 'btn small', id: 'dedupBtn', onclick: openDedup }, '重複の確認')));
+    } else {
       fill(el, 
         h('span', null, '「', h('b', { text: shortName(p.name, 12) }), '」とつなぐ相手をタップ'),
         h('span', { class: 'hint-actions' },
@@ -1177,9 +1880,12 @@ relations:
     const p = personById(id);
     if (!p) return;
     const x = xOf(p);
-    const rels = validRels().filter((r) => r.from === id || r.to === id).sort(relSort);
+    const touchesP = (r) => r.from === id || r.to === id;
+    const rels = visibleRels().filter(touchesP).sort(relSort);
+    const elsewhere = state.event ? validRels().filter(touchesP).length - rels.length : 0;
+    const joined = sortedEvents().all.filter((e) => C.joins(p, e.id));
     const sheet = $('#sheet');
-    fill(sheet, 
+    fill(sheet,
       h('div', { class: 'sheet-grip', 'aria-hidden': 'true' }),
       h('div', { class: 'sheet-head' },
         avatarEl(p, 56),
@@ -1188,12 +1894,169 @@ relations:
           x ? h('a', { class: 'x-link', href: 'https://x.com/' + x, target: '_blank', rel: 'noopener noreferrer' }, `@${x} をXで見る`) : null),
         h('button', { type: 'button', class: 'icon-btn', 'aria-label': '閉じる', onclick: () => { state.focus = null; updateClasses(); closeSheet(); } }, '×')),
       p.note ? h('p', { class: 'sheet-note', text: p.note }) : null,
+      h('div', { class: 'sheet-actions' },
+        h('button', { type: 'button', class: 'btn small', id: 'pathBtn', onclick: () => openPathPicker(id) }, 'つながりをたどる'),
+        h('button', { type: 'button', class: 'btn small', id: 'sharePersonBtn', onclick: () => openShare({ person: id }) }, '共有')),
+      joined.length ? [
+        h('h3', { class: 'sheet-sub', text: `参加するイベント（${joined.length}）` }),
+        h('div', { class: 'sheet-chips' }, joined.map((e) => h('button', {
+          type: 'button', class: 'chip choice', 'aria-pressed': String(state.event === e.id), title: 'このイベントの参加者を表示',
+          onclick: () => { if (state.event !== e.id) setEvent(e.id); },
+        }, h('span', { text: shortName(e.name, 16) }), h('span', { class: 'chip-count', text: roleIn(p, e.id) }))))] : null,
       h('h3', { class: 'sheet-sub', text: `関係（${rels.length}）` }),
-      rels.length ? h('ul', { class: 'rel-list' }, rels.map((r) => relItem(r, id))) : h('p', { class: 'muted', text: 'まだ関係が登録されていません。' }));
+      rels.length ? h('ul', { class: 'rel-list' }, rels.map((r) => relItem(r, id))) : h('p', { class: 'muted', text: 'まだ関係が登録されていません。' }),
+      elsewhere > 0 ? h('p', { class: 'help', style: 'margin-top:8px', text: `このイベントに参加していない人との関係が、ほかに${elsewhere}件あります。` }) : null);
     sheet.hidden = false;
     sheet.scrollTop = 0;
   }
   function closeSheet() { $('#sheet').hidden = true; }
+
+  // ===== つながりをたどる =====
+  function openPathPicker(fromId) {
+    const from = personById(fromId);
+    if (!from) return;
+    const input = h('input', { type: 'text', id: 'pp-q', placeholder: '名前・XのIDで探す', autocomplete: 'off', enterkeyhint: 'search' });
+    const list = h('ul', { class: 'people-list' });
+    const paint = () => {
+      const q = input.value.trim().toLowerCase();
+      const cands = visiblePeople().filter((p) => p.id !== fromId && (!q || p.name.toLowerCase().includes(q) || xOf(p).toLowerCase().includes(q) || p.id.toLowerCase().includes(q)))
+        .sort((a, b) => a.name.localeCompare(b.name, 'ja')).slice(0, 60);
+      fill(list, cands.length
+        ? cands.map((p) => h('li', null, h('button', { type: 'button', onclick: () => { m.close(); showPath(fromId, p.id); } },
+          avatarEl(p, 32), h('span', { class: 'pl-main' }, h('span', { class: 'pl-name', text: p.name }), xOf(p) ? h('span', { class: 'pl-x', text: '@' + xOf(p) }) : null))))
+        : h('li', { class: 'help', text: '見つかりません' }));
+    };
+    input.addEventListener('input', paint);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !imeActive(e)) { const b = list.querySelector('button'); if (b) b.click(); } });
+    paint();
+    const m = openModal({ title: `${from.name} から、だれまでたどりますか？`, body: [field('相手', input), list] });
+  }
+  // 2人のあいだの、いちばん短いつながりを図と詳細に出す
+  function showPath(fromId, toId) {
+    const rels = visibleRels().filter((r) => !state.hidden.has(r.type));
+    const ids = C.shortestPath(visiblePeople(), rels, fromId, toId);
+    state.focus = null;
+    state.path = ids ? { from: fromId, to: toId, ids } : null;
+    updateClasses();
+    openPathSheet(fromId, toId, ids, rels);
+    if (ids) fitView(true, ids);
+  }
+  function clearPath() { if (!state.path) return; state.path = null; updateClasses(); }
+  // 関係を短い文にする（向きのある関係は「Aが Bに教わった」のように）
+  function relPhrase(r) {
+    const t = typeInfo(r.type), a = personById(r.from)?.name || r.from, b = personById(r.to)?.name || r.to;
+    if (!isDirected(r)) return r.type;
+    return hasSlots(t.description) ? fillTemplate(t.description, a, b).join('') : `${a} → ${b}（${r.type}）`;
+  }
+  function openPathSheet(fromId, toId, ids, rels) {
+    const A = personById(fromId), B = personById(toId);
+    const sheet = $('#sheet');
+    const close = () => { clearPath(); closeSheet(); };
+    let content;
+    if (!ids) {
+      content = [
+        h('p', { class: 'path-summary', text: 'つながりが見つかりませんでした。' }),
+        state.event ? h('p', { class: 'help', text: 'イベントで絞り込んでいるときは、参加者の中だけでたどります。' }) : null,
+        state.hidden.size ? h('p', { class: 'help', text: '非表示にしている種類の関係は、たどるときに使いません。' }) : null];
+    } else {
+      const between = (a, b) => rels.filter((r) => pairOf(r.from, r.to) === pairOf(a, b)).sort(relSort);
+      const items = [];
+      ids.forEach((pid, i) => {
+        const p = personById(pid);
+        items.push(h('li', null,
+          h('div', { class: 'path-person' }, avatarEl(p, 30), h('button', { type: 'button', class: 'person-link', onclick: () => { clearPath(); focusPerson(pid, true); } }, p.name)),
+          i < ids.length - 1 ? h('div', { class: 'path-rel', text: between(pid, ids[i + 1]).map(relPhrase).join('・') }) : null));
+      });
+      content = [
+        h('p', { class: 'path-summary', text: ids.length === 2 ? '直接つながっています。' : `${ids.length - 2}人を介してつながっています。` }),
+        h('ul', { class: 'path-chain' }, items)];
+    }
+    fill(sheet,
+      h('div', { class: 'sheet-grip', 'aria-hidden': 'true' }),
+      h('div', { class: 'sheet-head' },
+        h('div', { class: 'sheet-title' }, h('h2', { text: `${A.name} と ${B.name} のつながり` })),
+        h('button', { type: 'button', class: 'icon-btn', 'aria-label': '閉じる', onclick: close }, '×')),
+      content,
+      h('div', { class: 'sheet-actions' },
+        h('button', { type: 'button', class: 'btn small', onclick: () => { clearPath(); focusPerson(fromId, true); } }, `${shortName(A.name, 8)} の詳細にもどる`),
+        h('button', { type: 'button', class: 'btn small', onclick: () => openPathPicker(fromId) }, 'ほかの人とたどる')));
+    sheet.hidden = false;
+    sheet.scrollTop = 0;
+  }
+
+  // ===== 共有（リンクとQRコード） =====
+  function shareUrl({ event, person }) {
+    const q = new URLSearchParams();
+    if (event) q.set('event', event);
+    if (person) q.set('person', person);
+    return location.href.replace(/#.*$/, '') + '#' + q.toString();
+  }
+  let qrLoading = null;
+  function loadQr() {
+    if (window.qrcode) return Promise.resolve();
+    if (!qrLoading) {
+      qrLoading = new Promise((resolve, reject) => {
+        const sc = document.createElement('script');
+        sc.src = QR_LIB; sc.async = true;
+        sc.onload = () => (window.qrcode ? resolve() : reject(new Error('qrcode')));
+        sc.onerror = () => reject(new Error('qrcode'));
+        document.head.append(sc);
+      }).catch((e) => { qrLoading = null; throw e; });
+    }
+    return qrLoading;
+  }
+  function qrMatrix(text) {
+    const q = window.qrcode(0, 'M');
+    q.addData(text);
+    q.make();
+    return { n: q.getModuleCount(), dark: (r, c) => q.isDark(r, c) };
+  }
+  // 読み取りやすいように、画面の色に関係なく白地に黒で作る（まわりに4マスの余白）
+  function qrSvg(text) {
+    const { n, dark } = qrMatrix(text), pad = 4, size = n + pad * 2;
+    let d = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (dark(r, c)) d += `M${c + pad},${r + pad}h1v1h-1z`;
+    const el = svgEl('svg', { viewBox: `0 0 ${size} ${size}`, role: 'img', 'aria-label': 'QRコード', 'shape-rendering': 'crispEdges', id: 'qrSvg' });
+    el.append(svgEl('rect', { width: size, height: size, fill: '#ffffff' }), svgEl('path', { d, fill: '#000000' }));
+    return el;
+  }
+  function qrPng(text, scale = 12) {
+    const { n, dark } = qrMatrix(text), pad = 4, size = (n + pad * 2) * scale;
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = size;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = '#000000';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (dark(r, c)) ctx.fillRect((c + pad) * scale, (r + pad) * scale, scale, scale);
+    return new Promise((resolve) => cv.toBlob(resolve, 'image/png'));
+  }
+  function openShare(target) {
+    const ev = target.event && eventById(target.event), p = target.person && personById(target.person);
+    if (!ev && !p) return;
+    const url = shareUrl(target);
+    const title = ev ? `${ev.name} の相関図` : `${p.name} のつながり`;   // ほかのアプリで共有するときの題名
+    const urlIn = h('input', { class: 'share-url', id: 'shareUrl', readonly: true, value: url, 'aria-label': 'リンク', onfocus: (e) => e.target.select() });
+    const qrBox = h('div', { class: 'qr-box', id: 'qrBox' }, 'QRコードを作っています…');
+    const fileName = (ev ? ev.id : C.personRef(p)) + '-qr.png';
+    const saveBtn = h('button', { type: 'button', class: 'btn', id: 'saveQr', disabled: true, onclick: async () => { const b = await qrPng(url); if (b) downloadBlob(fileName, b); } }, 'QRコードを保存');
+    const shareBtn = navigator.share
+      ? h('button', { type: 'button', class: 'btn', onclick: async () => { try { await navigator.share({ title, url }); } catch (e) { /* やめたときは何もしない */ } } }, 'ほかのアプリで共有')
+      : null;
+    const body = h('div', { class: 'export-sec' },
+      h('h3', { class: 'share-name', text: title }),
+      h('p', { class: 'help', text: ev
+        ? 'このリンクを開くと、このイベントの参加者だけの相関図が表示されます。Xでの告知や、会場に貼るQRコードに使えます。'
+        : 'このリンクを開くと、この人を選んだ状態で相関図が表示されます。会場で見せ合ったり、プロフィールに載せたりできます。' }),
+      urlIn,
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'btn primary', id: 'copyShare', onclick: async () => toast((await copyText(url, urlIn)) ? 'リンクをコピーしました' : 'コピーできませんでした') }, 'リンクをコピー'),
+        shareBtn),
+      qrBox,
+      h('div', { class: 'row', style: 'justify-content:center' }, saveBtn));
+    openModal({ title: 'リンクとQRコード', body, autofocus: false });
+    loadQr().then(() => { fill(qrBox, qrSvg(url)); saveBtn.disabled = false; })
+      .catch(() => { qrBox.textContent = 'QRコードを作れませんでした。ネット接続を確認して、開き直してください。'; });
+  }
 
   // ===== 検索 =====
   function setupSearch() {
@@ -1202,10 +2065,14 @@ relations:
     const show = () => {
       const q = input.value.trim().toLowerCase();
       if (!q) { list.hidden = true; return; }
-      const hits = state.data.people.filter((p) => p.name.toLowerCase().includes(q) || xOf(p).toLowerCase().includes(q) || p.id.toLowerCase().includes(q)).slice(0, 8);
+      const match = (p) => p.name.toLowerCase().includes(q) || xOf(p).toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+      const hits = visiblePeople().filter(match).slice(0, 8);
+      const outside = state.event && !hits.length ? state.data.people.filter(match).length : 0;
       fill(list, ...(hits.length
         ? hits.map((p) => h('li', null, h('button', { type: 'button', onclick: () => pick(p.id) }, avatarEl(p, 28), h('span', { text: p.name }), xOf(p) ? h('span', { class: 'sr-x', text: '@' + xOf(p) }) : null)))
-        : [h('li', { class: 'empty', text: '見つかりません' })]));
+        : outside
+          ? [h('li', { class: 'empty', text: 'このイベントの参加者にはいません' }), h('li', null, h('button', { type: 'button', onclick: () => { setEvent(null); show(); } }, h('span', { text: '絞り込みを解除して探す' })))]
+          : [h('li', { class: 'empty', text: '見つかりません' })]));
       list.hidden = false;
     };
     input.addEventListener('input', show);
@@ -1335,8 +2202,38 @@ relations:
     paint();
     return h('div', { class: 'field' }, h('span', { class: 'label', text: '関係' }), ul);
   }
+  // 参加のしかた（出展・参加・スタッフ）を選ぶボタン
+  function roleChips(get, set, disabled) {
+    const box = h('span', { class: 'seg', role: 'group', 'aria-label': '参加のしかた' });
+    const btns = C.ROLES.map((r) => h('button', { type: 'button', class: 'chip choice', 'data-role': r, onclick: () => { set(r); refresh(); } }, r));
+    function refresh() {
+      const off = disabled ? disabled() : false;
+      for (const b of btns) { b.disabled = off; b.setAttribute('aria-pressed', String(!off && b.dataset.role === get())); }
+    }
+    box.append(...btns);
+    refresh();
+    return { el: box, refresh };
+  }
+  // 人の編集の「参加するイベント」。value() で { イベントのid: 参加のしかた } を返す
+  function participationEditor(initial) {
+    const value = { ...initial };
+    const events = sortedEvents().all;
+    if (!events.length) return { el: null, value: () => value };
+    const rows = events.map((e, i) => {
+      const chk = h('input', { type: 'checkbox', id: 'pe-' + i, 'data-event': e.id });
+      chk.checked = e.id in value;
+      const seg = roleChips(() => value[e.id], (r) => { value[e.id] = r; chk.checked = true; }, null);
+      chk.addEventListener('change', () => { if (chk.checked) value[e.id] = value[e.id] || C.DEFAULT_ROLE; else delete value[e.id]; seg.refresh(); });
+      return h('div', { class: 'part-row' },
+        h('label', { class: 'check', for: 'pe-' + i }, chk, h('span', { class: 'part-name' }, h('span', { text: e.name }), eventMeta(e) ? h('span', { class: 'ev-meta', text: eventMeta(e) }) : null)),
+        seg.el);
+    });
+    return { el: h('div', { class: 'field' }, h('span', { class: 'label', text: '参加するイベント' }), h('div', { class: 'part-list' }, rows)), value: () => value };
+  }
   function openPersonForm(id) {
     const editing = id ? personById(id) : null;
+    // イベントを表示中に人を追加したときは、そのイベントの参加者にしておく（参加者でないと図に出ないため）
+    const part = participationEditor(editing ? C.eventsOf(editing) : state.event ? { [state.event]: C.DEFAULT_ROLE } : {});
     let iconValue = editing && safeIcon(editing.icon) ? editing.icon : '';
     const nameIn = h('input', { type: 'text', id: 'pf-name', value: editing ? editing.name : '', maxlength: 40, autocomplete: 'off' });
     const xIn = h('input', { type: 'text', id: 'pf-x', value: editing ? editing.x || '' : '', placeholder: '例：alice_kbd', autocomplete: 'off', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false' });
@@ -1385,21 +2282,25 @@ relations:
       if (urlText && !safeIcon(urlText)) { err.textContent = '画像のURLは https:// で始まるものを入れてください'; urlIn.focus(); return; }
       const icon = urlText || (iconValue.startsWith('data:') ? iconValue : '');
       const note = noteIn.value.trim();
+      const events = part.value();
+      const setEvents = (p) => { if (Object.keys(events).length) p.events = { ...events }; else delete p.events; };
       m.close();
       if (editing) {
         const pid = editing.id;
         change((d) => {
           const p = d.people.find((q) => q.id === pid);
           if (!p) return;
-          p.name = name; setOpt(p, 'x', x); setOpt(p, 'icon', icon); setOpt(p, 'note', note);
+          p.name = name; setOpt(p, 'x', x); setOpt(p, 'icon', icon); setOpt(p, 'note', note); setEvents(p);
         }, '保存しました');
         if (!$('#sheet').hidden && state.focus === pid) openSheet(pid);
         updateHint();
       } else {
         const pid = makeId(x);
-        change((d) => { const p = { id: pid, name }; setOpt(p, 'x', x); setOpt(p, 'icon', icon); setOpt(p, 'note', note); d.people.push(p); }, '追加しました');
-        state.sel = pid;   // 追加した人をそのまま選んでおき、すぐにつなげるようにする
-        updateClasses(); updateHint(); centerOn(pid);
+        change((d) => { const p = { id: pid, name }; setOpt(p, 'x', x); setOpt(p, 'icon', icon); setOpt(p, 'note', note); setEvents(p); d.people.push(p); }, '追加しました');
+        if (isVisible(pid)) {
+          state.sel = pid;   // 追加した人をそのまま選んでおき、すぐにつなげるようにする
+          updateClasses(); updateHint(); centerOn(pid);
+        } else toast('追加しました（表示中のイベントには参加していないので、図には出ていません）', 4000);
       }
     }
 
@@ -1429,6 +2330,7 @@ relations:
           h('div', { class: 'icon-actions' }, h('button', { type: 'button', class: 'btn small', onclick: () => file.click() }, '画像を選ぶ'), removeBtn)),
         urlIn, iconHelp, file),
       field('ひとこと', noteIn),
+      part.el,
       editing ? relationsEditor(editing.id) : null,
       err,
       h('p', { class: 'help', text: '登録は本人が行うか、本人の了承を得てから行ってください。' }),
@@ -1525,31 +2427,188 @@ relations:
 
   // ===== 一覧 =====
   function openList() {
-    const rels = validRels();
+    const rels = visibleRels();
+    const ev = state.event && eventById(state.event);
     const counts = new Map();
     for (const r of rels) { counts.set(r.from, (counts.get(r.from) || 0) + 1); counts.set(r.to, (counts.get(r.to) || 0) + 1); }
-    const people = [...state.data.people].sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+    const people = [...visiblePeople()].sort(ev ? roleSort(ev.id) : (a, b) => a.name.localeCompare(b.name, 'ja'));
     let m;
     const peopleList = people.length
       ? h('ul', { class: 'people-list' }, people.map((p) => h('li', null, h('button', { type: 'button', onclick: () => { m.close(); focusPerson(p.id, true); } },
         avatarEl(p, 36),
         h('span', { class: 'pl-main' }, h('span', { class: 'pl-name', text: p.name }), xOf(p) ? h('span', { class: 'pl-x', text: '@' + xOf(p) }) : null),
+        ev ? h('span', { class: 'role-pill r-' + roleIn(p, ev.id), text: roleIn(p, ev.id) }) : null,
         h('span', { class: 'pl-count', text: `${counts.get(p.id) || 0}件` })))))
-      : h('p', { class: 'muted', text: 'まだ誰も登録されていません。' });
+      : h('p', { class: 'muted', text: ev ? 'このイベントの参加者はまだいません。' : 'まだ誰も登録されていません。' });
     const relList = rels.length
       ? h('ul', { class: 'rel-list' }, [...rels].sort(relSort).map((r) => relItem(r, null)))
       : h('p', { class: 'muted', text: 'まだ関係が登録されていません。' });
     relList.addEventListener('click', (e) => { if (e.target.closest('.person-link')) m.close(); }, true);
-    relList.hidden = true;
-    const tabPeople = h('button', { type: 'button', class: 'tab', role: 'tab', 'aria-selected': 'true', onclick: () => setTab(0) }, `人（${people.length}）`);
-    const tabRels = h('button', { type: 'button', class: 'tab', role: 'tab', 'aria-selected': 'false', onclick: () => setTab(1) }, `関係（${rels.length}）`);
+    const events = sortedEvents().all;
+    const evList = events.length
+      ? h('ul', { class: 'ev-list' }, events.map((e) => eventRow(e, (id) => { m.close(); setEvent(id); })))
+      : null;
+    const panes = [peopleList, relList, evList];
+    const tabs = [
+      h('button', { type: 'button', class: 'tab', role: 'tab', onclick: () => setTab(0) }, `${ev ? '参加者' : '人'}（${people.length}）`),
+      h('button', { type: 'button', class: 'tab', role: 'tab', onclick: () => setTab(1) }, `関係（${rels.length}）`),
+      evList ? h('button', { type: 'button', class: 'tab', role: 'tab', onclick: () => setTab(2) }, `イベント（${events.length}）`) : null,
+    ];
     function setTab(i) {
-      tabPeople.setAttribute('aria-selected', String(i === 0));
-      tabRels.setAttribute('aria-selected', String(i === 1));
-      peopleList.hidden = i !== 0;
-      relList.hidden = i !== 1;
+      tabs.forEach((t, j) => t && t.setAttribute('aria-selected', String(i === j)));
+      panes.forEach((pane, j) => { if (pane) pane.hidden = i !== j; });
     }
-    m = openModal({ title: '一覧', body: [h('div', { class: 'tabs', role: 'tablist' }, tabPeople, tabRels), peopleList, relList], wide: true });
+    setTab(0);
+    m = openModal({ title: ev ? `一覧：${ev.name}` : '一覧', body: [h('div', { class: 'tabs', role: 'tablist' }, tabs), panes], wide: true });
+  }
+
+  // ===== まとめて追加（管理者向け） =====
+  // ファイルの文字コードは UTF-8 を試して、読めなければ Shift_JIS（Excelで保存したCSVなど）として読む
+  async function readTextFile(f) {
+    const buf = await f.arrayBuffer();
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (e) { /* 次を試す */ }
+    try { return new TextDecoder('shift_jis').decode(buf); } catch (e) { return new TextDecoder('utf-8').decode(buf); }
+  }
+  function openImport() {
+    const ta = h('textarea', { class: 'code', id: 'imp-text', rows: 6, spellcheck: 'false',
+      placeholder: 'aoi_kbd,あおい\n@kinako_keys きなこ\nhttps://x.com/shirokuma_kb' });
+    const file = h('input', { type: 'file', accept: '.csv,.tsv,.txt,text/csv,text/plain', hidden: true, id: 'imp-file' });
+    const events = sortedEvents().all;
+    const evSel = h('select', { id: 'imp-event', class: 'select' }, h('option', { value: '' }, '登録しない'), events.map((e) => h('option', { value: e.id }, e.name)));
+    if (state.event) evSel.value = state.event;
+    let role = C.DEFAULT_ROLE;
+    const seg = roleChips(() => role, (r) => { role = r; }, () => !evSel.value);
+    evSel.addEventListener('change', () => seg.refresh());
+    const consent = h('input', { type: 'checkbox', id: 'imp-consent' });
+    const out = h('div', { class: 'req-out', id: 'imp-out' });
+    const err = h('p', { class: 'error', role: 'alert' });
+    let plan = null;
+    const nameOf = (id) => personById(id)?.name || id;
+    function read() {
+      err.textContent = '';
+      const rows = C.parseImportText(ta.value);
+      if (!rows.length) { plan = null; fill(out); err.textContent = '一覧を貼り付けるか、ファイルを選んでください'; return false; }
+      if (rows.length > IMPORT_MAX) { plan = null; fill(out); err.textContent = `一度に取り込めるのは${IMPORT_MAX}行までです（今は${rows.length}行）`; return false; }
+      plan = C.planImport(state.data, rows).map((it) => ({ ...it, choice: it.action === 'existing' ? 'existing:' + it.match : it.action === 'new' ? 'new' : 'skip' }));
+      paint();
+      return true;
+    }
+    function paint() {
+      const n = (a) => plan.filter((it) => it.action === a).length;
+      const items = plan.slice(0, 300).map((it) => {
+        const who = h('span', { class: 'imp-who' }, h('b', { text: it.name || (it.x ? '@' + it.x : `${it.line}行目`) }), it.x && it.name ? h('span', { class: 'pl-x', text: '@' + it.x }) : null);
+        let status, control = null;
+        if (it.action === 'error') status = h('span', { class: 'imp-status bad', text: `${it.line}行目：${it.error}` });
+        else if (it.action === 'dup') status = h('span', { class: 'imp-status', text: `${it.line}行目：${it.dupOf}行目と同じ人なので、1人にまとめます` });
+        else {
+          const cands = [...new Set([it.match, ...(it.similar || [])].filter(Boolean))];
+          control = h('select', { class: 'select', 'aria-label': `${it.name || it.x} の扱い` },
+            h('option', { value: 'new' }, '新しく追加'),
+            cands.map((id) => h('option', { value: 'existing:' + id }, `${shortName(nameOf(id), 10)} と同じ人`)),
+            h('option', { value: 'skip' }, '取り込まない'));
+          control.value = it.choice;
+          control.addEventListener('change', () => { it.choice = control.value; });
+          const text = it.action === 'existing' ? `登録済み（${it.reason}：${nameOf(it.match)}）` : it.similar && it.similar.length ? `新しく追加（似た名前の人：${it.similar.map(nameOf).join('、')}）` : '新しく追加';
+          status = h('span', { class: 'imp-status', text: text + (it.roleNote ? `。${it.roleNote}` : '') });
+        }
+        return h('li', null, who, control || h('span'), status);
+      });
+      fill(out,
+        h('p', { class: 'imp-summary', text: `新しく追加 ${n('new')}人・登録済み ${n('existing')}人` + (n('dup') ? `・重複 ${n('dup')}行` : '') + (n('error') ? `・読めない行 ${n('error')}` : '') }),
+        h('ul', { class: 'imp-list' }, items),
+        plan.length > 300 ? h('p', { class: 'help', text: `ほかに${plan.length - 300}行あります（同じように取り込みます）` }) : null);
+    }
+    file.addEventListener('change', async () => {
+      const f = file.files && file.files[0];
+      file.value = '';
+      if (!f) return;
+      try { ta.value = await readTextFile(f); read(); } catch (e) { err.textContent = 'ファイルを読み込めませんでした'; }
+    });
+    function apply() {
+      if (!plan && !read()) return;
+      if (!consent.checked) { err.textContent = '取り込む人全員から、相関図に載せる了承をもらっているか確かめて、チェックを入れてください'; return; }
+      const final = plan.map((it) => {
+        if (it.choice === 'new') return { ...it, action: 'new', match: null };
+        if (it.choice && it.choice.startsWith('existing:')) return { ...it, action: 'existing', match: it.choice.slice(9) };
+        return { ...it, action: 'skip' };
+      });
+      const r = C.applyImport(state.data, final, { eventId: evSel.value, role });
+      if (!r.added && !r.updated && !r.joined) { err.textContent = '取り込む人がいません（すべて登録済みで、変わるところがありません）'; return; }
+      m.close();
+      const ev = evSel.value && eventById(evSel.value);
+      change((d) => { d.people = r.data.people; },
+        [`${r.added}人を追加`, r.updated ? `${r.updated}人の情報を補いました` : '', ev && r.joined ? `${r.joined}人を「${shortName(ev.name, 12)}」の参加者にしました` : ''].filter(Boolean).join('、'));
+      if (ev && state.event !== ev.id) setEvent(ev.id);
+    }
+    ta.addEventListener('input', () => { if (plan) { plan = null; fill(out); } });
+    const body = h('div', { class: 'form' },
+      h('div', { class: 'field' },
+        h('label', { for: 'imp-text', text: '一覧' }),
+        ta,
+        h('div', { class: 'row' },
+          h('button', { type: 'button', class: 'btn small', onclick: () => file.click() }, 'ファイルを選ぶ'),
+          h('button', { type: 'button', class: 'btn small', id: 'imp-read', onclick: read }, '読み取る')),
+        h('p', { class: 'help', text: '1行に1人。XのID・名前・ひとことの順に、「,」かタブで区切ります。Googleフォームの回答は、スプレッドシートの「ファイル → ダウンロード → CSV」で書き出したものを、そのまま読めます（見出しの行から、どの列がXのIDや名前かを見分けます）。' }),
+        file),
+      h('div', { class: 'field' }, h('label', { for: 'imp-event', text: 'イベントの参加者として登録する' }), evSel, seg.el,
+        h('p', { class: 'help', text: '一覧に「参加のしかた」の列があれば、そちらを使います。' })),
+      out,
+      h('label', { class: 'check', for: 'imp-consent' }, consent, '取り込む人全員から、相関図に載せる了承をもらっています'),
+      err,
+      h('p', { class: 'help', text: 'XのIDが同じ人は、登録済みの人として扱い、空いている情報だけを補います。取り込んだ内容は下書きに入るので、管理者が「申請・書き出し」から data.yaml を書き出して反映してください。' }));
+    const m = openModal({
+      title: 'まとめて追加', body, wide: true, autofocus: false,
+      actions: [h('button', { type: 'button', class: 'btn', onclick: () => m.close() }, 'キャンセル'), h('button', { type: 'button', class: 'btn primary', id: 'imp-apply', onclick: apply }, '取り込む')],
+    });
+  }
+
+  // ===== 重複の確認（管理者向け） =====
+  function openDedup() {
+    const body = h('div');
+    const relCount = (id) => validRels().filter((r) => r.from === id || r.to === id).length;
+    function personBox(p) {
+      const ev = Object.keys(C.eventsOf(p)).length;
+      return h('div', { class: 'pair-person' }, avatarEl(p, 36),
+        h('span', null, h('b', { text: p.name }), h('span', { text: xOf(p) ? '@' + xOf(p) : 'XのIDなし' }), h('span', { text: `関係${relCount(p.id)}件` + (ev ? `・イベント${ev}件` : '') })));
+    }
+    async function merge(keep, drop) {
+      const ok = await askConfirm(`「${drop.name}」を「${keep.name}」にまとめます。「${drop.name}」の関係とイベントの参加は「${keep.name}」に移り、「${drop.name}」は削除されます。`, 'まとめる');
+      if (!ok) return;
+      const merged = C.mergePeople(state.data, keep.id, drop.id, state.T);
+      change((d) => { d.people = merged.people; d.relations = merged.relations; }, `「${shortName(keep.name, 12)}」にまとめました`);
+      paint();
+    }
+    function paint() {
+      const pairs = C.findDuplicatePeople(state.data).filter((pr) => !state.notDup.has(pairOf(pr.a, pr.b)));
+      const groups = C.findDuplicateRelations(state.data, state.T);
+      fill(body,
+        h('section', { class: 'export-sec' },
+          h('h3', { text: `同じ人かもしれない組（${pairs.length}）` }),
+          pairs.length
+            ? h('div', { class: 'pair-list' }, pairs.slice(0, 50).map((pr) => {
+              const A = personById(pr.a), B = personById(pr.b);
+              return h('div', { class: 'pair-card' },
+                h('span', { class: 'pair-reason', text: pr.reason }),
+                h('div', { class: 'pair-people' }, personBox(A), personBox(B)),
+                h('div', { class: 'pair-actions' },
+                  h('button', { type: 'button', class: 'btn small', onclick: () => merge(A, B) }, `${shortName(A.name, 8)} にまとめる`),
+                  h('button', { type: 'button', class: 'btn small', onclick: () => merge(B, A) }, `${shortName(B.name, 8)} にまとめる`),
+                  h('button', { type: 'button', class: 'btn small ghost', onclick: () => { state.notDup.add(pairOf(A.id, B.id)); paint(); } }, '別の人')));
+            }))
+            : h('p', { class: 'muted', text: '見つかりませんでした。' })),
+        h('section', { class: 'export-sec' },
+          h('h3', { text: `重なっている関係（${groups.length}組）` }),
+          groups.length
+            ? [h('ul', { class: 'rel-list' }, groups.slice(0, 50).map((g) => relItem(g[0], null, h('span', { class: 'chip-count', text: `${g.length}本` }), true))),
+              h('div', { class: 'row' }, h('button', {
+                type: 'button', class: 'btn', id: 'dedupeRels',
+                onclick: () => { const r = C.dedupeRelations(state.data, state.T); change((d) => { d.relations = r.data.relations; }, `重なっていた関係を${r.removed}本減らしました`); paint(); },
+              }, 'すべて1本にまとめる'))]
+            : h('p', { class: 'muted', text: '見つかりませんでした。' })),
+        h('p', { class: 'help', text: '同じXのID、同じ名前、似た名前の人を「同じ人かも」として出しています。まとめた内容は下書きに入るので、管理者が「申請・書き出し」から data.yaml を書き出して反映してください。' }));
+    }
+    paint();
+    openModal({ title: '重複の確認', body, wide: true, autofocus: false });
   }
 
   // ===== 申請・書き出し =====
@@ -1606,20 +2665,32 @@ relations:
     const iconChanged = (self.icon || '') !== ((baseSelf && baseSelf.icon) || '') && !!safeIcon(self.icon || '');
     const iconFile = iconChanged && self.icon.startsWith('data:') ? self.icon : '';
     const iconUrl = iconChanged && !iconFile ? self.icon : '';
+    // イベントへの参加（公開中のイベントだけ。新しく作ったイベントは、管理者が公開してから申請してもらう）
+    const baseEv = C.eventsOf(baseSelf), curEv = C.eventsOf(self);
+    const baseEventIds = new Set((state.base.events || []).map((e) => e.id));
+    const join = [], leave = [], skippedEvents = [];
+    for (const [eid, role] of Object.entries(curEv)) {
+      if (baseEv[eid] === role) continue;
+      if (!baseEventIds.has(eid)) { skippedEvents.push(eventById(eid)?.name || eid); continue; }
+      join.push({ id: eid, role });
+    }
+    for (const eid of Object.keys(baseEv)) if (!(eid in curEv) && baseEventIds.has(eid)) leave.push(eid);
     const others = d.addPeople.filter((p) => p.id !== selfId).length + d.updatePeople.filter((p) => p.id !== selfId).length
-      + d.removePeople.length + d.addRelations.filter((r) => !touches(r)).length + d.removeRelations.filter((r) => !touches(r)).length;
+      + d.removePeople.length + d.addRelations.filter((r) => !touches(r)).length + d.removeRelations.filter((r) => !touches(r)).length
+      + (d.addEvents || []).length + (d.updateEvents || []).length + (d.removeEvents || []).length;
     const fields = {
       x, name: nameChanged ? self.name : '', note: noteChanged ? self.note || '' : '', icon: iconUrl,
       relations: add.join('\n'), remove_relations: remove.join('\n'),
+      events: join.map((j) => C.formatEventLine(j.id, j.role)).join('\n'), leave_events: leave.join('\n'),
     };
-    const hasChange = isNew || nameChanged || noteChanged || iconChanged || add.length > 0 || remove.length > 0;
-    return { fields, add, remove, iconFile, iconChanged, skipped: [...skipped], others, problems, hasChange };
+    const hasChange = isNew || nameChanged || noteChanged || iconChanged || add.length > 0 || remove.length > 0 || join.length > 0 || leave.length > 0;
+    return { fields, add, remove, join, leave, skippedEvents, iconFile, iconChanged, skipped: [...skipped], others, problems, hasChange };
   }
   function requestUrl(repo, fields, withRelations = true) {
     const q = new URLSearchParams();
     q.set('template', REQUEST_TEMPLATE);
     q.set('title', `登録申請：${fields.name || fields.x}`);
-    for (const k of ['x', 'name', 'note', 'icon', 'relations', 'remove_relations']) {
+    for (const k of ['x', 'name', 'note', 'icon', 'relations', 'remove_relations', 'events', 'leave_events']) {
       if (!withRelations && (k === 'relations' || k === 'remove_relations')) continue;
       if (fields[k]) q.set(k, fields[k]);
     }
@@ -1643,7 +2714,7 @@ relations:
     const touched = new Set([...newIds, ...d.updatePeople.map((p) => p.id), ...d.addRelations.flatMap((r) => [r.from, r.to]), ...d.removeRelations.flatMap((r) => [r.from, r.to])]);
     const cands = state.data.people.filter((p) => touched.has(p.id))
       .sort((a, b) => Number(newIds.has(b.id)) - Number(newIds.has(a.id)) || a.name.localeCompare(b.name, 'ja'));
-    if (!cands.length) { sec.append(h('p', { class: 'help', text: '申請できる変更がありません（人を削除する変更などは、申請ではできません）。' })); return sec; }
+    if (!cands.length) { sec.append(h('p', { class: 'help', text: '申請できる変更がありません（人の削除や、イベントの追加・変更は、申請ではできません）。' })); return sec; }
     const select = h('select', { id: 'reqSelf', class: 'select' }, cands.map((p) => h('option', { value: p.id }, p.name + (xOf(p) ? `（${xOf(p)}）` : ''))));
     const out = h('div', { class: 'req-out' });
     const lines = (title, arr) => (arr.length ? h('div', { class: 'req-lines' }, h('span', { class: 'req-k', text: title }), h('pre', { class: 'code small', text: arr.join('\n') })) : null);
@@ -1658,6 +2729,9 @@ relations:
         h('dl', { class: 'req-list' }, rows.map(([k, v]) => [h('dt', { text: k }), h('dd', { text: v })])),
         lines('追加する関係', req.add),
         lines('削除する関係', req.remove),
+        lines('参加するイベント', req.join.map((j) => `${eventById(j.id)?.name || j.id}：${j.role}`)),
+        lines('参加をやめるイベント', req.leave.map((id) => (state.base.events || []).find((e) => e.id === id)?.name || id)),
+        req.skippedEvents.length ? h('p', { class: 'help', text: `まだ公開されていないイベント（${req.skippedEvents.join('、')}）への参加は、申請に入れていません。管理者がイベントを公開してから申請してください。` }) : null,
         req.skipped.length ? h('p', { class: 'help', text: `まだ相関図にいない人（${req.skipped.join('、')}）との関係は、申請に入れていません。先にその人自身に登録してもらってください。` }) : null,
         req.others ? h('p', { class: 'help', text: `この人に関係しない変更（${req.others}件）は、申請に入りません。` }) : null,
         !req.hasChange && !req.problems.length ? h('p', { class: 'help', text: 'この人については、申請する変更がありません。' }) : null,
@@ -1668,7 +2742,7 @@ relations:
     }
     select.addEventListener('change', paint);
     sec.append(
-      h('p', { class: 'help', text: 'GitHubのアカウントが必要です。申請できるのは、自分の登録と、自分に関わる関係だけです。' }),
+      h('p', { class: 'help', text: 'GitHubのアカウントが必要です。申請できるのは、自分の登録と、自分に関わる関係、自分のイベントへの参加だけです。' }),
       h('div', { class: 'field' }, h('label', { for: 'reqSelf', text: 'あなたはどの人ですか？' }), select),
       out);
     paint();
@@ -1713,6 +2787,10 @@ relations:
     if (d.removePeople.length) parts.push(`人 −${d.removePeople.length}`);
     if (d.addRelations.length) parts.push(`関係 +${d.addRelations.length}`);
     if (d.removeRelations.length) parts.push(`関係 −${d.removeRelations.length}`);
+    const evn = (d.addEvents || []).length, evu = (d.updateEvents || []).length, evr = (d.removeEvents || []).length;
+    if (evn) parts.push(`イベント +${evn}`);
+    if (evu) parts.push(`イベントの変更 ${evu}`);
+    if (evr) parts.push(`イベント −${evr}`);
     fill($('#draftSummary'), 
       h('span', null, h('b', { text: '未反映の変更　' }), parts.join('　')),
       h('span', { class: 'draft-note', text: 'このブラウザに下書きとして保存中' }));
@@ -1751,8 +2829,9 @@ relations:
       if (e.key !== 'Escape' || e.target.id === 'search') return;
       if (modals.length) { modals[modals.length - 1].close(); return; }
       if (state.edit && state.sel) { state.sel = null; updateClasses(); updateHint(); return; }
-      if (!$('#sheet').hidden) { state.focus = null; updateClasses(); closeSheet(); }
+      if (!$('#sheet').hidden) { state.focus = null; state.path = null; updateClasses(); closeSheet(); }
     });
+    window.addEventListener('hashchange', () => applyHash(true));
   }
   async function init() {
     if (!window.d3 || !window.jsyaml || !window.KBMapCore) {
@@ -1785,6 +2864,7 @@ relations:
     setupUI();
     rebuild(0);
     settle();
+    applyHash(false);   // #event=… や #person=… のリンクで開いたとき
     const notes = [];
     if (fromSample) notes.push('data.yaml を読み込めなかったので、サンプルを表示しています');
     notes.push(...warn);

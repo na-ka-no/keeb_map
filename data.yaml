@@ -22,40 +22,68 @@ relationTypes:
   - { label: 同じサークル, group: つながり, color: aqua, line: dashed, directed: false, description: 同じサークル・チームに入っている }
   - { label: 友人, group: つながり, color: aqua, line: dotted, directed: false, description: 普段から交流がある }
 
+# イベント（人の events で、だれが参加するかを表します）
+#   id: リンクに使う名前（英数字と - _。あとから変えない）
+#   name: 表示名
+#   date: 日付（例："2027-04-29"。任意）
+#   place: 場所（任意）
+#   url: 告知ページのURL（任意）
+#   note: ひとこと（任意）
+events:
+  - id: sample-meetup-2027
+    name: キーボード交流会 2027春（サンプル）
+    date: '2027-04-29'
+    place: 東京
+    note: サンプルのイベントです。実際のイベントに置き換えてください
+  - id: sample-expo-2026
+    name: 自作キーボード展示会 2026秋（サンプル）
+    date: '2026-11-15'
+    place: 大阪
+
 # 人
 #   id: 関係をつなぐための名前（英数字がおすすめ。あとから変えない）
 #   name: 表示名
 #   x: XのID（@なし。任意）
 #   icon: 画像のURL、または icons/xxx.png のようなリポジトリ内のパス（任意）
 #   note: ひとこと（任意）
+#   events: 参加するイベント（例：{ sample-meetup-2027: 出展 }。出展／参加／スタッフ。任意）
 people:
   - id: aoi
     name: あおい
     note: 分割キーボードを設計している
+    events: { sample-meetup-2027: 出展, sample-expo-2026: 出展 }
   - id: kinako
     name: きなこ
     note: 3Dプリンターでケースを作っている
+    events: { sample-meetup-2027: 出展, sample-expo-2026: 参加 }
   - id: shirokuma
     name: しろくま
     note: キットの販売ショップ
+    events: { sample-meetup-2027: 参加 }
   - id: mikan
     name: みかん
     note: ZMKのファームが得意
+    events: { sample-meetup-2027: スタッフ }
   - id: kuroneko
     name: くろねこ
     note: キーボードイベントを主催
+    events: { sample-expo-2026: 参加 }
   - id: potato
     name: ぽてと
     note: 最近はじめた
+    events: { sample-expo-2026: 出展 }
   - id: wakaba
     name: わかば
     note: キーキャップ集めが好き
+    events: { sample-meetup-2027: 参加 }
   - id: yuzu
     name: ゆず
     note: トラックボール付きキーボードを設計
+    events: { sample-meetup-2027: 出展, sample-expo-2026: 参加 }
   - id: hakka
     name: はっか
     note: 配信でキーボードを紹介している
+    events: { sample-meetup-2027: 参加 }
   - id: test
     name: test_nakano
     x: test
